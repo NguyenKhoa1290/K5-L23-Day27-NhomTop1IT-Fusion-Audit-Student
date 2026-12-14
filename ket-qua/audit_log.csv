@@ -1,0 +1,5 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_02,1,7,cam05,P2,"P2-AI-01: Trung vị residual theo frame/camera cao nhất seq02 (4.134 px); track 7 lệch 6.001 px","AI hỗ trợ theo ngoại lệ Khoa: hộp 7 bị đối tượng 9 che một phần; 580 điểm LiDAR hỗ trợ; residual 6.001 px; chưa đủ căn cứ xác nhận lỗi calib/sync"
+sequence_02,1,7,cam03,P2,"P2-AI-02: So camera cùng frame 1 seq02; track 7 lệch 8.097 px trên dữ liệu nguồn","AI hỗ trợ theo ngoại lệ Khoa: vùng hộp 7/9 chồng che và gần mép ảnh; 580 điểm LiDAR hỗ trợ; residual 8.097 px; hạn chế che khuất, chưa xác nhận lỗi"
+sequence_02,9,8,cam03,P2,"P2-AI-03: Track 8 có độ lệch 9.084 px tại frame 9 seq02; kiểm dấu hiệu đơn lẻ","AI hỗ trợ theo ngoại lệ Khoa: hình chiếu khớp biên khối ở tiền cảnh, phần dưới ra ngoài ảnh; 376 điểm LiDAR; residual 9.084 px; chưa thấy hộp ma hoặc lệch lớn"
+sequence_02,19,10,cam03,P2,"P2-AI-04: Kiểm cuối seq02 tại frame 19; track 10 lệch 7.820 px","AI hỗ trợ theo ngoại lệ Khoa: hình chiếu khớp khối ở tiền cảnh; 375 điểm LiDAR; residual 7.820 px; xe đỗ/chạy trung vị 3.420/3.286 px, chưa thấy chỉ xe chạy lệch"
