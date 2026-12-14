@@ -8,10 +8,10 @@
 - MSSV: 2A202603137
 - Bí danh: P3
 - Vai trò đề xuất: Trưởng nhật ký — quản lý lượt mở ảnh và tổng hợp xác nhận cờ.
-- Email: ...
-- Tên nhóm / lớp: ...
-- Ngày thực hành / nhánh A, B hoặc C: ...
-- Vai trò thực tế nếu có thay đổi: ...
+- Email: haryluong1@gmail.com
+- Tên nhóm / lớp: 168 / L2
+- Ngày thực hành / nhánh A, B hoặc C: 14/12/2026 / A
+- Vai trò thực tế nếu có thay đổi: Không đổi vai trò Trưởng nhật ký (P3); theo bố trí CVAT dùng chung tại ket-qua/cvat_setup.md, P3 phối hợp job 87 (sequence_03, frame task 40–59 → frame nguồn 0–19) thay vì dựng máy riêng.
 
 ## 2. Nhiệm vụ được giao và kết quả
 

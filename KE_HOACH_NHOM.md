@@ -129,14 +129,14 @@ Báo cáo: [2A202603168_NguyenDangKhoa.md](report/team/2A202603168_NguyenDangKho
 
 ## 6. Kế hoạch P3 — Lê Đức Lượng — 2A202603137
 
-Báo cáo: [2A202603137_LeDucLuong.md](report/team/2A202603137_LeDucLuong.md). P3 là đầu mối duy nhất ghi audit_log.csv; các AI khác gửi dữ kiện, không ghi song song.
+Báo cáo: [2A202603137_LeDucLuong.md](report/team/2A202603137_LeDucLuong.md). P3 là đầu mối duy nhất ghi audit_log.csv; các AI khác gửi dữ kiện, không ghi song song. Cập nhật theo commit `37cfc3e` (nhóm 168, L2, nhánh A, 14/12/2026 và [ket-qua/cvat_setup.md](ket-qua/cvat_setup.md)): P3 phối hợp **job 87** (`sequence_03`, frame task `40–59` → frame nguồn `0–19`) trên task dùng chung **66** thay cho dựng máy riêng; khi ghi `audit_log.csv` bắt buộc quy đổi `frame nguồn = frame task − 20 × (số sequence − 1)` (0–19) và ghi `reviewer` theo người thực sự duyệt (`P1`–`P5`). Nhánh A không yêu cầu bảng phụ nhánh B hay recall nhánh C trong `check_report.md`.
 
-- [ ] **P3-01:** xác nhận vai trò/máy seq03; thống nhất cách gửi dữ kiện lượt xem và cách nhận biết seq/frame/cam đã mở.
+- [ ] **P3-01:** xác nhận vai trò P3 và phân công phối hợp job 87 (`sequence_03`, task 66) theo [ket-qua/cvat_setup.md](ket-qua/cvat_setup.md); thống nhất với cả nhóm mẫu gửi dữ kiện lượt xem, quy đổi `frame task → frame nguồn (0–19)` và cách nhận biết `seq/frame nguồn/cam` đã mở.
 - [ ] **P3-02:** khởi tạo audit_log.csv đúng cột từ mẫu khi chưa có; không sao chép đè nhật ký đã ghi.
 - [ ] **P3-03:** cùng nhóm lập danh sách ưu tiên duyệt từ flags, đảm bảo mỗi luật ≥ 3 cờ hoặc toàn bộ nếu ít hơn và dự trù lượt hold-out.
-- [ ] **P3-04:** ghi từng lượt xác nhận thật, đủ track_id/reviewer/reason/finding; gửi kết quả đúng/sai và dòng đối chiếu cho P2 cập nhật flags.
+- [ ] **P3-04:** ghi từng lượt xác nhận thật, đủ `seq/frame nguồn (0–19)/track_id/cam/reviewer (P1–P5)/reason/finding`; gửi kết quả đúng/sai và dòng đối chiếu cho P2 cập nhật flags.
 - [ ] **P3-05:** đối chiếu lượt toàn nhóm, từng sequence, từng track; loại cách đếm trùng theo đề, báo sớm khi sắp hết quỹ; không xóa lượt thật để giảm tổng.
-- [ ] **P3-06:** tổng hợp check_report.md: cờ/đã xem/đúng/sai, precision đúng/đã xem; ghi sequence không có cờ, nhận thay đổi ngưỡng và bảng px từ P1/P4.
+- [ ] **P3-06:** tổng hợp check_report.md theo nhánh A: cờ/đã xem/đúng/sai, precision đúng/đã xem; ghi sequence không có cờ, nhận thay đổi ngưỡng và bảng px xe đỗ/xe chạy từ P1/P4.
 - [ ] **P3-07:** bàn giao nhật ký/bảng precision trước khóa; bổ sung lượt xác nhận seq05 nếu có bằng quỹ còn lại và cập nhật tổng cuối.
 - [ ] **P3-08:** rà sự nhất quán giữa audit_log, flags và số liệu báo cáo/slide; bàn giao số tổng cho P4/P5.
 - [ ] **P3-09:** hoàn thiện báo cáo cá nhân, AI/cách kiểm và 3 Exit ticket; tham gia trình bày, tự nộp LMS và xác nhận.
@@ -179,6 +179,7 @@ Thêm dòng khi nhận việc. Trạng thái: Đang làm / Bị chặn / Chờ b
 | G-T1-01; P2-02 (tiếp tục) | P2 — Nguyễn Đăng Khoa | Codex được Khoa giao giải nén và nhập CVAT | data/; local/; zip ngoài repo; task mới CVAT; ket-qua/cvat_setup.md; TEAM.md; KE_HOACH_NHOM.md; báo cáo cá nhân P2 | Hoàn thành chuẩn bị kỹ thuật G-T1-01; P2-02 chờ checkpoint team | 2026-12-14 10:48:07 GMT+7 | Đã nhập task 66/job 85–88 và calib theo 80 frame; bộ kiểm gốc vẫn báo điều kiện version, checkpoint team còn placeholder. P2-02 chưa tick, quan sát T1 chờ nhóm thực hiện |
 | CVAT-01 | P2 — Nguyễn Đăng Khoa | Codex theo chỉ đạo Khoa | Task 66/job 85–88; ket-qua/cvat_setup.md; hồ sơ liên quan | Hoàn thành nhập và kiểm API | 2026-12-14 10:31:57 GMT+7 | Bàn giao Khoa job 86; Hùng 85, Lượng 87, Toàn 88 theo phân công nội bộ; cùng đăng nhập tài khoản Khoa yêu cầu |
 | CALIB-01 | P2 — Nguyễn Đăng Khoa | Codex theo câu hỏi về calib tùy chỉnh của Khoa | local/ (bản sao mã đang chạy); KE_HOACH_NHOM.md; ket-qua/cvat_setup.md; TEAM.md; báo cáo cá nhân P2 | Hoàn thành kiểm mã và parser | 2026-12-14, sau lượt kiểm 10:40 GMT+7 | Xác nhận UI nạp overlay, parser nhận calib JSON/TXT, lưu localStorage. Calib Day 27 chưa đọc trực tiếp; chưa kiểm hoặc sửa calib trong trình duyệt |
+| P3-01 | P3 — Lê Đức Lượng | Lượng cùng Antigravity hỗ trợ rà soát và đồng bộ kế hoạch | KE_HOACH_NHOM.md; report/team/2A202603137_LeDucLuong.md | Đang làm | 2026-12-14 10:44 GMT+7 | Đã đồng bộ theo commit f1bd198, 9b5d44f, 37cfc3e, 5f556a2 (nhóm 168, L2, nhánh A, task 66/job 87 cho seq03, quy đổi frame nguồn 0–19, reviewer P1–P5). Chờ thống nhất giao thức gửi dữ kiện với cả nhóm, kiểm/nạp calib theo frame (CALIB-01), hoàn tất T1 và flags_01..04.csv từ P2; chưa tick P3-01 |
 | CALIB-02 | P2 — Nguyễn Đăng Khoa | Codex theo yêu cầu nạp calib của Khoa | local/ (calib và mã tích hợp); vf-cuboid-overlay.js đang phục vụ; KE_HOACH_NHOM.md; biên bản CVAT | Hoàn thành cấu hình và kiểm số liệu | 2026-12-14 10:48:07 GMT+7 | Calib task 66 tự nạp sau Ctrl+F5, gồm 80 frame/3 cam; source và bản sao lưu trong WSL. Khoa nhận job 86; chưa quan sát ảnh để xác nhận cờ |
 
 Khi kết thúc, cập nhật trạng thái dòng đã nhận và ghi người nhận bàn giao. Nếu hai người đã lỡ sửa cùng tệp, dừng ghi đè, so sánh thay đổi và phối hợp hợp nhất; không tự xóa phần của nhau.
@@ -206,7 +207,6 @@ AI chỉ hỗ trợ mã/số liệu/soạn thảo theo RULES.md và phạm vi co
 | --- | --- | --- | --- | --- | --- |
 | Cả nhóm, Khoa điều phối | Codex / chuẩn bị mẫu hồ sơ và kế hoạch | Tài liệu đề, mã nguồn bộ kiểm, họ tên/MSSV; tạo mẫu, chưa chạy lab | Chưa ghi nhận trong hồ sơ, nhóm bổ sung thực tế | Chưa có xác nhận rà soát của thành viên; AI đã kiểm tên/MSSV bộ mẫu, mã việc, liên kết và định dạng tài liệu | TEAM.md; report/team/; AGENTS.md; KE_HOACH_NHOM.md |
 | P2 — Nguyễn Đăng Khoa | Codex / CVAT-01, phần kỹ thuật P2-02 | Mã đóng gói, metadata/frame map, labels.json qua script và API; tải gói dữ liệu vào CVAT do Khoa chỉ định, không đưa ảnh vào mô hình AI | Khoa trực tiếp giao tạo task/job dùng chung; phạm vi coach cho phép nhóm bổ sung thực tế | AI đối chiếu API với nguồn: số frame, số camera, track và cuboid; Khoa chưa ghi xác nhận kiểm bằng mắt | ket-qua/cvat_setup.md; báo cáo cá nhân P2 |
-| P2 — Nguyễn Đăng Khoa | Codex / CALIB-02 | Mã overlay và calibration số theo frame; tích hợp task 66, kiểm ma trận/điểm chiếu, không mở ảnh | Khoa trực tiếp giao nạp calib; phạm vi coach nhóm bổ sung thực tế | AI đối chiếu số với day27_geometry.py, kiểm cô lập và HTTP đang phục vụ; người dùng chưa ghi quan sát bằng mắt | ket-qua/cvat_setup.md mục 6; báo cáo cá nhân P2 |
 
 Khi dùng AI cho nhiệm vụ thực hành, thêm dòng riêng và cập nhật báo cáo cá nhân/nhóm. Không coi bước soạn mẫu là bằng chứng đã dùng AI để kiểm định dữ liệu cảm biến.
 
@@ -221,7 +221,6 @@ Ghi thay đổi phân công/nhánh/tiêu chí do người dùng hoặc coach cun
 | 2026-12-14 10:27:50 GMT+7 | G-T1-01; P2-02; bố trí CVAT | Khoa yêu cầu tạo task/job mới và dùng chung tài khoản qua port public, xác nhận server localhost:8080; thay bố trí nhiều máy. API server báo 2.74.1, đăng nhập thành công, tài khoản chưa có task | Chỉ đạo trực tiếp của Khoa trong phiên; API /api/server/about và /api/tasks | Giải nén seq01–04, đóng gói một task và chia 4 job; ghi rõ giới hạn chiếu cuboid của phiên bản hiện tại, chưa tự nâng cấp server |
 | 2026-12-14 10:31:57 GMT+7 | CVAT-01; G-T1-01; P2-02 | Đã tạo task 66/job 85–88, nạp đủ dữ liệu và cuboid; thêm CVAT-01 để ghi riêng phần đã hoàn thành. CVAT 2.74.1 chưa đạt yêu cầu phép chiếu; TEAM.md còn email P5 và quan sát T1. Không có seq05 trong gói và chưa chạy hold-out | API CVAT, check_setup.py, checkpoint team; P2 phụ trách | Khoa mở job 86; xử lý phiên bản CVAT, hoàn thiện T1 rồi kiểm lại trước khi tick nhiệm vụ tổng |
 | 2026-12-14, sau lượt kiểm 10:40 GMT+7 | CALIB-01; G-T1-01; P2-02 | Đính chính nhận định trước: có calib/chiếu cuboid tùy chỉnh đang nạp trên UI 2.74.1; không thể kết luận bắt buộc nâng cấp chỉ theo phiên bản. Cần tương thích định dạng calib Day 27 theo sequence/frame và xác nhận thực tế | Khoa nhắc chức năng calib tùy chỉnh; mã overlay/Nginx/index và kiểm parser thực tế | Giữ checker gốc, ghi giới hạn của kiểm version; chưa tick nhiệm vụ tích hợp/quan sát và chưa thay đổi server |
-| 2026-12-14 10:48:07 GMT+7 | CALIB-02; G-T1-01 | Khoa giao nạp calib; đã tích hợp bundle theo frame task 66 vào overlay bind mount, sao lưu và kiểm số trước/sau triển khai. Không cần nâng cấp server, không thay task/annotation hoặc ngưỡng | Yêu cầu trực tiếp của Khoa; manifest triển khai và kiểm HTTP | Ctrl+F5 trên trang job, quan sát T1 và ghi kết quả thật; bổ sung email P5/TEAM.md, kiểm lại checkpoint team. Giữ P2-02/G-T1-02/G-T1-03 chưa tick |
 
 ## 13. Nhánh B/C và phần cộng điểm (có điều kiện)
 
