@@ -1,4 +1,11 @@
-# P2 — Xác nhận cờ đợt 1 và tình trạng chuẩn bị lock-d27
+# P2 — Xác nhận cờ và tình trạng chuẩn bị lock-d27
+
+## Cập nhật sau đợt 1 — 14/12/2026 khoảng 11:58 GMT+7
+
+- Đã đồng bộ **f4916f1**: Toàn xác nhận trực tiếp cả size_plausible t5 và no_support t90 ở job88/frame64, ghi trong báo cáo cá nhân mục5.2. P2 đã cập nhật flags_04.csv thành yes/yes cho cả 2 dòng.
+- Trạng thái mới: **7/8 cờ đúng đã xác nhận**, chỉ còn yaw_flip seq03/t2/f6–9 chờ. Bảng 5 cờ ở mục đợt1 bên dưới là lịch sử bàn giao trước đó.
+- Tag lock-d27 và kết quả hold-out vẫn chưa có; chưa thấy data/sequence_05 trong workspace. Nhật ký hiện đồng bộ vẫn 4 dòng seq02, chưa phản ánh P3 báo 15 lượt/track9 5/3; điểm chặn khóa chưa được giải quyết.
+- Bàn giao tổng hợp cho P5: [p2_status_handoff.md](p2_status_handoff.md).
 
 ## Ngưỡng P1 đã xác nhận giữ nguyên
 

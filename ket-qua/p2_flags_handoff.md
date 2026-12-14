@@ -9,6 +9,8 @@
 
 ## 1. Kết quả xuất tệp
 
+**Cập nhật sau f4916f1 (14/12/2026 khoảng 11:58 GMT+7):** Toàn đã xác nhận trực tiếp 2 cờ seq04, P2 cập nhật flags_04.csv yes/yes. Tổng hiện tại **7 cờ đúng đã xác nhận / 1 cờ yaw_flip chờ**, xem [bàn giao P2 cho P5](p2_status_handoff.md). Các bảng “0 đã xác nhận” và danh sách “chờ” bên dưới giữ như snapshot ban đầu lúc xuất cờ.
+
 **Cập nhật P3 đợt 1 (14/12/2026, sau 11:51 GMT+7):** đã nhập checked=yes/correct=yes cho 2 cờ seq01 và 3 cờ seq03 theo bàn giao qua Khoa; tổng 5/8 cờ đúng, còn 3 chờ. Bảng/danh sách “chờ” bên dưới phản ánh thời điểm xuất cờ ban đầu; trạng thái mới nhất và các điểm chặn khóa xem [p2_lock_readiness.md](p2_lock_readiness.md). Không chạy lại để ghi đè xác nhận này.
 
 | Sequence | Tệp | Cờ tự động | Đã xác nhận theo ngưỡng nhóm |
