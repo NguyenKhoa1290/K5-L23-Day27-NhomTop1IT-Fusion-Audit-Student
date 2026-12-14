@@ -56,7 +56,7 @@ Ghi đúng tệp và dòng/khóa/track hoặc mã commit để kiểm lại; kh�
 - Sequence / camera / track_id / frame hoặc khoảng frame: `sequence_04` / `cam01` (đối chiếu thêm `cam05`) / `track_id = 5` (`frame 0–19`) và `track_id = 90` (`frame 4–11`), mở tại **frame nguồn `4`** (tương ứng **CVAT Frame `64`** trên Task 66 / Job 88).
 - Luật gắn cờ, giá trị đo và ngưỡng đối chiếu: `size_plausible` trên `track_id=5` báo `l=9.50 w=1.77 h=1.50` (ngoài ngưỡng chiều dài xe con `[3.0, 6.0] m`); `no_support` trên `track_id=90` báo `< 10 pts` (`0` điểm LiDAR trên mặt đường suốt `8` frame `≥ no_support_frames = 3`).
 - Lý do chọn mở ảnh; dòng audit_log.csv tương ứng: Chọn `frame nguồn 4` (`cam01`) vì nằm trong giao thoa của cả `track_id=5` (`0–19`) và `track_id=90` (`4–11`), giúp kiểm tra cả 2 cờ chỉ bằng 1 ảnh mở; dữ kiện 2 dòng đã gửi cho P3 tại `ket-qua/p4_seq04_review.md` mục 2.
-- Quan sát, xác nhận đúng/sai và lý do: ...
+- Quan sát, xác nhận đúng/sai và lý do: Đã trực tiếp xác nhận trên tab Chrome Job 88 tại Frame 64 (`frame nguồn 4`) với `Chiếu 3D: BẬT`: trên `cam01` và `cam05`, `track_id=5` có hộp cuboid dài `9.50 m` vươn thừa ra ngoài thân xe đỗ thật (`~4.5 m`, `357–386` điểm LiDAR), xác nhận **đúng lỗi `LBL`**; đồng thời `track_id=90` chiếu tại `(22.00, -9.00, -1.05)` nằm trên mặt đường trống, `0` điểm LiDAR thân xe và không có xe trên ảnh `cam01`/`cam05`, xác nhận **đúng lỗi box ma `MDL`/`LBL`**. Đã gửi 2 dòng dữ kiện cho P3 ghi `ket-qua/audit_log.csv`.
 
 ### 5.3. Một lần tôi đổi ý khi thấy số liệu mới
 
