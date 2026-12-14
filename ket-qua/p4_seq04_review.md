@@ -72,19 +72,35 @@ Phân nhóm theo ngưỡng nhóm `moving_speed_ms = 1.0 m/s` (`speed_ms ≤ 1.0`
 
 ## 4. Bảng tổng hợp Họ lỗi, Mã nguyên nhân gốc & Góp ý rà ngưỡng trước `lock-d27` (`P4-04`)
 
-### 4.1. Tổng hợp 8 cờ trên `sequence_01..04` theo `ket-qua/thresholds.yaml`
+### 4.1. Tổng hợp 8 cờ chính thức trên `ket-qua/flags_01..04.csv` (bàn giao `p2_flags_handoff.md`)
 
-| Sequence | Luật | Phạm vi nhỏ nhất | Số đo bằng chứng | Họ lỗi | Mã gốc |
-| --- | --- | --- | --- | --- | --- |
-| `sequence_01` | `calib_step` | `cam03`, frame `8–19` | Trung vị `1.10°` (`19.00 px`: đỗ `18.71 px`, chạy `20.53 px`) > `0.5°` | Xoay/trôi calibration camera | **`SNS`** |
-| `sequence_01` | `size_drift` | `track_id=3`, frame `10–19` | `L` tăng đột ngột từ `4.35 m` (`f0–9`) lên `5.44 m` (`f10–19`, `+25%`, `size_cv=0.1111 > 0.05`) | Trôi kích thước cuboid 3D | **`LBL`** |
-| `sequence_03` | `moving_only` | `cam05`, frame `0–11` (`0–9` rõ nhất) | Xe chạy lệch `12.48 px` vs xe đỗ `1.93 px` (`f0–9`), cờ `moving-static = 8.0 px > 3.0 px` | Lệch đồng bộ thời gian `cam05` | **`SNS`** *(hoặc `PRC`)* |
-| `sequence_03` | `yaw_flip` | `track_id=2`, frame `6–9` | Góc `yaw` lật `180.0°` (`-180° → 0°` ở `f6–9`, rồi `0° → -180°` ở `f10`) > `90°` | Lật ngược hướng đầu xe (`yaw`) | **`LBL`** |
-| `sequence_03` | `implied_speed` | `track_id=4`, frame `11→12` (`12–19`) | Tâm nhảy `(23.03, 5.38) → (31.48, 5.32)` = `84.5 m/s > 30 m/s`; `L` đổi `4.42 → 4.48 m` | Hoán đổi ID (`ID switch`) với `track 6` | **`LBL`** |
-| `sequence_03` | `implied_speed` | `track_id=6`, frame `11→12` (`12–19`) | Tâm nhảy `(31.54, 5.33) → (23.09, 5.30)` = `84.4 m/s > 30 m/s`; `L` đổi `4.48 → 4.42 m` | Hoán đổi ID (`ID switch`) với `track 4` | **`LBL`** |
-| `sequence_04` | `size_plausible` | `track_id=5`, frame `0–19` | `L = 9.50 m` (`W=1.77, H=1.50`) ngoài `[3.0, 6.0] m`; chỉ có `357–386` điểm LiDAR | Kéo sai chiều dài cuboid gấp đôi | **`LBL`** |
-| `sequence_04` | `no_support` | `track_id=90`, frame `4–11` | `0` điểm LiDAR trên mặt đường suốt `8` frame (`< 10 pts`), không có xe trên `cam01`/`cam05` | Box ma (ghost cuboid) | **`MDL`** *(hoặc `LBL`)* |
+Đối chiếu toàn bộ `41` track (`808` cuboid) trên `data/sequence_01..04` và `8` cờ chính thức từ `ket-qua/flags_01..04.csv` (SHA-256 `thresholds.yaml`: `3d033cc9...`):
+
+| Sequence | Luật | Phạm vi nhỏ nhất | Camera thấy rõ trong ảnh (`1920×1020`, gợi ý mở) | Số đo bằng chứng | Họ lỗi | Mã gốc |
+| --- | --- | --- | --- | --- | --- | --- |
+| `sequence_01` | `calib_step` | `cam03`, frame `8–19` | `cam03` (mở 1 xe đỗ vd `track 2/4/5/6` + 1 xe chạy `track 7/9`) | Trung vị `1.10°` (`19.00 px`: đỗ `18.71 px`, chạy `20.53 px`) > `0.5°` | Xoay/trôi calibration camera | **`SNS`** |
+| `sequence_01` | `size_drift` | `track_id=3`, frame `10–19` | `cam01` (`[1194.9, 517.0, 1374.8, 612.7]`), `cam05` (`cam03` ra mép `1899.7..2264.6`) | `L` tăng đột ngột từ `4.35 m` (`f0–9`) lên `5.44 m` (`f10–19`, `+25%`, `size_cv=0.1111 > 0.05`) | Trôi kích thước cuboid 3D | **`LBL`** |
+| `sequence_03` | `moving_only` | `cam05`, frame `0–11` (`0–9` rõ nhất) | `cam05` (so xe đỗ `track 3/5` với xe chạy `track 8/10`) | Xe chạy lệch `12.48 px` vs xe đỗ `1.93 px` (`f0–9`), cờ `moving-static = 8.0 px > 3.0 px` | Lệch đồng bộ thời gian `cam05` | **`SNS`** *(hoặc `PRC`)* |
+| `sequence_03` | `yaw_flip` | `track_id=2`, frame `6–9` | `cam01` (`[257.4, 525.1, 580.3, 668.7]`), `cam03` (`[870.9, 523.5, 1122.1, 650.3]`) | Góc `yaw` lật `180.0°` (`-180° → 0°` ở `f6–9`, rồi `0° → -180°` ở `f10`) > `90°` | Lật ngược hướng đầu xe (`yaw`) | **`LBL`** |
+| `sequence_03` | `implied_speed` | `track_id=4`, frame `11→12` (`12–19`) | `cam01`, `cam03`, `cam05` (rõ nhất `cam03` `[1192.7, 520.9, 1327.4, 596.2]`) | Tâm nhảy `(23.03, 5.38) → (31.48, 5.32)` = `84.5 m/s > 30 m/s`; `L` đổi `4.42 → 4.48 m` | Hoán đổi ID (`ID switch`) với `track 6` | **`LBL`** |
+| `sequence_03` | `implied_speed` | `track_id=6`, frame `11→12` (`12–19`) | `cam01`, `cam03`, `cam05` (rõ nhất `cam03` `[1282.2, 517.6, 1374.8, 573.4]`) | Tâm nhảy `(31.54, 5.33) → (23.09, 5.30)` = `84.4 m/s > 30 m/s`; `L` đổi `4.48 → 4.42 m` | Hoán đổi ID (`ID switch`) với `track 4` | **`LBL`** |
+| `sequence_04` | `size_plausible` | `track_id=5`, frame `0–19` | `cam01` (`[1147.9, 516.7, 1303.3, 585.3]`), `cam05` (`cam03` ra mép `1818.3..2108.2`) | `L = 9.50 m` (`W=1.77, H=1.50`) ngoài `[3.0, 6.0] m`; chỉ có `357–386` điểm LiDAR | Kéo sai chiều dài cuboid gấp đôi | **`LBL`** |
+| `sequence_04` | `no_support` | `track_id=90`, frame `4–11` | `cam01` (`[1296.8, 518.3, 1466.4, 597.0]`), `cam05` (`[758.6, 517.8, 905.1, 591.0]`) | `0` điểm LiDAR trên mặt đường suốt `8` frame (`< 10 pts`), không có xe trên `cam01`/`cam05` | Box ma (ghost cuboid) | **`MDL`** *(hoặc `LBL`)* |
 
 ### 4.2. Góp ý từ P4 gửi P1 (`Hùng`) và P2 (`Khoa`) trước khi khóa `lock-d27`
 - **Về ngân sách mở ảnh (`≤ 30` lượt):** Với `8` cờ trên `seq01–04` (mỗi luật có `1` hoặc `2` cờ, đều `< 3` nên theo đề cần xem **toàn bộ `8` cờ**), nhóm chỉ mất tối đa **`8` dòng `audit_log.csv`** để đạt `100%` độ phủ cờ trên `seq01–04` (cộng `4` dòng kiểm mẫu `seq02` của P2 vẫn mới dùng `12/30` lượt, còn dư `18` lượt rất an toàn cho `sequence_05`).
 - **Về ngưỡng `moving_px: 3.0` trong `ket-qua/thresholds.yaml`:** Kiểm tra từng frame trên các camera sạch cho thấy `seq02/cam03` đã có **2 frame liên tiếp** (`frame 1–2`) đạt `moving - static = 4.48 px` và `3.66 px` (`> 3.0 px`, chỉ cách ngưỡng `calib_min_frames: 3` đúng 1 frame là thành cờ giả!), và `seq04/cam01` tại `frame 16` đạt `4.03 px`. Trong khi đó lỗi đồng bộ thật trên `seq03/cam05` (`frame 0–9`) luôn cao `6.28–13.79 px` (trung vị `9.7 px`). **Đề xuất P1 cân nhắc nâng `moving_px` từ `3.0` lên `4.5` hoặc `5.0 px`** trước khi gắn tag `lock-d27` để giữ biên an toàn chống cờ sai trên `sequence_05` mà vẫn bắt trọn `seq03/cam05` (`frame 0–9`).
+
+---
+
+## 5. Tài liệu chuẩn bị trình bày & trả lời chất vấn của P4 (Slide 3 & Slide 5)
+
+- **Slide 3 — Tách lỗi Calibration vs Đồng bộ thời gian:**
+  - `sequence_01 / cam03 (frame 8–19)` là **Calibration (`SNS`)**: cả xe đỗ (`18.71 px`, `n=48`) lẫn xe chạy (`20.53 px`, `n=37`) đều nhảy bậc thang từ mức `1.37 / 2.89 px` (`frame 0–7`), chênh giữa 2 nhóm chỉ `1.82 px` (`1.10° > 0.5°`).
+  - `sequence_03 / cam05 (frame 0–9)` là **Đồng bộ thời gian (`SNS` / `PRC`)**: xe đỗ khớp (`1.93 px`, `n=50`), chỉ xe chạy lệch (`12.48 px`, `n=35`; `track 8` `33.0 px`, `track 10` `79.8 px`).
+- **Slide 5 — Quyết định bàn giao theo đơn vị nhỏ nhất & Điều kiện:**
+  - Không `Hold`/`Rework` cả sequence khi lỗi khu trú ở camera/đoạn frame/track cụ thể: `sequence_02` và `sequence_04/cam03` đạt **Release**; `sequence_01/cam03` **Rework** từ `frame 8` (`condition: trung vị ≤ 0.5°`); `sequence_03/cam05` **Rework** đồng bộ (`condition: moving - static ≤ ngưỡng`); các lỗi nhãn `track 3 (seq01)`, `track 2/4/6 (seq03)`, `track 5/90 (seq04)` **Rework** đúng track & khoảng frame kèm điều kiện `0` cờ.
+  - `sequence_05`: giữ **`Hold` (`sync_signature = chua_kiem`)** cho tới khi chạy 1 lần sau `lock-d27` và kiểm tra bằng quỹ lượt còn lại.
+- **Câu hỏi chất vấn thường gặp cho P4:**
+  - *Tại sao `track_id=5` (`seq04`, `L=9.50 m`) lệch `9.3 px` trên `cam01` nhưng không kết luận lỗi calibration?* → Vì `9` track còn lại trên `cam01` chỉ lệch `1.5–5.1 px` (xe đỗ `2.58 px`), còn `track_id=5` chỉ có `357–386` điểm LiDAR (bằng 1 xe con `~4.5 m`) nên phần hộp rỗng kéo dài làm dịch tâm chiếu.
+  - *Tại sao `track_id=8` và `track_id=10` (`seq04`) lại có `501–735` điểm LiDAR nhưng không bị gắn cờ?* → Vì hai xe chạy cùng làn vượt/cắt qua nhau ở `frame 6–10` (`khoảng cách tâm 0.07 m` tại `frame 8`), đều có cụm điểm thật và tốc độ từng bước ổn định (`10.31` và `8.37 m/s`), không vi phạm 6 luật kiểm tra nhánh A.
