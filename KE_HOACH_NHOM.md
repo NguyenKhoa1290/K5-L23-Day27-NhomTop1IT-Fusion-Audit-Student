@@ -138,9 +138,9 @@ Báo cáo: [2A202603161_PhamVanHung.md](report/team/2A202603161_PhamVanHung.md).
 - [x] **P1-02:** đọc đủ 4 bảng sức khỏe, ghi phân bố tốc độ, size_cv, yaw jump, residual; đếm track và ghi vị trí số liệu.
 - [x] **P1-03:** chọn 6 ngưỡng bắt buộc, lý do có số; giữ calib_deg 0.5 và ghi tham số phụ. Bàn giao thresholds.yaml trước phút 40.
 - [x] **P1-04:** cùng nhóm chọn cờ cần xem từ số liệu; gửi reason/finding cho P3, không tự sửa nhật ký chung.
-- [ ] **P1-05:** xem tác động của ngưỡng trên seq01–04, nhất là sequence không có cờ/cờ sai; ghi điều chỉnh trước tag vào check_report qua P3.
+- [x] **P1-05:** xem tác động của ngưỡng trên seq01–04, nhất là sequence không có cờ/cờ sai; ghi điều chỉnh trước tag vào check_report qua P3.
 - [x] **P1-06:** phối hợp P4 đo xe đỗ/xe chạy và cung cấp track/camera/frame/số px để giải thích giả thuyết.
-- [ ] **P1-07:** đối chiếu ngưỡng trước khóa với P2, bàn giao căn cứ cho slide 1; không dùng seq05 để tinh chỉnh lại.
+- [x] **P1-07:** đối chiếu ngưỡng trước khóa với P2, bàn giao căn cứ cho slide 1; không dùng seq05 để tinh chỉnh lại.
 - [x] **P1-08:** hoàn thiện báo cáo cá nhân, minh chứng, AI đã dùng/cách kiểm và 3 Exit ticket; gửi P5.
 - [ ] **P1-09:** rà phần ngưỡng trong báo cáo/slide, tham gia trình bày và tự nộp LMS đúng hạn; ghi xác nhận.
 
@@ -275,6 +275,8 @@ Mỗi mục tick phải có ít nhất một dòng ở đây. Dùng mã commit n
 | P1-06 | Hùng (đo trên CVAT job 85); Claude Code soạn tin | 2026-12-14 11:53 GMT+7 | ket-qua/qc6.csv dòng sequence_01,cam03; ket-qua/decision.md các dòng sequence_01 (commit be935df của Toàn) | Hùng gửi Toàn số đo xe đỗ/xe chạy seq01 cam03 (đỗ t5 ~29 px, chạy t9 19–28 px, từ frame 8; cam01 f10 ≤ 6 px) và kích thước track 3 (4.35 → 5.44 m tại f10); Toàn đã đưa vào qc6/decision, sửa flags_confirmed = 0 và thống nhất verdict theo camera | Toàn (P4) |
 | P1-08 | Hùng; Claude Code soạn nháp mục 1–6 từ việc thực tế | 2026-12-14 11:57 GMT+7 | report/team/2A202603161_PhamVanHung.md (commit d14bc4f, e0ed65a) | Đủ mục 1–7, không còn ô `...`; 3 câu Exit ticket do Hùng tự viết, AI chỉ chép vào; ghi dùng Claude Code và cách tự kiểm ở mục 6. Đã gửi Thắng (P5) | Thắng (P5) |
 | P3-04; P3-05; P3-06 (và bàn giao trước khóa P3-07) | Lượng (P3 tự quan sát Job 87); Antigravity ghi CSV/check_report và kiểm quỹ | 2026-12-14 12:00 GMT+7 | ket-qua/audit_log.csv (18 dòng, đủ 8/8 cờ seq01–04 + 4 lượt seq02); ket-qua/check_report.md | p3_audit_helper.py --check: 18/30 lượt (seq01=8/10, seq02=4/10, seq03=4/10, seq04=2/10, dư 12 lượt cho seq05); python -m labkit --checkpoint flags mã thoát 1 do duy nhất 1 lỗi trung thực `sequence_01 track 9 dùng 5 lượt (tối đa 3)`; check_report.md đủ precision phân số 8/8, nhắc seq02 0 cờ + thảo luận ngưỡng, bảng px xe đỗ/chạy từ P1/P4 và giải trình vượt lượt. Bàn giao nốt 3 cờ đợt 2 cho P2 | Khoa (P2 cập nhật flags_03/04 và khóa lock-d27), Toàn (P4), Thắng (P5) |
+| P1-05 | Hùng; Claude Code đối chiếu | 2026-12-14 12:23 GMT+7 | ket-qua/check_report.md dòng 24–27 (P3 ghi); ket-qua/flags_01–04.csv | 4/4 track bất thường trong track_health đều có cờ; seq02 0 cờ, near-miss cam03 f1–2 (4.48/3.66 px) chỉ 2 frame < calib_min_frames 3; P1 quyết định giữ moving_px 3.0, không chỉnh trước tag; Lượng đã ghi vào check_report | Lượng (P3) |
+| P1-07 | Hùng; Claude Code kiểm Git | 2026-12-14 12:23 GMT+7 | Tag lock-d27 → f71bfcb (remote); ket-qua/slide1_thresholds_handoff.md | git diff f1457aa lock-d27 -- ket-qua/thresholds.yaml rỗng (ngưỡng tại tag đúng bản P1); commit P1 b9c64ce là tổ tiên của tag; YAML sau hold-out không đổi. Căn cứ slide 1 đã bàn giao Thắng; không dùng seq05 để chỉnh ngưỡng | Khoa (P2), Thắng (P5) |
 
 Nếu nhiệm vụ phải mở lại, giữ dòng cũ, thêm dòng nêu lý do và kết quả kiểm lại. Tạo bộ mẫu kế hoạch không phải minh chứng rằng nhiệm vụ lab đã xong; chỉ các việc có kết quả thực tế và minh chứng tương ứng mới được tick.
 
