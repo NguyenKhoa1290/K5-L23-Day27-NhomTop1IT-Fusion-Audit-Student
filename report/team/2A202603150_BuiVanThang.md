@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Day 27 — Bùi Văn Thắng
 
-**Bản gửi nhóm rà soát · 14/12/2026**. Đối chiếu hồ sơ đến `4c80ce0`. P5 đã duyệt nội dung để đưa lên nhánh chung.
+**14/12/2026** · Đối chiếu hồ sơ đến `4c80ce0`.
 
 ## 1. Thông tin thành viên
 
@@ -46,7 +46,7 @@
 | Kiểm hồ sơ tại repo | `f310c69`, 12:03 GMT+7 | Checkpoint flags trả 0 với 4 lượt đã ghi. Số liệu P3 bàn giao nhiều hơn nhật ký 11 lượt. | Kết quả cũ của đợt 1 |
 | Đối chiếu sau đợt hai | `9c5129a`, 12:06 GMT+7 | 8/8 theo P3, 7/7 trên CSV. Mục 6 và 11 ghi 18 dòng, 17 tổ hợp ảnh và kết quả flags = 1. | P2 bổ sung kết quả từ dòng 17 tại `f436610` |
 | Bàn giao bản trình bày và báo cáo | `eaea47e`, đối chiếu tiếp `7815516` | Tính lại tốc độ từ tọa độ tâm, khớp 95 và 91 m/s. Cập nhật trang 4–5. | Chờ P3 đối chiếu 4 lượt và P2 cập nhật CSV |
-| Kiểm thuộc tính cuboid với Codex | Task 66, job 88, frame 60, track 5, bảng DETAILS | Kích thước khớp [dòng 2 của flags_04.csv](../../ket-qua/flags_04.csv) | Chỉ đọc số liệu. Dòng 18 nhật ký thuộc P4. |
+| Kiểm thuộc tính cuboid | Task 66, job 88, frame 60, track 5, bảng DETAILS | Kích thước khớp [dòng 2 của flags_04.csv](../../ket-qua/flags_04.csv) | Chỉ đọc số liệu. Dòng 18 nhật ký thuộc P4. |
 | Báo cáo nhóm và 5 slide | [Mục 8–10](group_report.md), [PDF](../../ket-qua/present.pdf) | Khớp SHA-256 của CSV với biên bản P2 và đối chiếu 15 dòng QC | Chờ nhóm xác nhận bàn giao |
 
 ## 5. Ghi nhận học tập bắt buộc
@@ -83,7 +83,7 @@ So sánh xe đỗ và xe chạy trên cùng camera giúp tách sai lệch chung 
 
 Phần hữu ích nhất của công việc tổng hợp là chỉ ra vì sao hai nguồn có thể khác nhau dù cùng mô tả một đối tượng. Ví dụ, track 5 trên sequence 04 dài 9,50 m trong CSV gốc và 4,89 m trong biên bản sau sửa. Báo cáo giữ cả hai giá trị, kèm phiên bản và thời điểm đo. Nhóm chưa chốt tỷ lệ đóng góp.
 
-**Cách kiểm lại nội dung AI.** Codex hỗ trợ đọc tài liệu, tính số liệu và dựng PDF. Các bước dưới đây đã được kiểm bằng công cụ. P5 cần tự đối chiếu trước khi xác nhận.
+**Sử dụng AI và kiểm tra.** Codex hỗ trợ tổng hợp tài liệu, tính toán, soạn báo cáo (gồm mục 7) và dựng PDF. Bốn bước dưới đây dùng để đối chiếu kết quả với nguồn.
 
 1. Cộng số track từ bốn bảng sức khỏe, đối chiếu 41 track với 808 lần xuất hiện. Kiểm riêng track 90 vì chỉ có 8 frame. Sau khi bỏ track này, task 66 còn 800 cuboid.
 2. Đối chiếu từng cờ với CSV và nhật ký. Tám cờ thực hành đã có `yes/yes`. Ba cờ trên 05 còn trống hai trường xác nhận, nên trang 4 tách nhận định của AI khỏi kết quả P3 đã ghi.
@@ -91,8 +91,6 @@ Phần hữu ích nhất của công việc tổng hợp là chỉ ra vì sao ha
 4. Kiểm 5 trang PDF, nguồn và đơn vị. Đối chiếu lỗi 5/3 với [biên bản giải trình](../../ket-qua/giai_trinh_vi_pham_quy.md). Nhóm tự đánh giá 0/4 phần quỹ, chưa có điểm chính thức. Lượt rà của P5 dùng số liệu và văn bản. Các lượt AI xem ảnh do P2 điều phối được giải trình trong báo cáo nhóm.
 
 ## 7. Exit ticket
-
-*Codex hỗ trợ soạn ba câu trả lời dưới đây. P5 đã duyệt bản gửi nhóm.*
 
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
 

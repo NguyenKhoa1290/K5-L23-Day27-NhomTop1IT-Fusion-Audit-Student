@@ -25,7 +25,7 @@
 | P2 · Nguyễn Đăng Khoa | 2A202603168 | Kỹ thuật, Git, checkpoint | [Biên bản nhập và kiểm calibration](../../ket-qua/cvat_setup.md), `37cfc3e`, `5f556a2`, `10e7daa`. Đã đồng bộ 8 cờ tại `f436610`, khóa tại `f71bfcb` và xuất hold-out tại `57dc872`. |
 | P3 · Lê Đức Lượng | 2A202603137 | Nhật ký và precision | Đã bàn giao 18 dòng nhật ký và bảng đúng/sai tại `ad0ee78`, ghi rõ vi phạm giới hạn theo track. |
 | P4 · Trịnh Xuân Toàn | 2A202603121 | Nguyên nhân và quyết định | Chốt 15 dòng QC và điều kiện Hold cho 05 tại `a001364`. |
-| P5 · Bùi Văn Thắng | 2A202603150 | Tiến độ, báo cáo và trình bày | Đã bổ sung email tại `7df1a3f`. Đối chiếu các nguồn ở mục 5–9 và chuẩn bị [5 slide](../../ket-qua/present.pdf) với hỗ trợ của Codex. |
+| P5 · Bùi Văn Thắng | 2A202603150 | Tiến độ, báo cáo và trình bày | Đã bổ sung email tại `7df1a3f`. Đối chiếu các nguồn ở mục 5–9 và chuẩn bị [5 slide](../../ket-qua/present.pdf). |
 
 Các thành viên cần xác nhận đóng góp thực tế khi bàn giao báo cáo cá nhân. Chưa có tỷ lệ đóng góp được nhóm thống nhất.
 
@@ -57,7 +57,7 @@ Khi ghép cờ với nhật ký, nhóm dùng số frame nguồn tính từ 0. C�
 | T2 · 40 phút | `track_health_01.csv` đến `track_health_04.csv`, `thresholds.yaml` | P1 đã bàn giao ngưỡng. P2 kiểm tra cấu trúc đạt lúc 11:14:55 GMT+7. |
 | T3 · 80 phút | Cờ 01–04, nhật ký, báo cáo xác nhận, tag | 8/8 cờ đã ghi nhận. Đã khóa tại `f71bfcb`, còn lỗi vượt quỹ ảnh. |
 | T4 · 95 phút | `flags_holdout.csv` và checkpoint | Chạy một lần lúc 12:19:42 GMT+7. Có 3 cờ chờ P3 đối chiếu biên bản AI. Checkpoint trả 1. |
-| T5 · 135 phút | QC, quyết định, báo cáo, PDF và checkpoint cuối | Đã có QC, quyết định và PDF 5 trang. P3 cần điền báo cáo. P5 đã duyệt bản gửi nhóm. |
+| T5 · 135 phút | QC, quyết định, báo cáo, PDF và checkpoint cuối | Đã có QC, quyết định và PDF 5 trang. P3 cần điền báo cáo. |
 | T6 · 180 phút | Trình bày 6 phút, chất vấn 3 phút, nộp LMS | Chờ phân công trình bày và từng thành viên xác nhận nộp. |
 
 ## 4. Kết quả T1 — Ba nhân chứng
@@ -256,7 +256,7 @@ P1 ghi nhận coach cho phép hỗ trợ soạn báo cáo. Hai biên bản của
 - [Trịnh Xuân Toàn — 2A202603121](2A202603121_TrinhXuanToan.md).
 - [Bùi Văn Thắng — 2A202603150](2A202603150_BuiVanThang.md).
 
-P1 đã bàn giao báo cáo cá nhân và ba câu Exit ticket. P4 đã bổ sung cả ba câu tại `f310c69`. P2 đã bổ sung phần kỹ thuật và bản trả lời, còn chờ xác nhận cá nhân. P3 còn chỗ trống trong báo cáo. P5 đã duyệt bản gửi nhóm, có ghi rõ hỗ trợ của Codex ở mục 6–7.
+P1 đã bàn giao báo cáo cá nhân và ba câu Exit ticket. P4 đã bổ sung cả ba câu tại `f310c69`. P2 đã bổ sung phần kỹ thuật và bản trả lời, còn chờ xác nhận cá nhân. P3 còn chỗ trống trong báo cáo. Báo cáo P5 đã có đủ ba câu trả lời.
 
 | Checkpoint | Mã thoát / kết quả thực tế | Người kiểm | Commit / thời điểm |
 | --- | --- | --- | --- |
