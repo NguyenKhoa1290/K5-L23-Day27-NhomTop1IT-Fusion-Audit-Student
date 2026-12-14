@@ -34,9 +34,9 @@ Theo yêu cầu của Khoa, cả 4 job được gán cho tài khoản dùng chun
 - API tạo task: trả 201, task ID 66; tải dữ liệu: trả 202, yêu cầu xử lý kết thúc ở trạng thái `finished`.
 - Metadata: task `dimension=3d`, size 80; thứ tự frame khớp ánh xạ và cả 80 frame đều có 3 ảnh ngữ cảnh.
 - API annotation: 41 track tổng; kiểm từng job có đúng sequence, 10/10/10/11 track hoạt động và 200/200/200/208 cuboid. Cả 4 job đã gán cho `nguyenkhoa`.
-- Đã đóng gói 240 sidecar calibration `.jpg.json` theo build_cvat_task.py. **CVAT 2.74.1 thấp hơn bản ≥ 2.84 mà đề yêu cầu cho chiếu cuboid 3D lên ảnh camera.** Nhập được point cloud, ảnh ngữ cảnh và cuboid chưa chứng minh chức năng chiếu đã dùng được; lần kiểm này không quan sát hình ảnh hoặc xác nhận phép chiếu trên giao diện.
+- Đã đóng gói 240 sidecar calibration `.jpg.json` theo build_cvat_task.py. **Bản đang chạy có overlay calib tùy chỉnh dù API server báo 2.74.1**; xem mục 5. Kết luận ban đầu chỉ dựa phiên bản chưa xét tùy chỉnh, không đủ để khẳng định phải nâng cấp. Việc nhập point cloud/ảnh/cuboid vẫn chưa xác nhận phép chiếu đúng với calib Day 27 trên giao diện.
 - `python -X utf8 check_setup.py --data data`: báo “Sẵn sàng” cho script/dữ liệu.
-- `python -X utf8 check_setup.py --data data --cvat-url http://localhost:8080`: chưa đạt vì CVAT 2.74.1; không báo thiếu dữ liệu như lần kiểm trước.
+- `python -X utf8 check_setup.py --data data --cvat-url http://localhost:8080`: bộ kiểm gốc chưa đạt do điều kiện số phiên bản 2.74.1 < 2.84; bộ kiểm này không phát hiện overlay tùy chỉnh. Không sửa bộ kiểm để bỏ qua lỗi; bổ sung minh chứng khả năng của bản tùy chỉnh ở mục 5.
 - `python -X utf8 -m labkit --checkpoint team`: chưa đạt vì TEAM.md còn placeholder (email P5 và ghi nhận T1 chưa hoàn thiện).
 - Chưa thay đổi phiên bản server, chưa kiểm định cờ, chưa tạo tag lock-d27 và chưa chạy sequence_05.
 
@@ -47,6 +47,21 @@ Theo yêu cầu của Khoa, cả 4 job được gán cho tài khoản dùng chun
 - Ánh xạ frame, payload nhãn và kết quả kiểm API: `local/cvat_168_frame_map.csv`, `local/cvat_168_annotations.json`, `local/cvat_168_verification.json` — không commit.
 - Đã kiểm `git check-ignore` xác nhận dữ liệu/nhãn cục bộ và zip gốc bị bỏ qua; tài liệu này chỉ ghi số tổng hợp và liên kết task/job.
 - Khoa có thể mở job 86; nhóm dùng job 85 cho phần làm quen T1. Hoàn thiện email P5 và quan sát T1 bằng kết quả thực tế, rồi kiểm checkpoint team.
-- Để làm chức năng chiếu cuboid theo đề, cần xử lý chênh lệch phiên bản CVAT và kiểm lại khả năng calibration. Không tick G-T1-01/P2-02 chỉ từ việc nhập xong task.
+- Bước kỹ thuật còn lại là kiểm/nạp calib Day 27 đúng định dạng và đúng frame cho overlay tùy chỉnh, rồi xác nhận phép chiếu thực tế. Không mặc định nâng cấp server chỉ từ số phiên bản; không tick G-T1-01/P2-02 từ việc nhập xong task.
+
+## 5. Kiểm tra chức năng calib tùy chỉnh đang chạy
+
+Theo câu hỏi của Khoa sau khi bàn giao, đã kiểm mã/config trong container UI và nội dung HTTP phục vụ trực tiếp:
+
+- Image UI: `cvat/ui:local-intensity-fix`. Nginx mount và phục vụ `vf-cuboid-overlay.js`; trang gốc có script `/vf-cuboid-overlay.js`. Bản HTTP trùng bản trong container, SHA-256 `fda6beec859a678d69262b7d175ea1ff1743f590b6939dfc3e53c9c56c98a5da`.
+- Có chức năng chiếu cuboid 3D lên camera, bật/tắt “Chiếu 3D”, lưới “Cam 3D” và nút tùy chọn “Nạp calib (json / txt)”.
+- Parser hỗ trợ JSON kiểu VF/ONCE, camera JSON tổng quát và KITTI TXT; có xử lý nội/ngoại tham số và distortion. Phạm vi calib: task, project hoặc global.
+- Calib tùy chỉnh lưu trong **localStorage của trình duyệt theo origin**, không được lưu chung theo tài khoản trên server. Cùng đăng nhập không tự đồng bộ calib giữa các máy; localhost và domain public cũng là các origin khác nhau.
+- Đã chạy parser hiện có trong môi trường cô lập, không mở ảnh: `calib_log.json` của Day 27 bị từ chối vì cấu trúc là `intrinsic`, `image_size`, `cam_to_velo_by_frame`; parser đang biên dịch bộ camera tĩnh, chưa xử lý trực tiếp cấu trúc calibration theo frame này.
+- Thử chuyển một frame thành JSON camera chuẩn **chỉ trong bộ nhớ**: parser nhận đúng cam01/cam03/cam05. Không xuất/nạp calib tĩnh một frame để dùng cho toàn bộ task 80 frame.
+- Task 66 gộp 4 sequence: cần chọn đúng calibration theo sequence và frame khi nối vào overlay. Phiên nhập bằng API chưa cấu hình calibration trong localStorage; chưa kiểm trạng thái calib mà Khoa có thể đã nạp trong trình duyệt.
+- Đây là kiểm mã/parser và đường phục vụ, chưa kiểm hình ảnh hoặc kết luận phép chiếu của task 66 đã đúng.
+
+Minh chứng cục bộ không commit: `local/vf-cuboid-overlay.running.js` (parser từ dòng 201, scope từ dòng 300, điều khiển từ dòng 819), `local/cvat-index.running.html`, `local/cvat-nginx.running.conf`, `local/cvat_calib_custom_check.json`.
 
 Tham chiếu: [kế hoạch nhóm](../KE_HOACH_NHOM.md), [TEAM.md](../TEAM.md), [sổ lab](../ngay-27/lab-27.md).

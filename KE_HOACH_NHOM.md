@@ -7,7 +7,7 @@
 - Nhóm trưởng: **Nguyễn Đăng Khoa — 2A202603168 (P2)**.
 - Tên nhóm / lớp / nhánh A, B hoặc C / ngày lab: điền và thống nhất tại [TEAM.md](TEAM.md).
 - Thông tin Khoa đã điền tại TEAM.md: nhóm **168**, lớp **L2**, nhánh **A**, ngày lab **14/12/2026**. Email P5 và ghi nhận T1 còn để trống; chưa suy ra các thành viên đã xác nhận toàn bộ phân công.
-- Cập nhật triển khai theo chỉ đạo Khoa: dùng chung tài khoản trên CVAT `http://localhost:8080`, tạo một task mới cho sequence 01–04, chia job theo sequence. Bố trí này thay cho đề xuất mỗi người một máy; không ghi mật khẩu vào hồ sơ. Server kiểm tra hiện báo 2.74.1, cần phân biệt nhập dữ liệu thành công với chức năng chiếu cuboid yêu cầu bản ≥ 2.84.
+- Cập nhật triển khai theo chỉ đạo Khoa: dùng chung tài khoản trên CVAT `http://localhost:8080`, tạo một task mới cho sequence 01–04, chia job theo sequence. Bố trí này thay cho đề xuất mỗi người một máy; không ghi mật khẩu vào hồ sơ. Server báo 2.74.1 nhưng UI đang tải overlay calib/chiếu 3D tùy chỉnh; cần đánh giá khả năng theo mã/cấu hình thực tế, không chỉ số phiên bản. Parser hiện chưa đọc trực tiếp calib_log.json theo frame của Day 27.
 - Mốc thời gian dưới đây tính từ lúc bắt đầu buổi lab; ngày giờ nhật ký dùng GMT+7.
 - Tình trạng lúc lập kế hoạch: đã có bộ mẫu báo cáo; `ket-qua/` mới có `.gitkeep`, chưa có kết quả kỹ thuật để xác nhận hoàn thành chặng lab.
 - Căn cứ: [sổ lab](ngay-27/lab-27.md), [checkpoint](CHECKPOINTS.md), [rubric](RUBRIC.md), [quy định làm bài](RULES.md), [quy định nộp](SUBMISSION.md).
@@ -48,6 +48,8 @@
 - [ ] **G-PRE-04 — Cả nhóm:** ghi công cụ AI sẽ dùng, phạm vi coach cho phép và cách kiểm lại tại mục 11; không mặc định việc có dùng AI đồng nghĩa coach đã xác nhận mọi phạm vi.
 
 ### 3.2. T1 — Ba nhân chứng, phút 0–15
+
+- [x] **CALIB-01 — AI hỗ trợ Khoa:** đã xác nhận UI đang tải vf-cuboid-overlay.js có Chiếu 3D/Cam 3D/Nạp calib JSON-TXT; kiểm parser với calib Day 27 và sửa nhận định dựa phiên bản. Minh chứng tại ket-qua/cvat_setup.md mục 5; hoàn thành kiểm mã/cấu hình, chưa cấu hình calib task 66 hoặc quan sát phép chiếu bằng mắt.
 
 - [x] **CVAT-01 — AI hỗ trợ Khoa theo yêu cầu tạo task mới:** nhập sequence 01–04 vào task 66, chia job 85–88, gán tài khoản dùng chung, kiểm 80 frame/240 ảnh/41 track/808 cuboid qua API. Minh chứng tại ket-qua/cvat_setup.md và mục 10; chỉ hoàn thành nhập dữ liệu, chưa xác nhận chức năng chiếu cuboid yêu cầu bản ≥ 2.84.
 
@@ -172,8 +174,9 @@ Thêm dòng khi nhận việc. Trạng thái: Đang làm / Bị chặn / Chờ b
 | --- | --- | --- | --- | --- | --- | --- |
 | DOC-01 | P2 — Nguyễn Đăng Khoa | Codex theo yêu cầu Khoa | AGENTS.md; KE_HOACH_NHOM.md; TEAM.md; report/team/README.md | Hoàn thành tạo tài liệu | 2026-12-14, cập nhật sau lượt kiểm 10:10 GMT+7 | Bàn giao Khoa sử dụng; chưa thực hiện nhiệm vụ lab |
 | P2-02 | P2 — Nguyễn Đăng Khoa | Codex hỗ trợ kiểm tra sau khi Khoa cập nhật TEAM.md | KE_HOACH_NHOM.md; chỉ đọc môi trường, chưa sửa mã hay dữ liệu | Bị chặn | 2026-12-14 10:21:13 GMT+7 | Thiếu sequence trong data/; CVAT localhost:8080 từ chối kết nối. Khoa nhận dữ liệu coach, giải nén và khởi động CVAT rồi kiểm lại; chưa tick nhiệm vụ |
-| G-T1-01; P2-02 (tiếp tục) | P2 — Nguyễn Đăng Khoa | Codex được Khoa giao giải nén và nhập CVAT | data/; local/; zip ngoài repo; task mới CVAT; ket-qua/cvat_setup.md; TEAM.md; KE_HOACH_NHOM.md; báo cáo cá nhân P2 | Bị chặn một phần sau nhập dữ liệu | 2026-12-14 10:31:57 GMT+7 | Đã nhập task 66/job 85–88. Dữ liệu đạt check_setup; CVAT 2.74.1 chưa đạt yêu cầu chiếu cuboid, checkpoint team còn placeholder; không tick hai nhiệm vụ tổng |
+| G-T1-01; P2-02 (tiếp tục) | P2 — Nguyễn Đăng Khoa | Codex được Khoa giao giải nén và nhập CVAT | data/; local/; zip ngoài repo; task mới CVAT; ket-qua/cvat_setup.md; TEAM.md; KE_HOACH_NHOM.md; báo cáo cá nhân P2 | Chờ kiểm/nạp calib đúng định dạng và hoàn thiện T1 | 2026-12-14, cập nhật sau CALIB-01 | Đã nhập task 66/job 85–88 và xác nhận có overlay tùy chỉnh. Cần tương thích calib Day 27 theo frame; bộ kiểm gốc vẫn báo điều kiện phiên bản, checkpoint team còn placeholder; không tick hai nhiệm vụ tổng |
 | CVAT-01 | P2 — Nguyễn Đăng Khoa | Codex theo chỉ đạo Khoa | Task 66/job 85–88; ket-qua/cvat_setup.md; hồ sơ liên quan | Hoàn thành nhập và kiểm API | 2026-12-14 10:31:57 GMT+7 | Bàn giao Khoa job 86; Hùng 85, Lượng 87, Toàn 88 theo phân công nội bộ; cùng đăng nhập tài khoản Khoa yêu cầu |
+| CALIB-01 | P2 — Nguyễn Đăng Khoa | Codex theo câu hỏi về calib tùy chỉnh của Khoa | local/ (bản sao mã đang chạy); KE_HOACH_NHOM.md; ket-qua/cvat_setup.md; TEAM.md; báo cáo cá nhân P2 | Hoàn thành kiểm mã và parser | 2026-12-14, sau lượt kiểm 10:40 GMT+7 | Xác nhận UI nạp overlay, parser nhận calib JSON/TXT, lưu localStorage. Calib Day 27 chưa đọc trực tiếp; chưa kiểm hoặc sửa calib trong trình duyệt |
 
 Khi kết thúc, cập nhật trạng thái dòng đã nhận và ghi người nhận bàn giao. Nếu hai người đã lỡ sửa cùng tệp, dừng ghi đè, so sánh thay đổi và phối hợp hợp nhất; không tự xóa phần của nhau.
 
@@ -187,6 +190,7 @@ Mỗi mục tick phải có ít nhất một dòng ở đây. Dùng mã commit n
 | P2-02 (kiểm tra chưa đạt, không tick) | Codex hỗ trợ Khoa | 2026-12-14 10:21:13 GMT+7 | Lệnh python -X utf8 check_setup.py --data data --cvat-url http://localhost:8080; TEAM.md mục thông tin nhóm | Mã thoát 1: data không có sequence_0N; CVAT không kết nối được, WinError 10061. Không có lỗi phụ thuộc được liệt kê trong lần kiểm này; chưa dựng task 3D/chạy checkpoint team | Khoa |
 | CVAT-01 | Codex theo yêu cầu Khoa | 2026-12-14 10:31:57 GMT+7 | ket-qua/cvat_setup.md; task http://localhost:8080/tasks/66; local/cvat_168_verification.json | API tạo trả 201, tải trả 202, xử lý finished; size 80/dimension 3d, 80 frame có 3 context ảnh; 4 job đúng sequence với 10/10/10/11 track và 200/200/200/208 cuboid; đã gán nguyenkhoa. Đã kiểm dữ liệu/zip bị Git bỏ qua, chưa xem ảnh | Khoa nhận job 86 và biên bản nhập |
 | P2-02; G-T1-01 (chưa tick) | Codex hỗ trợ Khoa | 2026-12-14 10:31:57 GMT+7 | check_setup.py, checkpoint team; ket-qua/cvat_setup.md | Kiểm script/dữ liệu báo sẵn sàng; kiểm CVAT còn lỗi phiên bản 2.74.1; checkpoint team báo placeholder. Chưa quan sát T1 hay xác nhận chiếu cuboid | Khoa xử lý giới hạn phiên bản và thông tin/quan sát còn thiếu |
+| CALIB-01 | Codex hỗ trợ Khoa | 2026-12-14, sau lượt kiểm 10:40 GMT+7 | ket-qua/cvat_setup.md mục 5; local/vf-cuboid-overlay.running.js; local/cvat_calib_custom_check.json | HTTP script khớp container theo SHA-256, index đang nạp overlay. Parser thực tế từ chối calib_log.json, nhận mẫu camera một frame chuyển trong bộ nhớ đủ 3 cam; đã ghi rõ lưu localStorage và chưa có chọn calib Day 27 theo frame. Sửa nhận định chỉ dựa version trong hồ sơ, không sửa checker | Khoa nhận kết quả xác minh, chưa có xác nhận kiểm phép chiếu bằng mắt |
 
 Nếu nhiệm vụ phải mở lại, giữ dòng cũ, thêm dòng nêu lý do và kết quả kiểm lại. Tạo bộ mẫu kế hoạch không phải minh chứng rằng nhiệm vụ lab đã xong; chỉ các việc có kết quả thực tế và minh chứng tương ứng mới được tick.
 
@@ -211,6 +215,7 @@ Ghi thay đổi phân công/nhánh/tiêu chí do người dùng hoặc coach cun
 | 2026-12-14 10:21:13 GMT+7 | P2-02; G-PRE-03 | Kiểm môi trường chưa đạt vì thiếu dữ liệu và CVAT chưa kết nối được | check_setup.py trả mã thoát 1; P2 phụ trách | Nhận gói thực hành từ coach, giải nén seq01–04 vào data/, khởi động CVAT rồi chạy lại kiểm tra; chưa xử lý seq05 |
 | 2026-12-14 10:27:50 GMT+7 | G-T1-01; P2-02; bố trí CVAT | Khoa yêu cầu tạo task/job mới và dùng chung tài khoản qua port public, xác nhận server localhost:8080; thay bố trí nhiều máy. API server báo 2.74.1, đăng nhập thành công, tài khoản chưa có task | Chỉ đạo trực tiếp của Khoa trong phiên; API /api/server/about và /api/tasks | Giải nén seq01–04, đóng gói một task và chia 4 job; ghi rõ giới hạn chiếu cuboid của phiên bản hiện tại, chưa tự nâng cấp server |
 | 2026-12-14 10:31:57 GMT+7 | CVAT-01; G-T1-01; P2-02 | Đã tạo task 66/job 85–88, nạp đủ dữ liệu và cuboid; thêm CVAT-01 để ghi riêng phần đã hoàn thành. CVAT 2.74.1 chưa đạt yêu cầu phép chiếu; TEAM.md còn email P5 và quan sát T1. Không có seq05 trong gói và chưa chạy hold-out | API CVAT, check_setup.py, checkpoint team; P2 phụ trách | Khoa mở job 86; xử lý phiên bản CVAT, hoàn thiện T1 rồi kiểm lại trước khi tick nhiệm vụ tổng |
+| 2026-12-14, sau lượt kiểm 10:40 GMT+7 | CALIB-01; G-T1-01; P2-02 | Đính chính nhận định trước: có calib/chiếu cuboid tùy chỉnh đang nạp trên UI 2.74.1; không thể kết luận bắt buộc nâng cấp chỉ theo phiên bản. Cần tương thích định dạng calib Day 27 theo sequence/frame và xác nhận thực tế | Khoa nhắc chức năng calib tùy chỉnh; mã overlay/Nginx/index và kiểm parser thực tế | Giữ checker gốc, ghi giới hạn của kiểm version; chưa tick nhiệm vụ tích hợp/quan sát và chưa thay đổi server |
 
 ## 13. Nhánh B/C và phần cộng điểm (có điều kiện)
 
