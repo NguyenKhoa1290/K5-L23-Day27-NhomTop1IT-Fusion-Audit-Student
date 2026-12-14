@@ -71,3 +71,7 @@ report/team/MSSV_HoTen.md
 - [Trịnh Xuân Toàn — 2A202603121](report/team/2A202603121_TrinhXuanToan.md).
 - [Bùi Văn Thắng — 2A202603150](report/team/2A202603150_BuiVanThang.md).
 - [Báo cáo nhóm](report/team/group_report.md), [hướng dẫn điền](report/team/README.md).
+
+## Chỉ đạo tiếp tục mốc khóa và hold-out — 2026-12-14T12:19:01+07:00
+
+Khoa giao P2/Codex gắn `lock-d27` và chạy seq05 đúng một lần sau tag đã push. Checkpoint flags vẫn trả1 do seq01/track9 dùng5/3 lượt; giữ nguyên sai lệch, không nhận là coach đã miễn vi phạm. Ngưỡng giữ nguyên f1457aa. P2-07 do P2/Codex nhận độc quyền tại kế hoạch; P3 tiếp tục giữ audit_log, P4 chốt QC/decision sau khi nhận cờ tự động.
