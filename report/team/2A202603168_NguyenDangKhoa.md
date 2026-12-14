@@ -19,8 +19,8 @@
 | --- | --- | --- | --- |
 | T1–T6 | Chủ trì thống nhất phân công, xử lý vướng mắc và cùng nhóm rà soát kết quả cuối; nhận cập nhật tiến độ từ P5 | TEAM.md; ghi nhận phân công, xử lý vướng mắc và rà soát | ... |
 | T1, trước phút 15 | Kiểm môi trường, hỗ trợ dựng task CVAT và phân phối sequence theo bố trí dùng chung Khoa yêu cầu | Kết quả check_setup.py; task 66 và job 85–88; ket-qua/cvat_setup.md | AI đã hỗ trợ nhập 80 frame/240 ảnh/41 track và nạp calib theo 80 frame dùng chung; phép chiếu được đối chiếu bằng số. Chưa quan sát T1/cờ; bộ kiểm gốc báo phiên bản 2.74.1 và checkpoint team còn placeholder |
-| T2, trước phút 40 | Xuất bảng sức khỏe sequence 01–04, bàn giao P1 phân tích | ket-qua/track_health_01.csv đến track_health_04.csv | AI hỗ trợ đã chạy đủ 4 bảng, kiểm đúng schema 9 cột và 10/10/10/11 track; đầu vào sẵn bàn giao P1. Chờ P1 chọn ngưỡng và cùng kiểm thresholds |
-| T3, trước phút 80 | Chạy bộ kiểm tra với ngưỡng của P1; cập nhật checked/correct theo xác nhận của nhóm do P3 tập hợp | ket-qua/flags_01.csv đến flags_04.csv | ... |
+| T2, trước phút 40 | Xuất bảng sức khỏe sequence 01–04, bàn giao P1 phân tích | ket-qua/track_health_01.csv đến track_health_04.csv | Đủ 4 bảng 10/10/10/11 track; P1 đã nhận và bàn giao ngưỡng. AI hỗ trợ Khoa chạy checkpoint thresholds đạt mã 0 lúc 11:14:55 GMT+7 ngày 14/12/2026 |
+| T3, trước phút 80 | Chạy bộ kiểm tra với ngưỡng của P1; cập nhật checked/correct theo xác nhận của nhóm do P3 tập hợp | ket-qua/flags_01.csv đến flags_04.csv | Đã xuất cờ theo YAML P1: seq01/02/03/04 có 2/0/4/2 cờ, tổng 8. checked/correct đang trống, bàn giao P3 xác nhận; phần cập nhật sau xác nhận chưa hoàn thành |
 | Phút 80 | Chạy checkpoint flags; commit, tạo và push tag lock-d27 trước hold-out | Mã commit/tag, thời điểm và kết quả checkpoint | ... |
 | T4, phút 80–95 | Chạy sequence 05 đúng một lần với ngưỡng khóa; không điều chỉnh lại để tối ưu kết quả | ket-qua/flags_holdout.csv | ... |
 | T5, trước phút 135 | Cùng P5 kiểm hồ sơ cuối, chạy checkpoint submit và ghi kết quả thực tế | Mã thoát, lỗi đã xử lý, mã commit bài nộp | ... |
@@ -31,11 +31,11 @@ Bàn giao đề xuất: Nhận ngưỡng từ P1, kết quả duyệt từ P3; b
 
 - Phân công đã thống nhất, vướng mắc đã xử lý và kết quả rà soát với nhóm: ...
 - Hệ điều hành, phiên bản Python/CVAT và kết quả kiểm môi trường: Windows, Python 3.11.9, CVAT 2.74.1; check_setup với dữ liệu báo sẵn sàng, kiểm phiên bản gốc chưa đạt ≥ 2.84. AI đã tích hợp calib Day 27 theo 80 frame vào overlay tùy chỉnh và đối chiếu 19.392 điểm chiếu, sai số lớn nhất khoảng 1.82e-12 px. Minh chứng tại ket-qua/cvat_setup.md mục 6; chưa xác nhận quan sát CVAT bằng mắt.
-- Lệnh thực tế đã chạy, đầu vào, đầu ra và thời điểm: AI hỗ trợ chạy python -m labkit --health sequence_01 đến sequence_04 ngày 14/12/2026 khoảng 11:00–11:08 GMT+7, xuất 4 track_health CSV. Đã đọc job86/annotation/ảnh ngữ cảnh qua API để kiểm mẫu theo ngoại lệ Khoa cho phép; kết quả tại ket-qua/p2_seq02_review.md. Chưa chạy flags chính thức theo ngưỡng P1.
+- Lệnh thực tế đã chạy, đầu vào, đầu ra và thời điểm: AI hỗ trợ xuất 4 track_health CSV khoảng 11:00–11:08 GMT+7; kiểm mẫu job86 qua API theo ngoại lệ Khoa cho phép, kết quả tại ket-qua/p2_seq02_review.md. Sau bàn giao P1, lúc 11:14:55 GMT+7 ngày 14/12/2026 đã chạy python -m labkit --checkpoint thresholds và 4 lệnh fusion_checks_l2.py dùng ket-qua/thresholds.yaml, tất cả mã thoát 0; xuất flags_01–04.csv có tổng 8 cờ. Minh chứng tại ket-qua/p2_flags_handoff.md.
 - Mã commit lock-d27, thời điểm push tag, ngưỡng dùng cho hold-out và số lần chạy: ...
 - Lỗi thực tế khi chạy script/checkpoint và cách xử lý: ...
 - Người phối hợp và ranh giới phần việc của tôi: ...
-- Phần chưa hoàn thành, lý do và việc cần làm tiếp: chờ P1 chọn thresholds.yaml; P3 ghi/gộp 4 lượt do AI hỗ trợ vào nhật ký; Khoa rà 5 cuboid frame task21 khác nguồn. Chưa có kết luận Release, chưa đổi job sang hoàn tất hoặc chạy hold-out.
+- Phần chưa hoàn thành, lý do và việc cần làm tiếp: đã có YAML P1 và 8 cờ tự động, chờ P3/nhóm xác nhận để cập nhật checked/correct, nhật ký/check_report; P3 gộp 4 lượt AI kiểm mẫu seq02, Khoa rà 5 cuboid frame task21 khác nguồn. Chưa có kết luận Release, chưa đổi job sang hoàn tất hoặc chạy hold-out.
 
 ## 4. Minh chứng đóng góp
 
@@ -43,6 +43,7 @@ Ghi đúng tệp và dòng/khóa/track hoặc mã commit để kiểm lại; kh�
 
 | Công việc đã làm | Tệp / vị trí dòng hoặc khóa | Số đo hoặc thay đổi cụ thể | Commit / người đối chiếu |
 | --- | --- | --- | --- |
+| Khoa giao AI kiểm ngưỡng P1 và xuất cờ T3 | ket-qua/p2_flags_handoff.md; flags_01–04.csv; local/p2_thresholds_flags_run.json | checkpoint thresholds mã 0, 4 lệnh xuất mã 0; 2/0/4/2 cờ. Giữ hash ngưỡng và calib_deg 0.5, chưa xác nhận đúng/sai | 14/12/2026 11:14:55 GMT+7; P3 nhận cờ, P1 rà ngưỡng |
 | Khoa giao AI xuất số liệu và kiểm mẫu job86, cho phép xem ảnh trong phiên | ket-qua/track_health_01–04.csv; ket-qua/p2_seq02_review.md; job86 frame21/29/39 | 4 tổ hợp ảnh được xem, track7/8/10; số điểm LiDAR hỗ trợ 580/580/376/375. 5 cuboid frame21 khác nguồn được ghi riêng; annotation trước/sau phiên không đổi. Đây là phần AI hỗ trợ, không ghi là Khoa tự quan sát | P2-CVAT-02; 14/12/2026 11:08 GMT+7, chờ Khoa/P3 kiểm và tiếp nhận |
 | Khoa giao AI tạo task mới, nhập dữ liệu và cuboid, chia job dùng chung | ket-qua/cvat_setup.md; task 66, job 85–88; local/cvat_168_verification.json | 80 frame, 240 ảnh, 41 track, 808 cuboid theo frame; job 86 tương ứng sequence_02. Chưa phải xác nhận cờ hoặc phép chiếu | Chưa commit; Khoa nhận bàn giao, chưa ghi xác nhận kiểm bằng mắt |
 | Khoa giao AI nạp calib Day 27 vào overlay dùng chung | ket-qua/cvat_setup.md mục 6; local/day27_calibration_manifest.json; mã overlay WSL có bản sao lưu | 80 bộ theo frame/240 camera calibration, tự nạp cho task 66; đối chiếu 19.392 điểm chiếu và kiểm giữ calib task khác. Phần triển khai do AI thực hiện theo yêu cầu, chưa nhận thay quan sát cá nhân | CALIB-02; triển khai 14/12/2026 10:48:07 GMT+7, chờ Khoa tải lại trang và quan sát thực tế |

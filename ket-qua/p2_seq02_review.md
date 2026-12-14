@@ -61,6 +61,8 @@ P3 đối chiếu lượt trùng rồi ghi 4 dòng theo bảng P2-AI-01..04 vào
 
 ## Bàn giao và việc còn chờ
 
+- Cập nhật **14/12/2026 11:14:55 GMT+7**: P1 đã bàn giao YAML; P2 chạy checkpoint thresholds đạt và xuất flags_02.csv chính thức theo ngưỡng này, vẫn **0 cờ**. Xem [bàn giao cờ toàn nhóm](p2_flags_handoff.md). Phần chẩn đoán mặc định phía trên giữ lại như lịch sử lựa chọn mẫu; không thay bằng kết luận Release.
+
 - Hùng/P1: nhận 4 bảng sức khỏe để chọn ngưỡng. Khoa chưa chốt thay ngưỡng của P1.
 - Lượng/P3: đã chuẩn bị đủ dữ kiện 4 lượt trong báo cáo này; giữ reviewer P2 và ghi rõ AI hỗ trợ theo ngoại lệ của Khoa; đối chiếu lượt trùng và quỹ toàn nhóm trước khi ghi audit_log.
 - Toàn/P4: chỉ dùng kết luận có bằng chứng, không mặc định sequence không có cờ là sạch.

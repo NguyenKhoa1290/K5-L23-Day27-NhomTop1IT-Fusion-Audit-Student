@@ -65,11 +65,11 @@
 
 - [x] **G-T2-01 — P2 → P1:** đã xuất đủ track_health_01–04.csv với 10/10/10/11 track, kiểm đúng schema và sequence, sẵn trong workspace để bàn giao P1. Chưa có xác nhận P1 đã nhận/đọc; P2-03 vẫn chờ phối hợp kiểm ngưỡng sau khi P1 chọn.
 - [ ] **G-T2-02 — P1:** hoàn thiện `ket-qua/thresholds.yaml`: 6 ngưỡng bắt buộc (`calib_min_frames`, `moving_px`, `size_cv`, `yaw_jump_deg`, `v_max_car_ms`, `no_support_frames`) có `# lý do:` kèm số liệu; giữ `calib_deg: 0.5`, giải thích tham số phụ nếu đổi.
-- [ ] **G-T2-03 — P2/P1:** kiểm các giá trị/đơn vị và chạy checkpoint `thresholds`; ghi kết quả, bàn giao phiên bản ngưỡng dùng cho T3.
+- [x] **G-T2-03 — P2/P1:** nhận ngưỡng P1 theo bàn giao Khoa gửi; checkpoint thresholds trả 0, giữ calib_deg 0.5 và cùng hash tệp ngưỡng trong 4 lần xuất cờ. Minh chứng tại ket-qua/p2_flags_handoff.md; chưa khóa ngưỡng bằng tag.
 
 ### 3.4. T3 — Cờ, xác nhận và khóa ngưỡng, phút 40–80
 
-- [ ] **G-T3-01 — P2:** chạy 6 luật trên sequence 01–04 với ngưỡng nhóm; xuất đủ `flags_01.csv` đến `flags_04.csv`. Có bảng phân biệt cờ tự động và cờ được con người xác nhận.
+- [x] **G-T3-01 — P2:** đã chạy 6 luật trên sequence 01–04 với ngưỡng P1, xuất flags_01–04.csv có 2/0/4/2 cờ (tổng 8); bảng bàn giao phân biệt tự động với xác nhận tại ket-qua/p2_flags_handoff.md. checked/correct để trống, chưa kết luận cờ đúng/sai.
 - [ ] **G-T3-02 — Cả nhóm, P3 quản quỹ:** duyệt ít nhất 3 cờ/luật hoặc tất cả nếu ít hơn, theo ưu tiên từ số liệu; không dùng số cờ làm số lượt ảnh một cách máy móc. Mỗi lượt ảnh mới sau T1 ghi đúng theo đề.
 - [ ] **G-T3-03 — P3 → P2:** `audit_log.csv` đủ seq/frame/track_id/cam/reviewer/reason/finding; P2 cập nhật `checked=yes`, `correct=yes` hoặc `no` vào cờ tương ứng từ kết quả duyệt thật.
 - [ ] **G-T3-04 — P3/P1/P4:** `check_report.md` có số cờ/đã xem/đúng/sai, precision dạng đúng/đã xem; nhắc sequence không có cờ và điều chỉnh trước khóa nếu có. Chưa xem thì ghi chưa đánh giá, không tính 0/0.
@@ -119,7 +119,7 @@ Báo cáo: [2A202603168_NguyenDangKhoa.md](report/team/2A202603168_NguyenDangKho
 
 - [ ] **P2-01:** thống nhất thông tin nhóm, nhánh, quyền cộng tác, máy giữ sequence và đầu mối tệp; giao nhiệm vụ rõ cho từng người/AI.
 - [ ] **P2-02:** kiểm Python/phụ thuộc/CVAT/dữ liệu coach; hỗ trợ task 3D; chạy checkpoint team và ghi kết quả.
-- [ ] **P2-03:** xuất đủ track_health_01–04.csv, bàn giao P1; phối hợp kiểm thresholds trước phút 40.
+- [x] **P2-03:** đã xuất đủ track_health_01–04.csv, P1 đã nhận và bàn giao thresholds.yaml; P2 chạy checkpoint thresholds thành công lúc 11:14:55 GMT+7 ngày 14/12/2026. Minh chứng tại ket-qua/p2_flags_handoff.md và nhật ký mục 10.
 - [ ] **P2-04:** chạy kiểm tra trên seq01–04 với ngưỡng nhóm, lưu flags_01–04.csv; cập nhật checked/correct từ xác nhận P3 tập hợp.
 - [ ] **P2-05:** nhận bảng precision/quỹ lượt từ P3 và ý kiến P1/P4, rà ngưỡng/cờ/nhật ký; xử lý lỗi checkpoint flags.
 - [ ] **P2-06:** tại mốc khóa, commit đủ sản phẩm T1–T3, tạo/push tag lock-d27 và nhánh; ghi mã commit, thời điểm và đối chiếu tag.
@@ -176,6 +176,7 @@ Thêm dòng khi nhận việc. Trạng thái: Đang làm / Bị chặn / Chờ b
 
 | Mã việc | Thành viên chịu trách nhiệm | Người/AI thực hiện | Tệp sẽ sửa | Trạng thái | Bắt đầu / cập nhật GMT+7 | Bàn giao / vướng mắc |
 | --- | --- | --- | --- | --- | --- | --- |
+| G-T2-03; P2-03; phần xuất cờ G-T3-01/P2-04 | P2 — Nguyễn Đăng Khoa | Codex theo ảnh bàn giao Khoa gửi từ P1 | ket-qua/flags_01–04.csv; local/p2_thresholds_flags_run.json; kế hoạch và báo cáo cá nhân P2 | Hoàn thành kiểm ngưỡng/xuất cờ; P2-04 chờ xác nhận | 2026-12-14 11:14:55 GMT+7 | thresholds checkpoint trả 0; flags seq01/02/03/04 = 2/0/4/2, đủ schema, checked/correct trống. Hash ngưỡng không đổi, không ghi audit_log hoặc chạy hold-out. Bàn giao P3 tại ket-qua/p2_flags_handoff.md |
 | P2-03; G-T2-01 | P2 — Nguyễn Đăng Khoa | Codex theo yêu cầu hỗ trợ phần Khoa | ket-qua/track_health_01–04.csv; KE_HOACH_NHOM.md | Hoàn thành xuất bảng; chờ P1 chọn ngưỡng để hoàn tất P2-03 | 2026-12-14 11:08 GMT+7 | 4 bảng đã kiểm đủ 10/10/10/11 track và schema 9 cột; P1 nhận đầu vào trong workspace. Chưa chốt thay thresholds.yaml hoặc push Git |
 | P2-CVAT-02 | P2 — Nguyễn Đăng Khoa | Codex được Khoa cho phép xem ảnh job 86 | local/ (phân tích nháp); ket-qua/p2_seq02_review.md; kế hoạch và báo cáo cá nhân P2; job 86 | Hoàn thành kiểm mẫu và chuẩn bị dữ kiện bàn giao | 2026-12-14 11:08 GMT+7 | Đã xem 4 tổ hợp ảnh: track7 hai lượt, track8/10 mỗi track một lượt. Phát hiện 5 cuboid frame21 khác nguồn, không sửa; annotation trước/sau phiên giống nhau. P3 đối chiếu quỹ và ghi audit_log, job vẫn in progress |
 | DOC-01 | P2 — Nguyễn Đăng Khoa | Codex theo yêu cầu Khoa | AGENTS.md; KE_HOACH_NHOM.md; TEAM.md; report/team/README.md | Hoàn thành tạo tài liệu | 2026-12-14, cập nhật sau lượt kiểm 10:10 GMT+7 | Bàn giao Khoa sử dụng; chưa thực hiện nhiệm vụ lab |
@@ -197,6 +198,7 @@ Mỗi mục tick phải có ít nhất một dòng ở đây. Dùng mã commit n
 
 | Mã việc | Người/AI thực hiện | Thời điểm GMT+7 | Sản phẩm / vị trí minh chứng | Kiểm tra và kết quả thực tế | Người nhận bàn giao |
 | --- | --- | --- | --- | --- | --- |
+| G-T2-03; P2-03; G-T3-01 (P2-04 mới xong phần xuất) | Codex hỗ trợ Khoa theo bàn giao P1 | 2026-12-14 11:14:55 GMT+7 | ket-qua/thresholds.yaml; flags_01–04.csv; ket-qua/p2_flags_handoff.md; local/p2_thresholds_flags_run.json | checkpoint thresholds mã 0; cả 4 lệnh fusion_checks_l2.py mã 0. CSV có 2/0/4/2 cờ, đúng 10 cột/sequence, checked/correct để trống. Hash YAML 3d033cc90b6add9cdf44c65fa0905a2a9472d53585fc351f919a1d7972237f41 giữ nguyên toàn phiên. Không chạm seq05 | P3 nhận cờ để ghi nhật ký/xác nhận; P1 rà ngưỡng; P4 nhận bằng chứng sau xác nhận |
 | G-T2-01; phần xuất bảng của P2-03 | Codex hỗ trợ Khoa | 2026-12-14 11:08 GMT+7 | ket-qua/track_health_01.csv; track_health_02.csv; track_health_03.csv; track_health_04.csv | Chạy labkit --health cho seq01–04 thành công; kiểm schema 9 cột, sequence đúng, số dòng 10/10/10/11. Bảng phản ánh dữ liệu nguồn; không thay ngưỡng P1 | P1 — Hùng, đầu vào sẵn trong workspace, chưa có xác nhận tiếp nhận |
 | P2-CVAT-02 | Codex theo ngoại lệ Khoa cho phép xem ảnh job 86 | 2026-12-14 11:08 GMT+7 | ket-qua/p2_seq02_review.md; local/seq02_review/numeric_verification.json; read_only_verification.json | API job86 có 10 track/200 cuboid; xem 4 tổ hợp ảnh, đối chiếu phép chiếu và LiDAR. Mẫu chưa xác nhận lỗi rõ, có 5 hộp khác nguồn ở frame21. Hash annotation trước/sau phiên giống nhau; chưa ghi audit_log hoặc đổi trạng thái job. Phân tích default chưa có cờ nhưng không phải kết quả ngưỡng nhóm | P3 nhận 4 reason/finding để ghi nhật ký; P1 nhận bảng sức khỏe; Khoa rà soát 5 hộp đã khác nguồn |
 | DOC-01 | Codex hỗ trợ Khoa | 2026-12-14; lượt kiểm lúc 10:10 GMT+7 | AGENTS.md; mục 3–8, 9–14 của KE_HOACH_NHOM.md; liên kết tại TEAM.md và report/team/README.md | Đã kiểm mã việc duy nhất, tham chiếu mã việc, 42 liên kết nội bộ, cấu trúc bảng, UTF-8; git diff --check không báo lỗi | Khoa (chưa có xác nhận đã đọc) |
@@ -229,6 +231,7 @@ Ghi thay đổi phân công/nhánh/tiêu chí do người dùng hoặc coach cun
 
 | Thời điểm GMT+7 | Mã việc / phạm vi | Thay đổi hoặc lý do bị chặn | Nguồn chỉ đạo / người phụ trách | Bước tiếp theo |
 | --- | --- | --- | --- | --- |
+| 2026-12-14 11:14:55 GMT+7 | G-T2-03; P2-03; G-T3-01; P2-04 | Khoa gửi bàn giao từ P1 yêu cầu kiểm thresholds và chạy flags. Đã hoàn thành 2 bước, chưa có xác nhận cờ để hoàn thành P2-04 | Ảnh bàn giao Khoa gửi, YAML nhóm và kết quả lệnh thực tế | P3 lập nhật ký/ưu tiên xem; nhóm xác nhận cờ rồi P2 cập nhật checked/correct. Chưa tạo lock-d27 hoặc chạy seq05 |
 | 2026-12-14, sau 11:00 GMT+7 | P2-CVAT-02; phạm vi AI | Khoa trả lời rõ “Cho phép AI xem ảnh job 86 để hỗ trợ kiểm định”, là ngoại lệ cho giới hạn không đưa ảnh CVAT vào AI trong phiên và đúng job này; không áp dụng seq khác/hold-out | Chỉ đạo trực tiếp của Khoa qua câu hỏi phạm vi | Quan sát có lý do, ghi lượt và nguồn AI, bàn giao P3; không nhận phần quan sát thành thao tác cá nhân của Khoa |
 | 2026-12-14 11:08 GMT+7 | P2-CVAT-02; P2-03 | Đã xuất bảng sức khỏe và kiểm mẫu qua API do công cụ chưa khôi phục được cửa sổ Chrome thu nhỏ. Đã dùng 4 tổ hợp ảnh, chưa có audit_log chung lúc ghi; 5 cuboid frame21 khác dữ liệu nguồn. Chưa có thresholds.yaml nhóm để chạy flags chính thức | API CVAT và local/seq02_review; Codex hỗ trợ Khoa | P3 gộp 4 lượt và kiểm trùng; P1 chọn ngưỡng từ 4 bảng; Khoa xác nhận lý do 5 hộp khác nguồn. Không tự sửa annotation, chưa Release hoặc đánh dấu hoàn tất job |
 | 2026-12-14 10:21:13 GMT+7 | P2-01; G-PRE-01; EXT-B-01; EXT-C-01 | Khoa đã điền nhóm 168, L2, nhánh A, ngày 14/12/2026 tại TEAM.md. EXT-B-01 và EXT-C-01 không áp dụng theo nhánh A; phần cộng điểm chưa được chọn. Không tick P2-01/G-PRE-01 vì chưa đủ xác nhận và thông tin | TEAM.md do Khoa cập nhật; P2 phụ trách | Bổ sung email P5, xác nhận phân công/quyền cộng tác; giữ các nhiệm vụ không áp dụng ở trạng thái chưa tick |
