@@ -16,11 +16,11 @@ Nguồn nội dung: Hùng (P1) xác nhận giữ ngưỡng f1457aa, do Khoa chuy
 | calib_min_frames / no_support_frames | 3 / 3 frame | Sequence dài 20 frame; seq04/t90 chỉ hiện diện 8 frame, cần dấu hiệu kéo dài thay vì nhiễu đơn lẻ |
 | calib_deg | 0.5° | Tiêu chí lô cố định theo đề |
 
-**Dòng kết quả dưới bảng:** 8 cờ trên 3/4 sequence; seq02 có 0 cờ và 4 lượt kiểm mẫu chưa xác nhận lỗi. Cập nhật sau xác nhận trực tiếp seq04 của Toàn tại f4916f1: **8/8 cờ đã xác nhận đúng, 0 cờ sai** (đã nhận P3 tại9c5129a và cập nhật yaw_flip cuối). Checkpoint flags trả1 do seq01/t9 dùng5/3 lượt; audit18/30, còn12 nhưng seq05 tối đa10 lượt. Chưa ghi là đã khóa ngưỡng hoặc đã có hold-out.
+**Dòng kết quả dưới bảng:** 8 cờ trên 3/4 sequence; seq02 có 0 cờ và 4 lượt kiểm mẫu chưa xác nhận lỗi. Cập nhật sau xác nhận trực tiếp seq04 của Toàn tại f4916f1: **8/8 cờ đã xác nhận đúng, 0 cờ sai** (đã nhận P3 tại9c5129a và cập nhật yaw_flip cuối). Checkpoint flags trả1 do seq01/t9 dùng5/3 lượt; audit18/30, còn12 nhưng seq05 tối đa10 lượt. Đã khóa tag lock-d27 tại f71bfcb và chạy hold-out1 lần ra3 cờ tự động chưa duyệt; checkpoint còn lỗi ngân sách5/3, xem p2_holdout_handoff.md.
 
 ## Ghi chú trình bày
 
-- P1 giữ nguyên YAML tại f1457aa; không dùng seq05 để chỉnh ngưỡng sau khóa. Chỉ ghi “đã khóa lock-d27” khi P2 bàn giao tag/commit đã push, không dùng xác nhận giữ ngưỡng thay bằng chứng Git.
+- P1 giữ nguyên YAML tại f1457aa; không dùng seq05 để chỉnh ngưỡng sau khóa. Tag lock-d27 đã push trỏ f71bfcb; P2 giữ nguyên ngưỡng và ghi rõ checkpoint chưa đạt do seq01/t9 dùng5/3.
 - Với seq02, “max residual 4.6 px” là **giá trị lớn nhất của cột median_residual_px theo track**, không phải độ lệch lớn nhất ở mọi frame. Các lượt P2 từng xem có residual riêng tới 9.084 px, không mâu thuẫn với trung vị theo track.
 - 4 track bất thường P1 nêu đều có cờ tương ứng: seq01/t3 size_drift, seq03/t2 yaw_flip, seq04/t5 size_plausible, seq04/t90 no_support. Đây là đối chiếu 4 track nổi bật, không gọi là recall trên nhãn chuẩn toàn bộ dữ liệu.
 - Vượt quỹ seq01/t9 và tình trạng nhật ký chưa đồng bộ cần trình bày trung thực ở phần hạn chế/quy trình. Xem [trạng thái khóa](p2_lock_readiness.md).

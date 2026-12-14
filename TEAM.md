@@ -75,3 +75,5 @@ report/team/MSSV_HoTen.md
 ## Chỉ đạo tiếp tục mốc khóa và hold-out — 2026-12-14T12:19:01+07:00
 
 Khoa giao P2/Codex gắn `lock-d27` và chạy seq05 đúng một lần sau tag đã push. Checkpoint flags vẫn trả1 do seq01/track9 dùng5/3 lượt; giữ nguyên sai lệch, không nhận là coach đã miễn vi phạm. Ngưỡng giữ nguyên f1457aa. P2-07 do P2/Codex nhận độc quyền tại kế hoạch; P3 tiếp tục giữ audit_log, P4 chốt QC/decision sau khi nhận cờ tự động.
+
+Kết quả lúc 2026-12-14T12:20:57+07:00: đã push `lock-d27` trỏ `f71bfcb`, chạy seq05 đúng1 lần lúc12:19:42–12:19:43 GMT+7, xuất3 cờ tự động chưa duyệt trong `ket-qua/flags_holdout.csv`. Không chạy lại. Checkpoint holdout trả1 do lỗi ngân sách cũ; bàn giao P3/P4 xác nhận và chốt QC/decision. Chi tiết tại [nhật ký hold-out](ket-qua/p2_holdout_handoff.md).

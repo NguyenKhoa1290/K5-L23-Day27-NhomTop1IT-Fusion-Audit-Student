@@ -16,21 +16,24 @@ Cập nhật **14/12/2026 12:09:45 GMT+7**, sau bàn giao P3 tại **9c5129a**. 
 
 Ví dụ cờ đúng cho slide: calib_step seq01/cam03/f8–19 (xe đỗ t5 ~29px, xe chạy t9 19–28px cùng lệch trái; cam01 ≤6px); moving_only seq03/cam05 (xe đỗ t3 khớp, xe chạy t8 lệch tại f5); yaw_flip seq03/t2; hộp dài9.50m seq04/t5 và box ma t90. Chưa có cờ được xác nhận sai; không dựng ví dụ cờ sai.
 
-## 2. Ngưỡng, ngân sách và mốc khóa
+## 2. Kết quả khóa và lần chạy duy nhất — 2026-12-14T12:20:57+07:00
 
-- Ngưỡng P1 giữ nguyên tại **f1457aa**; Git blob **afc9b8fa8db214f3163ba7df8626c3510f06b4bc**; `calib_deg: 0.5`.
-- Audit **18/30 dòng**, seq01–04 = **8/4/4/2**. Quỹ tổng còn **12**, nhưng seq05 vẫn **≤10 lượt**, mỗi track **≤3**. Hai dòng seq04 ghi hai cờ xem cùng ảnh, giữ nguyên bản P3 bàn giao.
-- Seq01/track9 **5/3**, vượt2 lượt. Checkpoint `python -m labkit --checkpoint flags` trả **1** lúc **14/12/2026 12:09:45 GMT+7**, đúng lỗi vượt trần này. Kết quả0 trên snapshot nhật ký4 dòng cũ đã được thay bằng kết quả kiểm mới.
-- **Chưa có commit/tag khóa lock-d27 đã push.** Điều kiện checkpoint đạt trước tag tại CHECKPOINTS.md và G-T3-07 chưa đáp ứng; cần nhóm/coach xác định cách xử lý vi phạm đã xảy ra. Giữ nguyên nhật ký và checker.
-- **Hold-out chưa chạy**, chưa có dữ liệu sequence05 hoặc flags_holdout.csv. Không ghi “0 cờ hold-out”.
+- Tag **lock-d27** đã push, trỏ commit **f71bfcb99cf80ff516ef2f2d9e83e52b9b993375**; đã đối chiếu commit remote trước khi chạy. Chú thích tag ghi rõ lỗi ngân sách còn tồn tại. Ngưỡng giữ nguyên P1 tạif1457aa.
+- Seq05 chạy **đúng1 lần**, từ **2026-12-14T12:19:42+07:00** đến **2026-12-14T12:19:43+07:00**, lệnh xuất cờ **mã0**. SHA-256 YAML trước/sau đều **3d033cc90b6add9cdf44c65fa0905a2a9472d53585fc351f919a1d7972237f41**.
+- `flags_holdout.csv` có **3 cờ tự động**, chưa kiểm bằng mắt; giữ trống checked/correct:
 
-Dòng slide4: **“Sequence05 chưa chạy; mốc khóa đang chờ xử lý lỗi vượt lượt seq01/track9.”** Xem [tình trạng khóa](p2_lock_readiness.md) và [slide1](slide1_thresholds_handoff.md).
+| Luật | Camera / track | Frame nguồn | Giá trị | Trạng thái |
+| --- | --- | --- | --- | --- |
+| calib_step | cam01 | 12–19 | 0.75 deg | Chưa xác nhận |
+| implied_speed | track3 | 14–15 | 95 m/s | Chưa xác nhận |
+| implied_speed | track8 | 14–15 | 91 m/s | Chưa xác nhận |
 
-## 3. Bàn giao tiếp
+- SHA-256 CSV: **ce6487f69e9eca6cb0b5c95f2936fe99d534343726dd9d67a7030a9a00c18b9f**. Không chạy lại/ghi đè tệp, không đổi tag hoặc chỉnh ngưỡng sau khi thấy hold-out.
+- `python -m labkit --checkpoint holdout` trả **1**, chỉ lỗi cũ `audit_log.csv: sequence_01 track 9 dùng 5 lượt (tối đa 3)`. Không ghi checkpoint đạt. Nhật ký vẫn18/30; chưa phát sinh lượt ảnh mới; quỹ tổng còn12 nhưng seq05 tối đa10 và mỗi track tối đa3.
+- **P4/Toàn:** nhận CSV để kiểm định và chốt3 dòng seq05 trong QC/decision; các cờ chưa xác nhận không tự chuyển thành lỗi chắc chắn. **P3/Lượng:** giữ đầu mối ghi audit nếu mở ảnh và tính precision sau xác nhận. **P5/Thắng:** slide4 có thể ghi “Seq05:3 cờ tự động, chưa duyệt; chạy1 lần sau tag f71bfcb; checkpoint còn lỗi ngân sách seq01/t9”.
+- Không sửa audit_log, check_report, qc6 hoặc decision của người khác. Vi phạm5/3 vẫn cần nhóm/coach xử lý; chỉ đạo tiếp tục tag/chạy không đồng nghĩa coach đã miễn vi phạm.
+- Nhật ký cục bộ: `local/p2_holdout_execution.json` (ghi trước khi gọi lệnh, kết quả và hash); không chứa ảnh/mật khẩu. Những nội dung chưa khóa/chưa chạy bên dưới là lịch sử trước lần cập nhật này.
 
-- P3: đã nhận đủ audit/check_report và xác nhận cuối ở9c5129a; P2 không sửa hai tệp P3 giữ.
-- P4: dùng bảng8/8 cho QC seq01–04; bổ sung seq05 khi có kết quả hợp lệ.
-- P5: dùng số8/8 và precision từng luật từ check_report; ghi rõ vi phạm5/3 và trạng thái chưa khóa/chưa hold-out.
-- P2: **P2-04 hoàn tất**; P2-05/P2-06 còn chặn ở checkpoint ngân sách. [Báo cáo P2](../report/team/2A202603168_NguyenDangKhoa.md) đã cập nhật kỹ thuật; phần tự đánh giá chưa có ý Khoa vẫn chờ. Exit ticket ghi đúng nguồn ý Khoa và phần AI hỗ trợ theo yêu cầu.
+## 3. Hồ sơ cá nhân
 
-Minh chứng cục bộ: `local/p2_final_flags_check.json` ghi lệnh/mã thoát, thống kê CSV, Git blob ngưỡng và tình trạng tag/hold-out.
+Báo cáo P2 đã cập nhật kết quả thực tế. Phần tự đánh giá chưa có ý Khoa vẫn chờ; Exit ticket ghi đúng nguồn ý Khoa và phần AI hỗ trợ. P2-06 xong phần tạo/push tag, G-T3-07/P2-05 chưa đạt checkpoint; P2-07 còn phần kiểm định/đối chiếu theo quỹ.
