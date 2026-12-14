@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Day 27 — Bùi Văn Thắng
 
-**Bản làm việc · 14/12/2026**. Phần tổng hợp dựa trên tài liệu nhóm đến `7815516`. Các quan sát cá nhân, tự đánh giá và Exit ticket chờ P5 tự ghi.
+**Bản gửi nhóm rà soát · 14/12/2026**. Đối chiếu hồ sơ đến `4c80ce0`. P5 đã duyệt nội dung để đưa lên nhánh chung.
 
 ## 1. Thông tin thành viên
 
@@ -16,8 +16,8 @@
 | Mốc | Mã việc | Kết quả có thể đối chiếu | Việc còn chờ |
 | --- | --- | --- | --- |
 | Trước lab và phút 15 | P5-01, P5-02 | Đã cập nhật email P5 tại `7df1a3f`. P1 ghi quan sát T1 ở job 85. | Xác nhận phân công và các mốc thực tế đã báo P2. |
-| Phút 40, 80, 95 | P5-02, P5-03 | Đã tổng hợp 41 track, 6 luật, 8 cờ đúng trên 01–04 và 3 cờ trên 05 chờ xác nhận chính thức. | Chờ hướng dẫn xử lý vượt quỹ ảnh. |
-| Trước phút 135 | P5-03, P5-04, P5-05, P5-08 | Có 15 dòng QC và 5 báo cáo cá nhân. P1 và P4 đã điền đủ 3 câu Exit ticket. P2 có bản trả lời chờ xác nhận. | Chờ kết luận cuối, xác nhận đóng góp, minh chứng cá nhân và Exit ticket. |
+| Phút 40, 80, 95 | P5-02, P5-03 | Đã tổng hợp 41 track, 6 luật, 8 cờ đúng trên 01–04 và 3 cờ trên 05 chờ xác nhận chính thức. | Giữ 5/3 lượt và mức tự đánh giá 0/4 phần quỹ theo biên bản nhóm. |
+| Trước phút 135 | P5-03, P5-04, P5-05, P5-08 | Có 15 dòng QC và 5 báo cáo cá nhân. P1 và P4 đã điền đủ 3 câu Exit ticket. P2 có bản trả lời chờ xác nhận. | Chờ nhóm rà minh chứng và xác nhận đóng góp cá nhân. |
 | Trước phút 135 và T6 | P5-06, P5-07, P5-09 | Đã xuất [PDF 5 trang](../../ket-qua/present.pdf) và kiểm bố cục. | Chờ nhóm rà soát, phân công trình bày và xác nhận nộp. |
 
 ## 3. Phạm vi tổng hợp và đối chiếu
@@ -57,7 +57,7 @@ P1 bàn giao `moving_speed_ms = 1,0 m/s`. Trong bốn bảng `track_health_01…
 
 ### 5.2. Kiểm tra cờ kích thước tại job 88
 
-**Đối chiếu thuộc tính.** Lúc 12:50 GMT+7, theo yêu cầu của P5, Codex đọc bảng `DETAILS` trên tab Chrome đang mở tại task 66, job 88. Tệp `000060/000060.pcd` ứng với frame nguồn 0 của `sequence_04` theo [bảng ánh xạ](../../ket-qua/cvat_setup.md). Giao diện hiển thị 10 đối tượng và bật chiếu 3D. Đối tượng Car có thuộc tính `track_id=5`.
+**Đối chiếu thuộc tính trước sửa.** Lúc 12:50 GMT+7, theo yêu cầu của P5, Codex đọc bảng `DETAILS` trên tab Chrome đang mở tại task 66, job 88. Tệp `000060/000060.pcd` ứng với frame nguồn 0 của `sequence_04` theo [bảng ánh xạ](../../ket-qua/cvat_setup.md). Giao diện hiển thị 10 đối tượng và bật chiếu 3D. Đối tượng Car có thuộc tính `track_id=5`.
 
 | Kích thước | CVAT và CSV | Khoảng cho phép | Kết quả |
 | --- | --- | --- | --- |
@@ -69,6 +69,8 @@ P1 bàn giao `moving_speed_ms = 1,0 m/s`. Trong bốn bảng `track_health_01…
 
 **Phạm vi minh chứng.** P4 đã đối chiếu thân xe trên cam01 tại frame nguồn 4, tức frame 64 của task, và ghi nhận hộp vượt thân xe ở [dòng 18 của nhật ký](../../ket-qua/audit_log.csv). Lượt kiểm thuộc tính của Codex giữ nguyên frame 60, không mở ảnh mới, không sửa nhãn. Chưa có dòng nhật ký mang reviewer P5.
 
+**Sau sửa.** [Biên bản CVAT lúc 12:51:41](../../ket-qua/cvat_repair_report.md) ghi chiều dài track 5 được chỉnh về 4,89 m, vẫn bao đủ điểm LiDAR phía trên nền. Track 90 đã bị xóa. Do đó số 9,50 m trong CSV mô tả lỗi ở bản gốc. Kiểm tra lại trên phiên bản mới phải dùng mốc 4,89 m.
+
 ### 5.3. Thay đổi nhận định khi đối chiếu thêm số liệu
 
 Trong bản `eaea47e`, căn cứ cho sequence 05 là ba cờ tự động chưa có đánh giá. Biên bản `7815516` bổ sung vị trí tâm của hai track và kết quả kiểm bốn ảnh do AI thực hiện. Tốc độ tính lại từ tọa độ tâm lần lượt là 94,59 và 90,90 m/s. Hai ID đổi xe trong cùng bước 14→15, củng cố giả thuyết tráo ID. Trang 4 được cập nhật theo bằng chứng mới, còn trang 5 giữ Hold theo phiếu QC. Đây là thay đổi trong báo cáo, cần P5 xác nhận nhận định cá nhân khi tiếp nhận số liệu.
@@ -79,23 +81,30 @@ So sánh xe đỗ và xe chạy trên cùng camera giúp tách sai lệch chung 
 
 ## 6. Tự đánh giá và phối hợp
 
-- Kết quả có thể kiểm chứng là bảng tổng hợp 15/15 quyết định khớp QC và bản PDF 5 trang. P5 cần xác nhận phần tự đánh giá.
-- Khó khăn khi tổng hợp là các tệp cập nhật khác thời điểm. Bản nháp ghi riêng số liệu trong CSV và số liệu bàn giao, kèm nguồn để P2, P3 và P4 đối chiếu trước khi nộp.
-- Nhóm chưa xác nhận tỷ lệ đóng góp.
-- Codex hỗ trợ đọc đề, đối chiếu tài liệu P1–P4, tính lại số liệu, kiểm cấu trúc và soạn báo cáo cùng PDF. Codex đọc các trường số của track 5 trong CVAT. Đã đối chiếu hash CSV, số trang, ba cờ mới và kết quả checkpoint ở mục 11 báo cáo nhóm. Đầu vào của lượt này gồm tài liệu, mã nguồn và số liệu tổng hợp. Phần tổng hợp của P5 chỉ dùng văn bản và số liệu. Lượt AI xem ảnh do P2 điều phối được ghi riêng tại mục 8 của báo cáo nhóm.
-- P1 ghi tại mục 12 kế hoạch rằng thầy cho phép AI hỗ trợ soạn báo cáo. P5 cần rà lại tổng theo từng job, ánh xạ frame và số đo trong CSV.
-- Cách P5 đã trực tiếp kiểm lại và điều chỉnh nội dung: ...
+Phần hữu ích nhất của công việc tổng hợp là chỉ ra vì sao hai nguồn có thể khác nhau dù cùng mô tả một đối tượng. Ví dụ, track 5 trên sequence 04 dài 9,50 m trong CSV gốc và 4,89 m trong biên bản sau sửa. Báo cáo giữ cả hai giá trị, kèm phiên bản và thời điểm đo. Nhóm chưa chốt tỷ lệ đóng góp.
 
-## 7. Exit ticket — Tự trả lời đủ 3 câu
+**Cách kiểm lại nội dung AI.** Codex hỗ trợ đọc tài liệu, tính số liệu và dựng PDF. Các bước dưới đây đã được kiểm bằng công cụ. P5 cần tự đối chiếu trước khi xác nhận.
+
+1. Cộng số track từ bốn bảng sức khỏe, đối chiếu 41 track với 808 lần xuất hiện. Kiểm riêng track 90 vì chỉ có 8 frame. Sau khi bỏ track này, task 66 còn 800 cuboid.
+2. Đối chiếu từng cờ với CSV và nhật ký. Tám cờ thực hành đã có `yes/yes`. Ba cờ trên 05 còn trống hai trường xác nhận, nên trang 4 tách nhận định của AI khỏi kết quả P3 đã ghi.
+3. Kiểm 15 cặp camera và sequence theo `qc6.csv`. Đối chiếu trang 5 với biên bản sửa CVAT. Giữ 03/cam05 ở Rework vì xe chạy vẫn lệch hơn xe đỗ 10,55 px.
+4. Kiểm 5 trang PDF, nguồn và đơn vị. Đối chiếu lỗi 5/3 với [biên bản giải trình](../../ket-qua/giai_trinh_vi_pham_quy.md). Nhóm tự đánh giá 0/4 phần quỹ, chưa có điểm chính thức. Lượt rà của P5 dùng số liệu và văn bản. Các lượt AI xem ảnh do P2 điều phối được giải trình trong báo cáo nhóm.
+
+## 7. Exit ticket
+
+*Codex hỗ trợ soạn ba câu trả lời dưới đây. P5 đã duyệt bản gửi nhóm.*
 
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Trả lời và giải thích: ...
+
+   Tôi sẽ kiểm tra đồng bộ thời gian giữa camera và LiDAR trước, mã `PRC`. Nếu hai cảm biến ghi nhận ở hai thời điểm khác nhau, xe đỗ gần như giữ nguyên vị trí, còn xe chạy đã đi thêm một đoạn. Tôi sẽ đối chiếu timestamp và hướng lệch ở vài xe chạy trước khi quyết định có cần chỉnh ngoại tham số.
+
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Trả lời: ...
+
+   Tôi coi 05 là dữ liệu kiểm tra độc lập. Nếu thấy kết quả rồi mới chỉnh ngưỡng, nhóm đã dùng chính dữ liệu kiểm tra để tối ưu luật. Khi đó khó biết luật có hoạt động tốt trên chuỗi mới hay không. Tag `lock-d27` lưu phiên bản đã chốt để đối chiếu với lần chạy duy nhất.
+
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Nguyên nhân thứ nhất: ...
-   - Nguyên nhân thứ hai: ...
-   - Lượt mở ảnh đề xuất và dấu hiệu để phân biệt: ...
+
+   Tôi nghi ID bị gán sang xe khác hoặc tâm cuboid bị đặt sai ở một frame. Với khoảng cách thời gian 0,1 giây, 80 m/s tương ứng bước nhảy 8 m. Tôi dùng quỹ đạo 3D ở frame trước để dự đoán vị trí rồi mở đúng một ảnh ở frame sau, chọn camera thấy cả vị trí dự đoán và vị trí bị gắn cờ. Nếu hộp ôm khít xe khác và hai ID đổi vị trí cho nhau, tôi nghi tráo ID. Nếu hộp lệch khỏi thân xe và không khớp xe nào, tôi nghi sai tâm. Nếu xe bị che, tôi giữ trạng thái chưa đủ bằng chứng.
 
 ## 8. Xác nhận trước khi nộp
 

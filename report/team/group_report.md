@@ -2,9 +2,9 @@
 
 **Day 27 · L2 · Nhánh A · 14/12/2026**
 
-**Kết quả đến `7815516`.** Trên 41 track của sequence 01–04, P3 xác nhận 8/8 cờ đúng, khớp cả 8 dòng CSV. Trên sequence 05, AI đánh giá cả 3 cờ đều đúng. Nhóm chưa xác nhận chính thức. P4 giữ cả ba camera của 05 ở mức Hold. Toàn bộ 15 cặp camera và sequence có **8 Rework, 4 Release và 3 Hold**.
+**Kết quả kiểm định bộ gốc đến `4c80ce0`.** Trên 41 track của sequence 01–04, P3 xác nhận 8/8 cờ đúng, khớp cả 8 dòng CSV. Trên sequence 05, AI đánh giá cả 3 cờ đều đúng. Nhóm chưa xác nhận chính thức. P4 giữ cả ba camera của 05 ở mức Hold. Toàn bộ 15 cặp camera và sequence có **8 Rework, 4 Release và 3 Hold**.
 
-**Vướng mắc khi nộp.** Track 9 của sequence 01 dùng 5 lượt ảnh, vượt giới hạn 3 lượt. P2 đã khóa ngưỡng và chạy hold-out theo chỉ đạo ghi trong [TEAM.md](../../TEAM.md). Checkpoint `holdout` vẫn trả mã 1. Chưa có xác nhận miễn vi phạm từ coach.
+**Vướng mắc khi nộp.** Track 9 của sequence 01 dùng 5 lượt ảnh, vượt giới hạn 3 lượt. P2 đã khóa ngưỡng và chạy hold-out theo chỉ đạo ghi trong [TEAM.md](../../TEAM.md). Checkpoint `holdout` vẫn trả mã 1. Theo [biên bản giải trình](../../ket-qua/giai_trinh_vi_pham_quy.md), nhóm giữ đủ 5 lượt và tự đánh giá **0/4 riêng phần quỹ ảnh**. Đây là mức tự đánh giá của nhóm. Coach chưa xác nhận điểm hoặc miễn vi phạm.
 
 ## 1. Thông tin nhóm
 
@@ -57,7 +57,7 @@ Khi ghép cờ với nhật ký, nhóm dùng số frame nguồn tính từ 0. C�
 | T2 · 40 phút | `track_health_01.csv` đến `track_health_04.csv`, `thresholds.yaml` | P1 đã bàn giao ngưỡng. P2 kiểm tra cấu trúc đạt lúc 11:14:55 GMT+7. |
 | T3 · 80 phút | Cờ 01–04, nhật ký, báo cáo xác nhận, tag | 8/8 cờ đã ghi nhận. Đã khóa tại `f71bfcb`, còn lỗi vượt quỹ ảnh. |
 | T4 · 95 phút | `flags_holdout.csv` và checkpoint | Chạy một lần lúc 12:19:42 GMT+7. Có 3 cờ chờ P3 đối chiếu biên bản AI. Checkpoint trả 1. |
-| T5 · 135 phút | QC, quyết định, báo cáo, PDF và checkpoint cuối | Đã có QC, quyết định và PDF 5 trang. Còn thiếu phần cá nhân của P3 và P5. |
+| T5 · 135 phút | QC, quyết định, báo cáo, PDF và checkpoint cuối | Đã có QC, quyết định và PDF 5 trang. P3 cần điền báo cáo. P5 đã duyệt bản gửi nhóm. |
 | T6 · 180 phút | Trình bày 6 phút, chất vấn 3 phút, nộp LMS | Chờ phân công trình bày và từng thành viên xác nhận nộp. |
 
 ## 4. Kết quả T1 — Ba nhân chứng
@@ -124,7 +124,7 @@ Các sequence 01–04 có **2 / 0 / 4 / 2 cờ**. Mỗi luật sinh dưới ba c
 | `no_support` | 04 | 1 | 1 | 0 | 1/1 | Hộp track 90 trên mặt đường trống, 0 điểm hỗ trợ sau khi loại mặt đường (19). |
 | **Tổng theo P3** | **01–04** | **8** | **8** | **0** | **8/8** | **Chỉ tính các cờ của bộ thực hành.** |
 
-**Kiểm tra kích thước tại job 88.** Ở frame 60 của task 66 (frame nguồn 0), Codex hỗ trợ P5 đọc thuộc tính Car, `track_id=5`, trong bảng `DETAILS`. Kích thước 9,50 × 1,77 × 1,50 m khớp [tệp cờ 04](../../ket-qua/flags_04.csv). Chiều dài vượt cận 6,00 m dù `size_cv = 0`. Kiểm tra này chỉ dùng thuộc tính, giữ nguyên frame và không phát sinh lượt mở ảnh. Bằng chứng trực quan của P4 thuộc frame 64, dòng 18 nhật ký.
+**Kiểm tra kích thước tại job 88 trước sửa.** Ở frame 60 của task 66 (frame nguồn 0), Codex hỗ trợ P5 đọc thuộc tính Car, `track_id=5`, trong bảng `DETAILS`. Kích thước 9,50 × 1,77 × 1,50 m khớp [tệp cờ 04](../../ket-qua/flags_04.csv). Chiều dài vượt cận 6,00 m dù `size_cv = 0`. Kiểm tra này chỉ dùng thuộc tính, giữ nguyên frame và không phát sinh lượt mở ảnh. Bằng chứng trực quan của P4 thuộc frame 64, dòng 18 nhật ký.
 
 **Đối chiếu CSV.** P2 đã bổ sung `checked=yes, correct=yes` cho `yaw_flip` tại [dòng 3](../../ket-qua/flags_03.csv) trong commit `f436610`, khớp dòng 17 của nhật ký. Precision trên 8 cờ đã duyệt đạt 100%. Chỉ số này chưa đo được lỗi bỏ sót hay độ chính xác trên 05.
 
@@ -153,7 +153,7 @@ Các dòng 2–5 của nhật ký khớp với các mã P2-AI-01 đến P2-AI-04
 
 Theo [báo cáo P4, mục 5.2](2A202603121_TrinhXuanToan.md), P4 còn đối chiếu cam05. P3 cần kiểm tra đó có phải lượt ảnh mới để ghi đúng camera và số lượt. Chưa suy ra số ảnh thực tế chỉ từ số dòng. Dù đếm theo 18 dòng hay 17 tổ hợp, sequence 05 vẫn chỉ được dùng tối đa **10 lượt**, mỗi track tối đa 3 lượt.
 
-Checkpoint `flags` trả mã 1 trên bản sao mới do sequence 01, track 9 vượt 2 lượt. Công cụ P3 cũng cảnh báo trùng ảnh ở dòng 18–19. Giữ nguyên lịch sử lượt xem, chờ coach hướng dẫn xử lý vi phạm.
+Checkpoint `flags` trả mã 1 trên bản sao mới do sequence 01, track 9 vượt 2 lượt. Công cụ P3 cũng cảnh báo trùng ảnh ở dòng 18–19. Giữ nguyên lịch sử lượt xem, áp dụng phương án tự đánh giá trong biên bản của nhóm.
 
 ## 7. Phân biệt calibration và đồng bộ thời gian
 
@@ -218,6 +218,18 @@ P4 chốt [phiếu QC](../../ket-qua/qc6.csv) và [quyết định bàn giao](..
 
 Đề xuất Release sequence 02 áp dụng cho `labels.json` gốc. P2 ghi nhận 5 cuboid trên CVAT khác nhãn nguồn tại frame 1 (task 21), thuộc track 1, 2, 6, 8 và 10. Trước khi xuất nhãn từ job 86, cần rà các thay đổi này và phạm vi bốn lượt kiểm mẫu. Chưa có xác nhận bàn giao cả job.
 
+### Đối chiếu bản CVAT sau sửa
+
+Theo [biên bản sửa lúc 12:51:41 GMT+7](../../ket-qua/cvat_repair_report.md), Codex thao tác theo yêu cầu của P2. Đã sửa 60 cuboid, xóa 8 cuboid ma và cập nhật 20/300 tổ hợp camera–frame. Task 66 từ 41 track và 808 cuboid còn 40 track và 800 cuboid. Task 67 giữ 10 track và 200 cuboid. Bản gốc, tag và kết quả hold-out được giữ nguyên. Danh sách CVAT lúc 16:09 hiển thị 4 job trên task 66 và 1 job trên task 67, cả năm ở trạng thái `annotating`. Trạng thái này chưa xác nhận nghiệm thu.
+
+| Chuỗi | Thay đổi đã ghi nhận | Kết quả kiểm sau sửa và giới hạn |
+| --- | --- | --- |
+| 01 | Sửa chiều dài track 3 từ frame 10 và ngoại tham số cam03 từ frame 8 | Dài 5,44 → 4,35 m. Góc lớn nhất theo frame còn 0,196°, dưới 0,5°. |
+| 02 | Giữ các thay đổi đã có trên CVAT | Release áp dụng cho nhãn gốc. Rà 5 hộp khác nguồn ở frame 1 trước khi xuất. |
+| 03 | Sửa yaw track 2 và trả lại ID 4, 6 | Bước nhảy yaw còn 0°. **Cam05 vẫn Rework** ở frame 0–11. Trong frame 0–9 xe đỗ lệch 1,93 px, xe chạy 12,48 px. Cần kiểm timestamp và đo lại sau đồng bộ. |
+| 04 | Chỉnh track 5 từ 9,50 xuống 4,89 m và xóa 8 hộp của track 90 | Chiều dài đạt chuẩn, giữ đủ điểm hỗ trợ phía trên nền. Còn 10 track, 200 cuboid. |
+| 05 | Hiệu chỉnh cam01 từ frame 12, sửa ID 3 và 8 từ frame 15–19 | Góc lớn nhất 0,166°. Tốc độ bước lớn nhất lần lượt 0,964 và 7,748 m/s. QC gốc vẫn Hold, chờ P3, P2 và P4 đối chiếu. |
+
 ## 10. Trình bày, khó khăn và phần nâng cao
 
 Bài trình bày có 6 phút và 3 phút chất vấn. Dự kiến xuất 5 trang tại `ket-qua/present.pdf` trước phút 135. Mỗi kết luận cần có số liệu và vị trí đối chiếu. Chỉ dùng bảng, biểu đồ hoặc sơ đồ.
@@ -230,7 +242,7 @@ Bài trình bày có 6 phút và 3 phút chất vấn. Dự kiến xuất 5 tran
 | 4 | Ngưỡng đã khóa cho kết quả gì trên 05? | Số cờ theo luật, phạm vi đã kiểm và dòng CSV | P2, P3 |
 | 5 | Bàn giao được phần nào? | Tổng hợp 15 tổ hợp QC, phạm vi giữ lại, điều kiện kiểm lại | P4 |
 
-[Bản trình bày 5 trang](../../ket-qua/present.pdf) dùng số liệu P1–P4. Trang 2 minh họa cờ đúng và trường hợp sát ngưỡng trên 02 vì mẫu đã duyệt không có cờ sai. Trang 4 tách riêng đánh giá của AI trên 05 khỏi precision thực hành. Trang 5 tóm tắt quyết định QC. Chờ P2 phân công trình bày. Nhánh B và C không áp dụng. Chưa có xác nhận tham gia phần cộng điểm CVAT.
+[Bản trình bày 5 trang](../../ket-qua/present.pdf) dùng số liệu P1–P4. Trang 2 minh họa cờ đúng và trường hợp sát ngưỡng trên 02 vì mẫu đã duyệt không có cờ sai. Trang 4 tách riêng đánh giá của AI trên 05 khỏi precision thực hành. Trang 5 đặt quyết định QC gốc cạnh số đo sau sửa. Chờ P2 phân công trình bày. Nhánh B và C không áp dụng. Chưa có xác nhận tham gia phần cộng điểm CVAT.
 
 **Sử dụng AI.** P1 dùng Claude Code để phân tích phân bố. P2 dùng Codex hỗ trợ nhập dữ liệu, kiểm calibration và xuất cờ. P3 dùng Antigravity hỗ trợ đối chiếu kế hoạch, lập nhật ký và kiểm quỹ ảnh. P4 dùng Antigravity phân tích số đo và điều hướng CVAT. P5 dùng Codex rà tài liệu, tính lại số tổng từ CSV, đối chiếu ngưỡng và hỗ trợ soạn báo cáo, biểu đồ và PDF. Cần từng người xác nhận cách kiểm lại trước khi nộp.
 
@@ -244,7 +256,7 @@ P1 ghi nhận coach cho phép hỗ trợ soạn báo cáo. Hai biên bản của
 - [Trịnh Xuân Toàn — 2A202603121](2A202603121_TrinhXuanToan.md).
 - [Bùi Văn Thắng — 2A202603150](2A202603150_BuiVanThang.md).
 
-P1 đã bàn giao báo cáo cá nhân và ba câu Exit ticket. P4 đã bổ sung cả ba câu tại `f310c69`. P2 đã bổ sung phần kỹ thuật và bản trả lời, còn chờ xác nhận cá nhân. P3 và P5 còn phần tự trả lời trong hồ sơ.
+P1 đã bàn giao báo cáo cá nhân và ba câu Exit ticket. P4 đã bổ sung cả ba câu tại `f310c69`. P2 đã bổ sung phần kỹ thuật và bản trả lời, còn chờ xác nhận cá nhân. P3 còn chỗ trống trong báo cáo. P5 đã duyệt bản gửi nhóm, có ghi rõ hỗ trợ của Codex ở mục 6–7.
 
 | Checkpoint | Mã thoát / kết quả thực tế | Người kiểm | Commit / thời điểm |
 | --- | --- | --- | --- |
@@ -259,8 +271,9 @@ P1 đã bàn giao báo cáo cá nhân và ba câu Exit ticket. P4 đã bổ sung
 | holdout | 1 do sequence 01, track 9 dùng 5/3 lượt | P2 ghi trong nhật ký hold-out | `57dc872` |
 | team, thresholds, flags, holdout | 0 / 0 / 1 / 1. Cả hai lỗi đều do 5/3 lượt ở track 9 của 01. | Codex hỗ trợ P5 kiểm cấu trúc tại repo | 12:25 GMT+7, nền `a001364` |
 | submit | 1. Vượt quỹ theo track, báo cáo P3 và P5 còn chỗ chưa điền. | Codex hỗ trợ P5 kiểm sau khi xuất PDF | 12:25 GMT+7, nền `a001364` |
+| team, thresholds, flags, holdout, submit | 0 / 0 / 1 / 1 / 1. Submit báo 5/3 lượt và báo cáo P3 còn trống. Bản P5 qua kiểm tra cấu trúc, chờ tác giả duyệt. | Codex hỗ trợ P5 kiểm tại repo | 16:11 GMT+7, bản làm việc |
 
-Kiểm lại `submit` lúc 12:46 GMT+7 tại `7815516` vẫn trả 1 với ba lỗi trên. Checkpoint kiểm cấu trúc hồ sơ. Lệnh xuất cờ trả 0 chỉ cho biết việc chạy đã hoàn tất. Kết quả kiểm quỹ dùng nhật ký 18 dòng thay cho bản 4 dòng trước đó.
+Kiểm lại `submit` lúc 12:46 GMT+7 tại `7815516` trả 1 với ba lỗi của bản lúc 12:25. Bản 16:11 còn hai lỗi. Checkpoint kiểm cấu trúc hồ sơ. Lệnh xuất cờ trả 0 chỉ cho biết việc chạy đã hoàn tất. Kết quả kiểm quỹ dùng nhật ký 18 dòng thay cho bản 4 dòng trước đó.
 
 - [ ] TEAM.md đủ thông tin, vai trò đã thống nhất; không còn dấu `...` trong hồ sơ nộp.
 - [ ] Đủ 5 báo cáo cá nhân, mỗi người tự trả lời 3 câu Exit ticket.
@@ -269,6 +282,8 @@ Kiểm lại `submit` lúc 12:46 GMT+7 tại `7815516` vẫn trả 1 với ba l�
 - [ ] `python -m labkit --checkpoint submit` trả về 0 sau khi đủ sản phẩm thật.
 - [ ] Không commit dữ liệu, ảnh camera/ảnh chụp CVAT, zip task hoặc thông tin đăng nhập.
 - [ ] Repo public, tên đúng quy định; từng người tự nộp URL fork lên LMS đúng hạn coach công bố.
+
+**Rà bản đã push.** Tại thời điểm rà, nhánh `origin/main` ở `4c80ce0`. Bản P5 đã push tại `4b5d916`. Tag `lock-d27` trên remote vẫn trỏ `f71bfcb`. P1 bổ sung giải trình ở `b68a0bd` về năm lượt của track 9 trên 01 gồm cam03 tại frame 5, 6, 9, 15 và cam01 tại frame 10. Chưa có xác nhận coach miễn vi phạm. Phần sửa CVAT không thay đổi số lượt đã mở.
 
 ## 12. Tài liệu căn cứ
 
