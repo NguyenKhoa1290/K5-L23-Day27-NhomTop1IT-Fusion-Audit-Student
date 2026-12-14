@@ -6,6 +6,7 @@
 
 - Nhóm trưởng: **Nguyễn Đăng Khoa — 2A202603168 (P2)**.
 - Tên nhóm / lớp / nhánh A, B hoặc C / ngày lab: điền và thống nhất tại [TEAM.md](TEAM.md).
+- Thông tin Khoa đã điền tại TEAM.md: nhóm **168**, lớp **L2**, nhánh **A**, ngày lab **14/12/2026**. Email P5 và ghi nhận T1 còn để trống; chưa suy ra các thành viên đã xác nhận toàn bộ phân công.
 - Mốc thời gian dưới đây tính từ lúc bắt đầu buổi lab; ngày giờ nhật ký dùng GMT+7.
 - Tình trạng lúc lập kế hoạch: đã có bộ mẫu báo cáo; `ket-qua/` mới có `.gitkeep`, chưa có kết quả kỹ thuật để xác nhận hoàn thành chặng lab.
 - Căn cứ: [sổ lab](ngay-27/lab-27.md), [checkpoint](CHECKPOINTS.md), [rubric](RUBRIC.md), [quy định làm bài](RULES.md), [quy định nộp](SUBMISSION.md).
@@ -167,6 +168,7 @@ Thêm dòng khi nhận việc. Trạng thái: Đang làm / Bị chặn / Chờ b
 | Mã việc | Thành viên chịu trách nhiệm | Người/AI thực hiện | Tệp sẽ sửa | Trạng thái | Bắt đầu / cập nhật GMT+7 | Bàn giao / vướng mắc |
 | --- | --- | --- | --- | --- | --- | --- |
 | DOC-01 | P2 — Nguyễn Đăng Khoa | Codex theo yêu cầu Khoa | AGENTS.md; KE_HOACH_NHOM.md; TEAM.md; report/team/README.md | Hoàn thành tạo tài liệu | 2026-12-14, cập nhật sau lượt kiểm 10:10 GMT+7 | Bàn giao Khoa sử dụng; chưa thực hiện nhiệm vụ lab |
+| P2-02 | P2 — Nguyễn Đăng Khoa | Codex hỗ trợ kiểm tra sau khi Khoa cập nhật TEAM.md | KE_HOACH_NHOM.md; chỉ đọc môi trường, chưa sửa mã hay dữ liệu | Bị chặn | 2026-12-14 10:21:13 GMT+7 | Thiếu sequence trong data/; CVAT localhost:8080 từ chối kết nối. Khoa nhận dữ liệu coach, giải nén và khởi động CVAT rồi kiểm lại; chưa tick nhiệm vụ |
 
 Khi kết thúc, cập nhật trạng thái dòng đã nhận và ghi người nhận bàn giao. Nếu hai người đã lỡ sửa cùng tệp, dừng ghi đè, so sánh thay đổi và phối hợp hợp nhất; không tự xóa phần của nhau.
 
@@ -177,6 +179,7 @@ Mỗi mục tick phải có ít nhất một dòng ở đây. Dùng mã commit n
 | Mã việc | Người/AI thực hiện | Thời điểm GMT+7 | Sản phẩm / vị trí minh chứng | Kiểm tra và kết quả thực tế | Người nhận bàn giao |
 | --- | --- | --- | --- | --- | --- |
 | DOC-01 | Codex hỗ trợ Khoa | 2026-12-14; lượt kiểm lúc 10:10 GMT+7 | AGENTS.md; mục 3–8, 9–14 của KE_HOACH_NHOM.md; liên kết tại TEAM.md và report/team/README.md | Đã kiểm mã việc duy nhất, tham chiếu mã việc, 42 liên kết nội bộ, cấu trúc bảng, UTF-8; git diff --check không báo lỗi | Khoa (chưa có xác nhận đã đọc) |
+| P2-02 (kiểm tra chưa đạt, không tick) | Codex hỗ trợ Khoa | 2026-12-14 10:21:13 GMT+7 | Lệnh python -X utf8 check_setup.py --data data --cvat-url http://localhost:8080; TEAM.md mục thông tin nhóm | Mã thoát 1: data không có sequence_0N; CVAT không kết nối được, WinError 10061. Không có lỗi phụ thuộc được liệt kê trong lần kiểm này; chưa dựng task 3D/chạy checkpoint team | Khoa |
 
 Nếu nhiệm vụ phải mở lại, giữ dòng cũ, thêm dòng nêu lý do và kết quả kiểm lại. Tạo bộ mẫu kế hoạch không phải minh chứng rằng nhiệm vụ lab đã xong; hiện các ô thực hành đều để trống.
 
@@ -196,6 +199,8 @@ Ghi thay đổi phân công/nhánh/tiêu chí do người dùng hoặc coach cun
 
 | Thời điểm GMT+7 | Mã việc / phạm vi | Thay đổi hoặc lý do bị chặn | Nguồn chỉ đạo / người phụ trách | Bước tiếp theo |
 | --- | --- | --- | --- | --- |
+| 2026-12-14 10:21:13 GMT+7 | P2-01; G-PRE-01; EXT-B-01; EXT-C-01 | Khoa đã điền nhóm 168, L2, nhánh A, ngày 14/12/2026 tại TEAM.md. EXT-B-01 và EXT-C-01 không áp dụng theo nhánh A; phần cộng điểm chưa được chọn. Không tick P2-01/G-PRE-01 vì chưa đủ xác nhận và thông tin | TEAM.md do Khoa cập nhật; P2 phụ trách | Bổ sung email P5, xác nhận phân công/quyền cộng tác; giữ các nhiệm vụ không áp dụng ở trạng thái chưa tick |
+| 2026-12-14 10:21:13 GMT+7 | P2-02; G-PRE-03 | Kiểm môi trường chưa đạt vì thiếu dữ liệu và CVAT chưa kết nối được | check_setup.py trả mã thoát 1; P2 phụ trách | Nhận gói thực hành từ coach, giải nén seq01–04 vào data/, khởi động CVAT rồi chạy lại kiểm tra; chưa xử lý seq05 |
 
 ## 13. Nhánh B/C và phần cộng điểm (có điều kiện)
 
