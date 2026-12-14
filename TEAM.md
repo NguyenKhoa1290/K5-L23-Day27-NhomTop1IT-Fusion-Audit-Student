@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm): ...
-- Lớp / Level: ...
-- Nhánh thực hiện (chọn A / B / C): ...
-- Ngày thực hành: ...
+- Tên nhóm (mã nhóm): 168
+- Lớp / Level: L2
+- Nhánh thực hiện (chọn A / B / C): A
+- Ngày thực hành: 14/12/2026
 - Nhóm trưởng: Nguyễn Đăng Khoa — 2A202603168 (P2).
 - Repo hiện tại: https://github.com/NguyenKhoa1290/K5-L23-Day27-NhomTop1IT-Fusion-Audit-Student
 - Tên repo khi nộp: đối chiếu [SUBMISSION.md](SUBMISSION.md).
@@ -16,10 +16,10 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-| 1 | Phạm Văn Hùng | 2A202603161 | ... | P1 | Trưởng guideline: phân tích track, chốt ngưỡng và lý do |
-| 2 | Nguyễn Đăng Khoa | 2A202603168 | ... | P2 | Nhóm trưởng kiêm phụ trách kỹ thuật: chốt phân công, kiểm kết quả, môi trường, script, CSV, checkpoint và Git |
-| 3 | Lê Đức Lượng | 2A202603137 | ... | P3 | Trưởng nhật ký: audit_log.csv, ngân sách và precision |
-| 4 | Trịnh Xuân Toàn | 2A202603121 | ... | P4 | Trưởng QC: nguyên nhân, qc6.csv và decision.md |
+| 1 | Phạm Văn Hùng | 2A202603161 | hungpham10122004@gmail.com | P1 | Trưởng guideline: phân tích track, chốt ngưỡng và lý do |
+| 2 | Nguyễn Đăng Khoa | 2A202603168 | khoabeoloidom@gmail.com | P2 | Nhóm trưởng kiêm phụ trách kỹ thuật: chốt phân công, kiểm kết quả, môi trường, script, CSV, checkpoint và Git |
+| 3 | Lê Đức Lượng | 2A202603137 | haryluong1@gmail.com | P3 | Trưởng nhật ký: audit_log.csv, ngân sách và precision |
+| 4 | Trịnh Xuân Toàn | 2A202603121 | trinhtoant2005@gmail.com | P4 | Trưởng QC: nguyên nhân, qc6.csv và decision.md |
 | 5 | Bùi Văn Thắng | 2A202603150 | ... | P5 | Thư ký kiêm hỗ trợ điều phối: theo dõi tiến độ, tổng hợp báo cáo, 5 slide và hỗ trợ trình bày |
 
 ## Công việc và bàn giao
