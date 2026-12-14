@@ -34,13 +34,17 @@ Tiến độ chính thức theo [KE_HOACH_NHOM.md](KE_HOACH_NHOM.md): mọi thà
 
 Mọi thành viên cùng phân tích, xác nhận cờ, tự báo cáo đóng góp và trả lời 3 câu Exit ticket. Vai trò chính không thay thế trách nhiệm học và báo cáo của từng người. Phần nâng cao chỉ phân công thêm nếu nhóm chọn làm và phần chính đúng tiến độ.
 
-## Bố trí máy CVAT đề xuất
+## Bố trí CVAT dùng chung theo chỉ đạo nhóm trưởng
 
-- Sequence 01: máy P1; sequence 02: máy P2; sequence 03: máy P3; sequence 04: máy P4.
-- Sequence 05: máy P2, chỉ tiếp nhận và chạy sau khóa ngưỡng theo đề.
-- P5 phối hợp tại các máy. Nếu đổi máy, ghi lại người giữ và thống nhất với P3 trước khi mở ảnh.
-
-Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+- Khoa yêu cầu dùng chung tài khoản `nguyenkhoa` trên server `http://localhost:8080`, thay cho đề xuất nhiều máy. Không lưu mật khẩu trong hồ sơ.
+- Task mới: [66 — D27-168-FusionAudit-seq01-04](http://localhost:8080/tasks/66), gồm 80 frame và 4 job, tất cả đã gán cho tài khoản dùng chung.
+- Sequence 01: [job 85](http://localhost:8080/tasks/66/jobs/85), frame task 0–19; P1/Hùng phối hợp.
+- Sequence 02: [job 86](http://localhost:8080/tasks/66/jobs/86), frame task 20–39; P2/Khoa phối hợp.
+- Sequence 03: [job 87](http://localhost:8080/tasks/66/jobs/87), frame task 40–59; P3/Lượng phối hợp.
+- Sequence 04: [job 88](http://localhost:8080/tasks/66/jobs/88), frame task 60–79; P4/Toàn phối hợp. P5 hỗ trợ tổng hợp và tiến độ.
+- Sequence 05 chưa nhập/chạy; chỉ tiếp nhận và chạy sau khóa ngưỡng theo đề.
+- Khi ghi flags/audit_log, dùng frame nguồn của từng sequence (0–19); xem [ánh xạ và biên bản nhập](ket-qua/cvat_setup.md). Mọi người phối hợp trước khi sửa cùng job; P3 là người duy nhất ghi audit_log.csv, reviewer là người thực sự duyệt P1–P5.
+- Server hiện 2.74.1, chưa đáp ứng yêu cầu phiên bản ≥ 2.84 cho chiếu cuboid lên ảnh theo đề. Đã kiểm dữ liệu/annotation qua API, chưa xác nhận phép chiếu bằng hình ảnh.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 

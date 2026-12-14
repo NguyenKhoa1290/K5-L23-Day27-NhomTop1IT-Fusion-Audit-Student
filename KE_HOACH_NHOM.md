@@ -7,6 +7,7 @@
 - Nhóm trưởng: **Nguyễn Đăng Khoa — 2A202603168 (P2)**.
 - Tên nhóm / lớp / nhánh A, B hoặc C / ngày lab: điền và thống nhất tại [TEAM.md](TEAM.md).
 - Thông tin Khoa đã điền tại TEAM.md: nhóm **168**, lớp **L2**, nhánh **A**, ngày lab **14/12/2026**. Email P5 và ghi nhận T1 còn để trống; chưa suy ra các thành viên đã xác nhận toàn bộ phân công.
+- Cập nhật triển khai theo chỉ đạo Khoa: dùng chung tài khoản trên CVAT `http://localhost:8080`, tạo một task mới cho sequence 01–04, chia job theo sequence. Bố trí này thay cho đề xuất mỗi người một máy; không ghi mật khẩu vào hồ sơ. Server kiểm tra hiện báo 2.74.1, cần phân biệt nhập dữ liệu thành công với chức năng chiếu cuboid yêu cầu bản ≥ 2.84.
 - Mốc thời gian dưới đây tính từ lúc bắt đầu buổi lab; ngày giờ nhật ký dùng GMT+7.
 - Tình trạng lúc lập kế hoạch: đã có bộ mẫu báo cáo; `ket-qua/` mới có `.gitkeep`, chưa có kết quả kỹ thuật để xác nhận hoàn thành chặng lab.
 - Căn cứ: [sổ lab](ngay-27/lab-27.md), [checkpoint](CHECKPOINTS.md), [rubric](RUBRIC.md), [quy định làm bài](RULES.md), [quy định nộp](SUBMISSION.md).
@@ -48,7 +49,9 @@
 
 ### 3.2. T1 — Ba nhân chứng, phút 0–15
 
-- [ ] **G-T1-01 — P2 và người giữ máy:** dựng task 3D, nạp cuboid/calibration theo sổ lab; zip task nằm ngoài repo. Bố trí đề xuất: seq01/P1, seq02/P2, seq03/P3, seq04/P4; mỗi sequence chỉ ở một máy CVAT.
+- [x] **CVAT-01 — AI hỗ trợ Khoa theo yêu cầu tạo task mới:** nhập sequence 01–04 vào task 66, chia job 85–88, gán tài khoản dùng chung, kiểm 80 frame/240 ảnh/41 track/808 cuboid qua API. Minh chứng tại ket-qua/cvat_setup.md và mục 10; chỉ hoàn thành nhập dữ liệu, chưa xác nhận chức năng chiếu cuboid yêu cầu bản ≥ 2.84.
+
+- [ ] **G-T1-01 — P2 và người giữ máy:** theo chỉ đạo Khoa, dựng một task 3D mới trên CVAT localhost:8080 dùng chung, chia 4 job cho sequence 01–04 và nạp cuboid/calibration; zip task ngoài repo. Ghi ánh xạ frame nguồn → frame task, task/job ID và kiểm khả năng camera/calibration theo phiên bản server; chưa xác nhận chức năng mà server không hỗ trợ.
 - [ ] **G-T1-02 — Cả nhóm:** quan sát seq01/frame 0, chọn track xe đỗ/xe chạy, ghi LiDAR/cuboid/ảnh đang đồng ý hay bất đồng tại TEAM.md. Lượt làm quen T1 này không tính quỹ theo sổ lab; không mở rộng ngoại lệ cho các lượt xác nhận sau.
 - [ ] **G-T1-03 — P2:** chạy checkpoint `team`, ghi kết quả thật; nếu lỗi thì xử lý và ghi lần kiểm lại trước khi tick.
 
@@ -169,6 +172,8 @@ Thêm dòng khi nhận việc. Trạng thái: Đang làm / Bị chặn / Chờ b
 | --- | --- | --- | --- | --- | --- | --- |
 | DOC-01 | P2 — Nguyễn Đăng Khoa | Codex theo yêu cầu Khoa | AGENTS.md; KE_HOACH_NHOM.md; TEAM.md; report/team/README.md | Hoàn thành tạo tài liệu | 2026-12-14, cập nhật sau lượt kiểm 10:10 GMT+7 | Bàn giao Khoa sử dụng; chưa thực hiện nhiệm vụ lab |
 | P2-02 | P2 — Nguyễn Đăng Khoa | Codex hỗ trợ kiểm tra sau khi Khoa cập nhật TEAM.md | KE_HOACH_NHOM.md; chỉ đọc môi trường, chưa sửa mã hay dữ liệu | Bị chặn | 2026-12-14 10:21:13 GMT+7 | Thiếu sequence trong data/; CVAT localhost:8080 từ chối kết nối. Khoa nhận dữ liệu coach, giải nén và khởi động CVAT rồi kiểm lại; chưa tick nhiệm vụ |
+| G-T1-01; P2-02 (tiếp tục) | P2 — Nguyễn Đăng Khoa | Codex được Khoa giao giải nén và nhập CVAT | data/; local/; zip ngoài repo; task mới CVAT; ket-qua/cvat_setup.md; TEAM.md; KE_HOACH_NHOM.md; báo cáo cá nhân P2 | Bị chặn một phần sau nhập dữ liệu | 2026-12-14 10:31:57 GMT+7 | Đã nhập task 66/job 85–88. Dữ liệu đạt check_setup; CVAT 2.74.1 chưa đạt yêu cầu chiếu cuboid, checkpoint team còn placeholder; không tick hai nhiệm vụ tổng |
+| CVAT-01 | P2 — Nguyễn Đăng Khoa | Codex theo chỉ đạo Khoa | Task 66/job 85–88; ket-qua/cvat_setup.md; hồ sơ liên quan | Hoàn thành nhập và kiểm API | 2026-12-14 10:31:57 GMT+7 | Bàn giao Khoa job 86; Hùng 85, Lượng 87, Toàn 88 theo phân công nội bộ; cùng đăng nhập tài khoản Khoa yêu cầu |
 
 Khi kết thúc, cập nhật trạng thái dòng đã nhận và ghi người nhận bàn giao. Nếu hai người đã lỡ sửa cùng tệp, dừng ghi đè, so sánh thay đổi và phối hợp hợp nhất; không tự xóa phần của nhau.
 
@@ -180,8 +185,10 @@ Mỗi mục tick phải có ít nhất một dòng ở đây. Dùng mã commit n
 | --- | --- | --- | --- | --- | --- |
 | DOC-01 | Codex hỗ trợ Khoa | 2026-12-14; lượt kiểm lúc 10:10 GMT+7 | AGENTS.md; mục 3–8, 9–14 của KE_HOACH_NHOM.md; liên kết tại TEAM.md và report/team/README.md | Đã kiểm mã việc duy nhất, tham chiếu mã việc, 42 liên kết nội bộ, cấu trúc bảng, UTF-8; git diff --check không báo lỗi | Khoa (chưa có xác nhận đã đọc) |
 | P2-02 (kiểm tra chưa đạt, không tick) | Codex hỗ trợ Khoa | 2026-12-14 10:21:13 GMT+7 | Lệnh python -X utf8 check_setup.py --data data --cvat-url http://localhost:8080; TEAM.md mục thông tin nhóm | Mã thoát 1: data không có sequence_0N; CVAT không kết nối được, WinError 10061. Không có lỗi phụ thuộc được liệt kê trong lần kiểm này; chưa dựng task 3D/chạy checkpoint team | Khoa |
+| CVAT-01 | Codex theo yêu cầu Khoa | 2026-12-14 10:31:57 GMT+7 | ket-qua/cvat_setup.md; task http://localhost:8080/tasks/66; local/cvat_168_verification.json | API tạo trả 201, tải trả 202, xử lý finished; size 80/dimension 3d, 80 frame có 3 context ảnh; 4 job đúng sequence với 10/10/10/11 track và 200/200/200/208 cuboid; đã gán nguyenkhoa. Đã kiểm dữ liệu/zip bị Git bỏ qua, chưa xem ảnh | Khoa nhận job 86 và biên bản nhập |
+| P2-02; G-T1-01 (chưa tick) | Codex hỗ trợ Khoa | 2026-12-14 10:31:57 GMT+7 | check_setup.py, checkpoint team; ket-qua/cvat_setup.md | Kiểm script/dữ liệu báo sẵn sàng; kiểm CVAT còn lỗi phiên bản 2.74.1; checkpoint team báo placeholder. Chưa quan sát T1 hay xác nhận chiếu cuboid | Khoa xử lý giới hạn phiên bản và thông tin/quan sát còn thiếu |
 
-Nếu nhiệm vụ phải mở lại, giữ dòng cũ, thêm dòng nêu lý do và kết quả kiểm lại. Tạo bộ mẫu kế hoạch không phải minh chứng rằng nhiệm vụ lab đã xong; hiện các ô thực hành đều để trống.
+Nếu nhiệm vụ phải mở lại, giữ dòng cũ, thêm dòng nêu lý do và kết quả kiểm lại. Tạo bộ mẫu kế hoạch không phải minh chứng rằng nhiệm vụ lab đã xong; chỉ các việc có kết quả thực tế và minh chứng tương ứng mới được tick.
 
 ## 11. Nhật ký sử dụng AI
 
@@ -190,6 +197,7 @@ AI chỉ hỗ trợ mã/số liệu/soạn thảo theo RULES.md và phạm vi co
 | Thành viên | Công cụ AI / mã việc | Phạm vi đầu vào và hỗ trợ | Căn cứ phạm vi coach cho phép | Con người đã kiểm lại bằng cách nào | Tệp báo cáo liên quan |
 | --- | --- | --- | --- | --- | --- |
 | Cả nhóm, Khoa điều phối | Codex / chuẩn bị mẫu hồ sơ và kế hoạch | Tài liệu đề, mã nguồn bộ kiểm, họ tên/MSSV; tạo mẫu, chưa chạy lab | Chưa ghi nhận trong hồ sơ, nhóm bổ sung thực tế | Chưa có xác nhận rà soát của thành viên; AI đã kiểm tên/MSSV bộ mẫu, mã việc, liên kết và định dạng tài liệu | TEAM.md; report/team/; AGENTS.md; KE_HOACH_NHOM.md |
+| P2 — Nguyễn Đăng Khoa | Codex / CVAT-01, phần kỹ thuật P2-02 | Mã đóng gói, metadata/frame map, labels.json qua script và API; tải gói dữ liệu vào CVAT do Khoa chỉ định, không đưa ảnh vào mô hình AI | Khoa trực tiếp giao tạo task/job dùng chung; phạm vi coach cho phép nhóm bổ sung thực tế | AI đối chiếu API với nguồn: số frame, số camera, track và cuboid; Khoa chưa ghi xác nhận kiểm bằng mắt | ket-qua/cvat_setup.md; báo cáo cá nhân P2 |
 
 Khi dùng AI cho nhiệm vụ thực hành, thêm dòng riêng và cập nhật báo cáo cá nhân/nhóm. Không coi bước soạn mẫu là bằng chứng đã dùng AI để kiểm định dữ liệu cảm biến.
 
@@ -201,6 +209,8 @@ Ghi thay đổi phân công/nhánh/tiêu chí do người dùng hoặc coach cun
 | --- | --- | --- | --- | --- |
 | 2026-12-14 10:21:13 GMT+7 | P2-01; G-PRE-01; EXT-B-01; EXT-C-01 | Khoa đã điền nhóm 168, L2, nhánh A, ngày 14/12/2026 tại TEAM.md. EXT-B-01 và EXT-C-01 không áp dụng theo nhánh A; phần cộng điểm chưa được chọn. Không tick P2-01/G-PRE-01 vì chưa đủ xác nhận và thông tin | TEAM.md do Khoa cập nhật; P2 phụ trách | Bổ sung email P5, xác nhận phân công/quyền cộng tác; giữ các nhiệm vụ không áp dụng ở trạng thái chưa tick |
 | 2026-12-14 10:21:13 GMT+7 | P2-02; G-PRE-03 | Kiểm môi trường chưa đạt vì thiếu dữ liệu và CVAT chưa kết nối được | check_setup.py trả mã thoát 1; P2 phụ trách | Nhận gói thực hành từ coach, giải nén seq01–04 vào data/, khởi động CVAT rồi chạy lại kiểm tra; chưa xử lý seq05 |
+| 2026-12-14 10:27:50 GMT+7 | G-T1-01; P2-02; bố trí CVAT | Khoa yêu cầu tạo task/job mới và dùng chung tài khoản qua port public, xác nhận server localhost:8080; thay bố trí nhiều máy. API server báo 2.74.1, đăng nhập thành công, tài khoản chưa có task | Chỉ đạo trực tiếp của Khoa trong phiên; API /api/server/about và /api/tasks | Giải nén seq01–04, đóng gói một task và chia 4 job; ghi rõ giới hạn chiếu cuboid của phiên bản hiện tại, chưa tự nâng cấp server |
+| 2026-12-14 10:31:57 GMT+7 | CVAT-01; G-T1-01; P2-02 | Đã tạo task 66/job 85–88, nạp đủ dữ liệu và cuboid; thêm CVAT-01 để ghi riêng phần đã hoàn thành. CVAT 2.74.1 chưa đạt yêu cầu phép chiếu; TEAM.md còn email P5 và quan sát T1. Không có seq05 trong gói và chưa chạy hold-out | API CVAT, check_setup.py, checkpoint team; P2 phụ trách | Khoa mở job 86; xử lý phiên bản CVAT, hoàn thiện T1 rồi kiểm lại trước khi tick nhiệm vụ tổng |
 
 ## 13. Nhánh B/C và phần cộng điểm (có điều kiện)
 

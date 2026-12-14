@@ -8,9 +8,9 @@
 - MSSV: 2A202603168
 - Bí danh: P2
 - Vai trò: Nhóm trưởng kiêm phụ trách kỹ thuật — chốt phân công cùng nhóm, rà soát kết quả, môi trường, kiểm tra tự động và quản lý kết quả.
-- Email: ...
-- Tên nhóm / lớp: ...
-- Ngày thực hành / nhánh A, B hoặc C: ...
+- Email: khoabeoloidom@gmail.com
+- Tên nhóm / lớp: 168 / L2
+- Ngày thực hành / nhánh A, B hoặc C: 14/12/2026 / A
 - Vai trò thực tế nếu có thay đổi: ...
 
 ## 2. Nhiệm vụ được giao và kết quả
@@ -18,7 +18,7 @@
 | Mốc | Công việc đề xuất | Sản phẩm / bằng chứng cần có | Trạng thái và kết quả thực tế |
 | --- | --- | --- | --- |
 | T1–T6 | Chủ trì thống nhất phân công, xử lý vướng mắc và cùng nhóm rà soát kết quả cuối; nhận cập nhật tiến độ từ P5 | TEAM.md; ghi nhận phân công, xử lý vướng mắc và rà soát | ... |
-| T1, trước phút 15 | Kiểm môi trường, hỗ trợ dựng task CVAT và phân phối sequence theo máy đã thống nhất | Kết quả check_setup.py; cấu hình và phân công máy | ... |
+| T1, trước phút 15 | Kiểm môi trường, hỗ trợ dựng task CVAT và phân phối sequence theo bố trí dùng chung Khoa yêu cầu | Kết quả check_setup.py; task 66 và job 85–88; ket-qua/cvat_setup.md | AI đã hỗ trợ nhập 80 frame/240 ảnh/41 track; dữ liệu đạt kiểm tra. Chưa hoàn tất môi trường theo đề vì CVAT 2.74.1; checkpoint team còn placeholder |
 | T2, trước phút 40 | Xuất bảng sức khỏe sequence 01–04, bàn giao P1 phân tích | ket-qua/track_health_01.csv đến track_health_04.csv | ... |
 | T3, trước phút 80 | Chạy bộ kiểm tra với ngưỡng của P1; cập nhật checked/correct theo xác nhận của nhóm do P3 tập hợp | ket-qua/flags_01.csv đến flags_04.csv | ... |
 | Phút 80 | Chạy checkpoint flags; commit, tạo và push tag lock-d27 trước hold-out | Mã commit/tag, thời điểm và kết quả checkpoint | ... |
@@ -30,7 +30,7 @@ Bàn giao đề xuất: Nhận ngưỡng từ P1, kết quả duyệt từ P3; b
 ## 3. Nội dung trực tiếp thực hiện
 
 - Phân công đã thống nhất, vướng mắc đã xử lý và kết quả rà soát với nhóm: ...
-- Hệ điều hành, phiên bản Python/CVAT và kết quả kiểm môi trường: ...
+- Hệ điều hành, phiên bản Python/CVAT và kết quả kiểm môi trường: Windows, Python 3.11.9, CVAT 2.74.1; check_setup với dữ liệu báo sẵn sàng, kiểm thêm CVAT chưa đạt yêu cầu ≥ 2.84. AI hỗ trợ chạy và ghi kết quả tại ket-qua/cvat_setup.md; chưa xác nhận quan sát CVAT bằng mắt.
 - Lệnh thực tế đã chạy, đầu vào, đầu ra và thời điểm: ...
 - Mã commit lock-d27, thời điểm push tag, ngưỡng dùng cho hold-out và số lần chạy: ...
 - Lỗi thực tế khi chạy script/checkpoint và cách xử lý: ...
@@ -43,6 +43,7 @@ Ghi đúng tệp và dòng/khóa/track hoặc mã commit để kiểm lại; kh�
 
 | Công việc đã làm | Tệp / vị trí dòng hoặc khóa | Số đo hoặc thay đổi cụ thể | Commit / người đối chiếu |
 | --- | --- | --- | --- |
+| Khoa giao AI tạo task mới, nhập dữ liệu và cuboid, chia job dùng chung | ket-qua/cvat_setup.md; task 66, job 85–88; local/cvat_168_verification.json | 80 frame, 240 ảnh, 41 track, 808 cuboid theo frame; job 86 tương ứng sequence_02. Chưa phải xác nhận cờ hoặc phép chiếu | Chưa commit; Khoa nhận bàn giao, chưa ghi xác nhận kiểm bằng mắt |
 | ... | ... | ... | ... |
 | ... | ... | ... | ... |
 
