@@ -93,3 +93,7 @@ Minh chứng cục bộ không commit: `local/vf-cuboid-overlay.running.js` (par
 Minh chứng cục bộ không commit: `local/day27_task66_calibration.json`, `local/day27_calibration_manifest.json`, `local/day27_calibration_test_result.json`, `local/prepare_day27_calibration.py`, `local/vf-cuboid-overlay.day27.js`. Không đưa ma trận calibration/payload dữ liệu lên Git.
 
 Tham chiếu: [kế hoạch nhóm](../KE_HOACH_NHOM.md), [TEAM.md](../TEAM.md), [sổ lab](../ngay-27/lab-27.md).
+
+## 7. Sửa nhãn và calib đã xác nhận — 2026-12-14T12:51:41+07:00
+
+Theo chỉ đạo mới Khoa, Codex đã sửa qua API đúng60 cuboid, xóa8 cuboid của track ma; task66 hiện40 track/800 cuboid, task67 có10/200. Bundle calib task66/cam03 f8–19 vàtask67/cam01 f12–19 đã phục hồi từ đoạn trước lỗi vàđổi revision để tải mới. Các số đếm/calib nguồn ở mục trước là lịch sử lúc nhập; không còn mô tả trạng thái hiện tại sau sửa. Đã sao lưu vàđọc lại toàn bộ API, kiểmHTTP/cú pháp/hình học; tải lại trangCtrl+F5 để nhận calib. Chi tiết, giới hạn sync/chưađạt checkpoint vàminh chứng tại [cvat_repair_report.md](cvat_repair_report.md).
