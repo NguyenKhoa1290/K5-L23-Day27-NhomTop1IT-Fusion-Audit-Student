@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_0N.csv (41 track, seq01–04).
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: 40/41 track dài đủ 20 frame/sequence; cần lệch liên tục ≥ 3 frame (15% sequence) để bỏ nhiễu 1–2 frame nhưng vẫn bắt được bước nhảy calib kéo dài
+moving_px: 3.0          # lý do: chênh residual trung vị xe chạy − xe đỗ theo sequence chỉ 0.1 / 0.5 / 0.85 / 0.5 px (seq01–04); 3.0 px > 3 lần mức nền 0.85 px, thấp hơn residual 6.6 px của xe chạy seq03/track 10
+moving_speed_ms: 1.0    # lý do: 25/41 track có speed ≤ 0.75 m/s (xe đỗ, rung nhãn), 16/41 track ≥ 6.77 m/s; 1.0 nằm trong khoảng trống 0.75 → 6.77, tách sạch hai nhóm
+size_cv: 0.05           # lý do: 38/41 track size_cv = 0, seq03/track 4 và 6 = 0.021, chỉ seq01/track 3 = 0.111; luật gắn cờ khi lệch > 2×0.05 = 10% so với 3 frame đầu, nằm giữa 0.021 và 0.111
+yaw_jump_deg: 90        # lý do: 40/41 track bước nhảy yaw lớn nhất = 0°, duy nhất seq03/track 2 = 180° (lật hướng); 90° ở giữa khoảng trống 0 → 180, không bắt xe rẽ bình thường
+v_max_car_ms: 30        # lý do: tốc độ trung vị cao nhất 13.36 m/s (seq01/track 10), 16 xe chạy trong 6.77–13.36 m/s; 30 m/s (108 km/h) > 2 lần mức cao nhất, bước nhảy vượt mức này gần như chỉ do nhầm ID
+no_support_frames: 3    # lý do: 40/41 track đủ 20 frame; seq04/track 90 chỉ 8 frame, speed 0, không khớp detection 2D (nghi box ma); ≥ 3 frame liên tiếp thiếu điểm LiDAR thì gắn cờ, bỏ qua che khuất 1–2 frame
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}   # giữ mặc định: 40/41 track l_mean 4.21–4.9 m, chỉ seq04/track 5 = 9.5 m nằm ngoài
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
