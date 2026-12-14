@@ -45,6 +45,7 @@ Ghi đúng tệp và dòng/khóa/track hoặc mã commit để kiểm lại; kh�
 | --- | --- | --- | --- |
 | T1: quan sát seq01/frame 0 trên CVAT job 85 | TEAM.md mục Ghi nhận T1 | Xe đỗ track 2, xe chạy track 9; cam01/03/05 khớp; LiDAR trong cuboid (track 1, 2, 7, 9) | ecd61aa / Khoa |
 | Script phân tích phân bố track_health | scripts/p1_phan_bo_nguong.py | In n, trung vị, phân vị, max, khoảng trống; đếm track vượt ngưỡng thử | 95748aa / Khoa |
+| Duyệt cờ calib_step cam03 và size_drift track 3 (seq01) | flags_01.csv dòng 1–2; audit_log chờ P3 | calib: lệch 19–29 px từ frame 8, cả xe đỗ và xe chạy; size_drift: chiều dài 4.35 → 5.44 m tại frame 10, LiDAR vẫn 4.35 m | Gửi Lượng (P3) ghi nhật ký |
 | Chọn 6 ngưỡng có lý do | ket-qua/thresholds.yaml | moving_px 3.0, yaw_jump_deg 90, v_max_car_ms 30; còn lại giữ mẫu; calib_deg 0.5 | f1457aa / Khoa |
 
 ## 5. Ghi nhận học tập bắt buộc
@@ -57,21 +58,21 @@ Ghi đúng tệp và dòng/khóa/track hoặc mã commit để kiểm lại; kh�
 
 ### 5.2. Một cờ tôi đã xem trên CVAT
 
-- Sequence / camera / track_id / frame hoặc khoảng frame: ...
-- Luật gắn cờ, giá trị đo và ngưỡng đối chiếu: ...
-- Lý do chọn mở ảnh; dòng audit_log.csv tương ứng: ...
-- Quan sát, xác nhận đúng/sai và lý do: ...
+- Sequence / camera / track_id / frame hoặc khoảng frame: sequence_01 / cam03 (đối chứng cam01) / xe đỗ track 5, xe chạy track 9 / cờ frame 8–19; đã xem cam03 frame 5, 6, 7, 8, 9, 10, 15 và cam01 frame 10.
+- Luật gắn cờ, giá trị đo và ngưỡng đối chiếu: calib_step, 1.10° so với calib_deg 0.5° (≈ 19 px so với 9 px tại fx = 1000), kéo dài ≥ calib_min_frames 3.
+- Lý do chọn mở ảnh; dòng audit_log.csv tương ứng: cần tách calibration với đồng bộ bằng xe đỗ/xe chạy và tìm frame bắt đầu lệch; dòng audit_log: chờ P3 ghi (đã gửi Lượng 8 tổ hợp frame/camera).
+- Quan sát, xác nhận đúng/sai và lý do: ĐÚNG. Frame 0–7 hộp khớp (≤ 7 px); từ frame 8 hộp của cả xe đỗ track 5 (~29 px) và xe chạy track 9 (19–28 px) tụt sang trái cùng chiều trên cam03, cam01 vẫn khớp (≤ 6 px). Xe đỗ đứng yên trên ảnh (mép trái 1817 px qua frame 7, 8, 15) mà hộp nhảy ~23 px giữa frame 7 và 8. Hạn chế: track 9 dùng vượt 3 lượt/track, đã báo P3.
 
 ### 5.3. Một lần tôi đổi ý khi thấy số liệu mới
 
-- Giả thuyết ban đầu: ...
-- Số liệu mới và vị trí minh chứng: ...
-- Kết luận sau đó và lý do thay đổi: ...
+- Giả thuyết ban đầu: ở T1 (frame 0) cả 3 camera khớp, tôi nghĩ calibration sequence_01 ổn.
+- Số liệu mới và vị trí minh chứng: flags_01.csv báo calib_step cam03 1.10° từ frame 8; xem lại cam03 thấy lệch 19–29 px từ frame 8.
+- Kết luận sau đó và lý do thay đổi: calibration cam03 đổi từ frame 8 (calib theo từng frame); frame 0 khớp là đúng nhưng không đại diện cả sequence, nên kiểm một frame đầu chưa đủ kết luận.
 
 ### 5.4. Dấu hiệu tôi tin nhất để phân biệt calibration và đồng bộ
 
-- Số đo xe đỗ/xe chạy, camera, track và khoảng frame: ...
-- Lập luận của tôi dựa trên số đo: ...
+- Số đo xe đỗ/xe chạy, camera, track và khoảng frame: sequence_01, cam03, frame 8–15: xe đỗ track 5 lệch ~29 px, xe chạy track 9 lệch 19–28 px, cùng chiều trái; frame 0–7 khớp ≤ 7 px; cam01 frame 10 khớp ≤ 6 px.
+- Lập luận của tôi dựa trên số đo: xe đỗ lệch ngang xe chạy nên không phải đồng bộ (đồng bộ thì xe đỗ khớp, chỉ xe chạy lệch theo tốc độ); lệch xuất hiện đột ngột từ một frame rồi giữ, chỉ ở một camera → calibration cam03 (SNS).
 
 ## 6. Tự đánh giá và phối hợp
 
