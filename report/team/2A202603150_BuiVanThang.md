@@ -81,14 +81,10 @@ So sánh xe đỗ và xe chạy trên cùng camera giúp tách sai lệch chung 
 
 ## 6. Tự đánh giá và phối hợp
 
-Phần hữu ích nhất của công việc tổng hợp là chỉ ra vì sao hai nguồn có thể khác nhau dù cùng mô tả một đối tượng. Ví dụ, track 5 trên sequence 04 dài 9,50 m trong CSV gốc và 4,89 m trong biên bản sau sửa. Báo cáo giữ cả hai giá trị, kèm phiên bản và thời điểm đo. Nhóm chưa chốt tỷ lệ đóng góp.
-
-**Sử dụng AI và kiểm tra.** Codex hỗ trợ tổng hợp tài liệu, tính toán, soạn báo cáo (gồm mục 7) và dựng PDF. Bốn bước dưới đây dùng để đối chiếu kết quả với nguồn.
-
-1. Cộng số track từ bốn bảng sức khỏe, đối chiếu 41 track với 808 lần xuất hiện. Kiểm riêng track 90 vì chỉ có 8 frame. Sau khi bỏ track này, task 66 còn 800 cuboid.
-2. So tám cột phát hiện của bản `57dc872` với bản `801c797`. Chỉ sáu ô xác nhận thay đổi. Trang 4 ghi riêng 3/3 cờ hold-out để phân biệt với 8/8 cờ thực hành.
-3. Kiểm 15 cặp camera và sequence theo `qc6.csv`. Đối chiếu trang 5 với biên bản sửa CVAT. Giữ 03/cam05 ở Rework vì xe chạy vẫn lệch hơn xe đỗ 10,55 px.
-4. Kiểm 5 trang PDF, nguồn và đơn vị. Đối chiếu lỗi 5/3 với [biên bản giải trình](../../ket-qua/giai_trinh_vi_pham_quy.md). Nhóm tự đánh giá 0/4 phần quỹ, chưa có điểm chính thức. Lượt rà của P5 dùng số liệu và văn bản. Các lượt AI xem ảnh do P2 điều phối được giải trình trong báo cáo nhóm.
+- **Công việc hoàn thành tốt nhất và căn cứ.** Tôi tổng hợp ngưỡng của Hùng, kết quả chạy của Khoa, nhật ký của Lượng và quyết định QC của Toàn vào [báo cáo nhóm](group_report.md) và [5 slide](../../ket-qua/present.pdf). Tôi tách kết quả 8/8 cờ đúng trên bốn chuỗi thực hành khỏi 3/3 cờ đúng trên chuỗi 05. Bảng quyết định trong báo cáo khớp cả 15 dòng của [phiếu QC](../../ket-qua/qc6.csv), gồm 10 Rework, 4 Release và 1 Hold.
+- **Khó khăn, cách xử lý và hạn chế còn lại.** Khi tổng hợp chuỗi 05, tôi thấy con số 3/3 dễ khiến người đọc hiểu rằng nhóm đã kiểm đủ ba camera. Đối chiếu dòng 20–23 của [nhật ký](../../ket-qua/audit_log.csv) cho thấy cả bốn lượt đều thuộc cam01 và cam05. Vì vậy, tôi trình bày kết quả xác nhận cờ ở slide 4 và ghi riêng ở slide 5 lý do cam03 còn Hold. Nhóm cần kiểm lại hình chiếu trên camera này sau khi sửa ID 3 và 8.
+- **Mức hoàn thành và tỷ lệ đóng góp.** Tôi đã hoàn thành phần tổng hợp báo cáo và chuẩn bị tài liệu thuyết trình. Nhóm chưa thống nhất tỷ lệ đóng góp. Checkpoint `submit` còn báo track 9 của chuỗi 01 dùng 5 lượt trên giới hạn 3 lượt. Nhóm giữ nguyên nhật ký và [tự đánh giá 0/4 phần quỹ ảnh](../../ket-qua/giai_trinh_vi_pham_quy.md).
+- **Công cụ AI và cách kiểm lại.** Tôi dùng Codex để tổng hợp số liệu, soạn báo cáo (gồm mục 7) và dựng PDF. Kết quả so sánh [tệp cờ hold-out](../../ket-qua/flags_holdout.csv) bằng Git giữa hai commit `57dc872` và `801c797` cho thấy tám cột phát hiện và thứ tự ba dòng giữ nguyên. P2 chỉ cập nhật sáu ô `checked` và `correct`, khớp với kết luận của Lượng trong [báo cáo kiểm định](../../ket-qua/check_report.md).
 
 ## 7. Exit ticket
 
