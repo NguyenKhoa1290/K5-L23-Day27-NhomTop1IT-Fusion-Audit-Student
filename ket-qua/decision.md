@@ -2,6 +2,10 @@
 
 > **Ghi chú đồng bộ hồ sơ:** Các quyết định dưới đây được khoanh vùng ở **đơn vị nhỏ nhất có bằng chứng** (cảm biến/ngoại tham số từng camera, hoặc từng `track_id` trong đoạn frame lỗi) và **thống nhất với `ket-qua/qc6.csv`** ở mức từng camera: khi một camera có cảm biến đạt chuẩn nhưng vẫn chứa track nhãn lỗi (`LBL`/`MDL`) trong khung hình, phần **cảm biến** không phải hiệu chuẩn lại còn **lô nhãn qua camera đó** mang quyết định `Rework` theo đúng `qc6.csv`. Với `sequence_05` (đã chạy hold-out đúng 1 lần sau tag `lock-d27` tại `f71bfcb` xuất `ket-qua/flags_holdout.csv`), do `3` cờ tự động chưa được xác nhận bằng mắt trên CVAT nên toàn bộ `sequence_05` giữ trạng thái **`Hold` (`sync_signature = chua_kiem`)** theo đúng quy định không biến cờ tự động chưa kiểm thành lỗi chắc chắn.
 
+**Trạng thái kiểm tra sau hold-out:** seq01–04 có 8/8 cờ đã xác nhận đúng; `flags_confirmed` của QC được ghi theo phạm vi từng camera, không cộng các dòng camera để tính số cờ duy nhất. Seq05 có 3 cờ tự động, cả 3 vẫn để trống `checked/correct`; do đó QC giữ `flags_confirmed=0`, `flags_false=0` (chưa đánh giá đúng/sai), `sync_signature=chua_kiem`, nguyên nhân `chua_kiem` và `Hold` cho cả 3 camera. Không có cờ cảm biến trên cam03/cam05 chưa đủ để kết luận Release.
+
+Tag `lock-d27` đã push tại `f71bfcb`; seq05 đã chạy một lần tại `57dc872`, không chạy lại để kiểm sửa hoặc điều chỉnh ngưỡng trên hold-out. `labkit --checkpoint holdout` trả 1 do vi phạm cũ seq01/track9 dùng 5/3 lượt; giữ nguyên nhật ký. P3 ghi mọi lượt xác nhận mới: quỹ đang 18/30, còn 12 toàn nhóm nhưng seq05 tối đa 10 và mỗi track tối đa 3. Kết quả kiểm định/sửa về sau phải được ghi thành minh chứng riêng, giữ nguyên tệp đầu ra của lần chạy hold-out.
+
 ## 1. Bảng quyết định theo đơn vị nhỏ nhất
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |

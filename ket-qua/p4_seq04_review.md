@@ -88,6 +88,9 @@ Phân nhóm theo ngưỡng nhóm `moving_speed_ms = 1.0 m/s` (`speed_ms ≤ 1.0`
 | `sequence_04` | `no_support` | `track_id=90`, frame `4–11` | `cam01` (`[1296.8, 518.3, 1466.4, 597.0]`), `cam05` (`[758.6, 517.8, 905.1, 591.0]`) | `0` điểm LiDAR trên mặt đường suốt `8` frame (`< 10 pts`), không có xe trên `cam01`/`cam05` | Box ma (ghost cuboid) | **`MDL`** *(hoặc `LBL`)* |
 
 ### 4.2. Góp ý từ P4 gửi P1 (`Hùng`) và P2 (`Khoa`) trước khi khóa `lock-d27`
+
+> **Ghi chú sau khóa:** Nội dung hai đề xuất bên dưới là lịch sử trước khóa. P1 đã chốt giữ `moving_px=3.0` tại `f1457aa`; tag `lock-d27` giữ đúng ngưỡng này, không áp dụng đề xuất tăng lên4.5/5.0 sau hold-out. Quỹ thực tế hiện là **18/30** (còn12 toàn nhóm, seq05 tối đa10 lượt và3/track); seq01/track9 đã vượt **5/3** và giữ nguyên trong audit. Các con số12/30 và18 lượt dư bên dưới chỉ là dự tính ban đầu, không dùng làm số liệu Slide 5 hiện tại.
+
 - **Về ngân sách mở ảnh (`≤ 30` lượt):** Với `8` cờ trên `seq01–04` (mỗi luật có `1` hoặc `2` cờ, đều `< 3` nên theo đề cần xem **toàn bộ `8` cờ**), nhóm chỉ mất tối đa **`8` dòng `audit_log.csv`** để đạt `100%` độ phủ cờ trên `seq01–04` (cộng `4` dòng kiểm mẫu `seq02` của P2 vẫn mới dùng `12/30` lượt, còn dư `18` lượt rất an toàn cho `sequence_05`).
 - **Về ngưỡng `moving_px: 3.0` trong `ket-qua/thresholds.yaml`:** Kiểm tra từng frame trên các camera sạch cho thấy `seq02/cam03` đã có **2 frame liên tiếp** (`frame 1–2`) đạt `moving - static = 4.48 px` và `3.66 px` (`> 3.0 px`, chỉ cách ngưỡng `calib_min_frames: 3` đúng 1 frame là thành cờ giả!), và `seq04/cam01` tại `frame 16` đạt `4.03 px`. Trong khi đó lỗi đồng bộ thật trên `seq03/cam05` (`frame 0–9`) luôn cao `6.28–13.79 px` (trung vị `9.7 px`). **Đề xuất P1 cân nhắc nâng `moving_px` từ `3.0` lên `4.5` hoặc `5.0 px`** trước khi gắn tag `lock-d27` để giữ biên an toàn chống cờ sai trên `sequence_05` mà vẫn bắt trọn `seq03/cam05` (`frame 0–9`).
 
@@ -100,7 +103,14 @@ Phân nhóm theo ngưỡng nhóm `moving_speed_ms = 1.0 m/s` (`speed_ms ≤ 1.0`
   - `sequence_03 / cam05 (frame 0–9)` là **Đồng bộ thời gian (`SNS` / `PRC`)**: xe đỗ khớp (`1.93 px`, `n=50`), chỉ xe chạy lệch (`12.48 px`, `n=35`; `track 8` `33.0 px`, `track 10` `79.8 px`).
 - **Slide 5 — Quyết định bàn giao theo đơn vị nhỏ nhất & Điều kiện:**
   - Không `Hold`/`Rework` cả sequence khi lỗi khu trú ở camera/đoạn frame/track cụ thể: `sequence_02` và `sequence_04/cam03` đạt **Release**; `sequence_01/cam03` **Rework** từ `frame 8` (`condition: trung vị ≤ 0.5°`); `sequence_03/cam05` **Rework** đồng bộ (`condition: moving - static ≤ ngưỡng`); các lỗi nhãn `track 3 (seq01)`, `track 2/4/6 (seq03)`, `track 5/90 (seq04)` **Rework** đúng track & khoảng frame kèm điều kiện `0` cờ.
-  - `sequence_05`: giữ **`Hold` (`sync_signature = chua_kiem`)** cho tới khi chạy 1 lần sau `lock-d27` và kiểm tra bằng quỹ lượt còn lại.
+  - `sequence_05`: đã chạy đúng 1 lần sau tag **`lock-d27` → `f71bfcb`**, kết quả push tại **`57dc872`**. Có **3 cờ tự động chưa xác nhận**: `calib_step cam01 f12–19 = 0.75°`, `implied_speed track3 f14–15 = 95 m/s`, `implied_speed track8 f14–15 = 91 m/s`. Giữ **`Hold`, `sync_signature=chua_kiem`, `flags_confirmed=0`** cho 3 camera cho tới khi P3/P4 xác nhận và ghi minh chứng. Cam03/cam05 không có cờ cảm biến chưa đủ để kết luận Release. Không chạy lại seq05 hoặc chỉnh ngưỡng sau khi đã thấy kết quả.
 - **Câu hỏi chất vấn thường gặp cho P4:**
   - *Tại sao `track_id=5` (`seq04`, `L=9.50 m`) lệch `9.3 px` trên `cam01` nhưng không kết luận lỗi calibration?* → Vì `9` track còn lại trên `cam01` chỉ lệch `1.5–5.1 px` (xe đỗ `2.58 px`), còn `track_id=5` chỉ có `357–386` điểm LiDAR (bằng 1 xe con `~4.5 m`) nên phần hộp rỗng kéo dài làm dịch tâm chiếu.
   - *Tại sao `track_id=8` và `track_id=10` (`seq04`) lại có `501–735` điểm LiDAR nhưng không bị gắn cờ?* → Vì hai xe chạy cùng làn vượt/cắt qua nhau ở `frame 6–10` (`khoảng cách tâm 0.07 m` tại `frame 8`), đều có cụm điểm thật và tốc độ từng bước ổn định (`10.31` và `8.37 m/s`), không vi phạm 6 luật kiểm tra nhánh A.
+
+## 6. Bàn giao bổ sung cho P5 sau khi nhận hold-out
+
+- Slide 3 tiếp tục dùng số đo đã xác nhận của seq01/cam03 và seq03/cam05 ở mục5; không trình bày cờ calib_step seq05 như lỗi đã được xác nhận.
+- Slide 5: seq01–04 có 8/8 cờ đúng; seq05 có 3 cờ tự động chưa duyệt, giữ Hold kèm điều kiện kiểm cam01 f12–19 (so xe đỗ/chạy) và track3/8 f14–15 (kiểm cặp frame/timestamp và ID). Phần xác nhận mới đi qua P3, dùng quỹ seq05≤10 và≤3/track.
+- Checkpoint holdout còn mã1 vì vi phạm seq01/track9=5/3, không ghi “checkpoint đạt”. Không mở thêm ảnh trong lượt sửa tài liệu này; ngân sách vẫn18/30.
+- Khoa giao Codex rà soát/đồng bộ tài liệu từ bản Toàn `a001364`; Toàn vẫn phụ trách QC. AI không nhận là đã xem ảnh seq05 hoặc xác nhận cờ thay Toàn.

@@ -5,7 +5,7 @@ sequence_01,cam05,,khong,1,0,LBL,Rework,"Cảm biến cam05 đạt (đỗ 2.44 p
 sequence_02,cam01,,khong,0,0,,Release,
 sequence_02,cam03,,khong,0,0,,Release,
 sequence_02,cam05,,khong,0,0,,Release,
-sequence_03,cam01,,khong,3,0,LBL,Rework,"Cảm biến cam01 đạt (đỗ 2.19 px, chạy 1.71 px); phần nhãn qua cam01 Rework yaw_flip track_id=2 f6-9 (audit_log dòng 17, chờ P2 sync flags_03.csv) và đổi trả ID track_id=4/6 f12-19 (flags_03.csv checked=yes/correct=yes)"
+sequence_03,cam01,,khong,3,0,LBL,Rework,"Cảm biến cam01 đạt (đỗ 2.19 px, chạy 1.71 px); phần nhãn qua cam01 Rework yaw_flip track_id=2 f6-9 (audit_log dòng 17; flags_03.csv checked=yes/correct=yes) và đổi trả ID track_id=4/6 f12-19 (flags_03.csv checked=yes/correct=yes)"
 sequence_03,cam03,,khong,3,0,LBL,Rework,"Cảm biến cam03 đạt (đỗ 2.05 px, chạy 2.23 px); phần nhãn qua cam03 Rework yaw_flip track_id=2 f6-9 (audit_log dòng 17) và đổi trả ID track_id=4/6 f12-19 (flags_03.csv checked=yes/correct=yes)"
 sequence_03,cam05,,co,3,0,SNS,Rework,"Đồng bộ lại timestamp cam05-LiDAR (f0-9 xe chạy 12.48 px vs xe đỗ 1.93 px; cờ moving_only 8.0 px, flags_03.csv checked=yes/correct=yes) và sửa nhãn track_id=4/6"
 sequence_04,cam01,,khong,2,0,LBL,Rework,"Cảm biến cam01 đạt (đỗ 2.58 px, chạy 2.09 px); phần nhãn qua cam01 Rework thu gọn track_id=5 f0-19 (L=9.50->4.5 m) và xóa box ma track_id=90 f4-11 (đều checked=yes/correct=yes trong flags_04.csv và audit_log dòng 18-19)"
