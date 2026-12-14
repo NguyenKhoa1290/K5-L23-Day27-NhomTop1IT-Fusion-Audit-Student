@@ -42,7 +42,7 @@ Mọi thành viên cùng phân tích, xác nhận cờ, tự báo cáo đóng g�
 - Sequence 02: [job 86](http://localhost:8080/tasks/66/jobs/86), frame task 20–39; P2/Khoa phối hợp.
 - Sequence 03: [job 87](http://localhost:8080/tasks/66/jobs/87), frame task 40–59; P3/Lượng phối hợp.
 - Sequence 04: [job 88](http://localhost:8080/tasks/66/jobs/88), frame task 60–79; P4/Toàn phối hợp. P5 hỗ trợ tổng hợp và tiến độ.
-- Sequence 05 chưa nhập/chạy; chỉ tiếp nhận và chạy sau khóa ngưỡng theo đề.
+- Sequence05 đã chạy đúng1 lần sau tag lock-d27→f71bfcb; để hỗ trợ Hùng kiểm định theo yêu cầu Khoa, đã nhập riêng [task67](http://localhost:8080/tasks/67) / [job89](http://localhost:8080/tasks/67/jobs/89), frame nguồn=frame task0–19,10 track/200 cuboid và calib đúng từng frame. Codex đã xem4 ảnh theo ngoại lệ Khoa, bàn giao3 cờ đúng và4 lượt cho P3; không nhận là Hùng trực tiếp quan sát. Xem [biên bản kiểm định AI](ket-qua/seq05_ai_review_handoff.md).
 - Khi ghi flags/audit_log, dùng frame nguồn của từng sequence (0–19); xem [ánh xạ và biên bản nhập](ket-qua/cvat_setup.md). Mọi người phối hợp trước khi sửa cùng job; P3 là người duy nhất ghi audit_log.csv, reviewer là người thực sự duyệt P1–P5.
 - Server báo 2.74.1 nhưng UI có overlay calib tùy chỉnh (Chiếu 3D, Cam 3D, Nạp calib JSON/TXT). Đã nạp calib Day 27 đúng 80 frame cho task 66 qua script dùng chung và đối chiếu phép chiếu bằng số; mọi người nhấn Ctrl+F5 trên trang job để nhận. Bộ kiểm gốc vẫn báo điều kiện số phiên bản; chưa xác nhận quan sát T1/cờ bằng mắt. Xem [biên bản kỹ thuật](ket-qua/cvat_setup.md).
 
