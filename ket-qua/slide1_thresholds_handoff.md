@@ -16,7 +16,7 @@ Nguồn nội dung: Hùng (P1) xác nhận giữ ngưỡng f1457aa, do Khoa chuy
 | calib_min_frames / no_support_frames | 3 / 3 frame | Sequence dài 20 frame; seq04/t90 chỉ hiện diện 8 frame, cần dấu hiệu kéo dài thay vì nhiễu đơn lẻ |
 | calib_deg | 0.5° | Tiêu chí lô cố định theo đề |
 
-**Dòng kết quả dưới bảng:** 8 cờ trên 3/4 sequence; seq02 có 0 cờ và 4 lượt kiểm mẫu chưa xác nhận lỗi. Cập nhật sau xác nhận trực tiếp seq04 của Toàn tại f4916f1: **7 cờ đã xác nhận đúng, 1 cờ yaw_flip đang chờ**. Chưa ghi là đã khóa ngưỡng hoặc đã có hold-out.
+**Dòng kết quả dưới bảng:** 8 cờ trên 3/4 sequence; seq02 có 0 cờ và 4 lượt kiểm mẫu chưa xác nhận lỗi. Cập nhật sau xác nhận trực tiếp seq04 của Toàn tại f4916f1: **8/8 cờ đã xác nhận đúng, 0 cờ sai** (đã nhận P3 tại9c5129a và cập nhật yaw_flip cuối). Checkpoint flags trả1 do seq01/t9 dùng5/3 lượt; audit18/30, còn12 nhưng seq05 tối đa10 lượt. Chưa ghi là đã khóa ngưỡng hoặc đã có hold-out.
 
 ## Ghi chú trình bày
 

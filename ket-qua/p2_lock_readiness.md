@@ -1,5 +1,15 @@
 # P2 — Xác nhận cờ và tình trạng chuẩn bị lock-d27
 
+## Cập nhật cuối từ P3 — 14/12/2026 12:09:45 GMT+7
+
+- Đã đồng bộ **9c5129a** và đối chiếu `audit_log.csv` dòng **17**: P3 xác nhận đầu hộp track2 lật 180° giữa f5 và f7 trên Job87.
+- Đã cập nhật cờ `seq03 / yaw_flip / track2 / f6–9` thành **checked=yes, correct=yes**. Tổng **8/8 cờ đúng**, 0 cờ sai; theo seq01–04 là **2/0/4/2**. AI chỉ cập nhật theo bàn giao, không xem ảnh mới.
+- Nhật ký **18/30 dòng**, seq01–04 = **8/4/4/2**; seq01/track9 = **5/3 lượt**, vượt2. Giữ nguyên audit_log/check_report của P3.
+- `python -m labkit --checkpoint flags` trả **1** lúc **14/12/2026 12:09:45 GMT+7**, đúng một lỗi: `audit_log.csv: sequence_01 track 9 dùng 5 lượt (tối đa 3)`.
+- YAML giữ nguyên tại **f1457aa**, Git blob **afc9b8fa8db214f3163ba7df8626c3510f06b4bc**. **Chưa tạo/push lock-d27**: điều kiện checkpoint đạt trước tag theo `CHECKPOINTS.md` và G-T3-07 chưa đáp ứng. Cần nhóm/coach chốt cách xử lý vi phạm; không xóa lượt, đổi track hoặc sửa checker để vượt kiểm tra.
+- Seq05 **chưa chạy**, chưa có dữ liệu hoặc `flags_holdout.csv`. Quỹ tổng còn **12**, nhưng seq05 vẫn **≤10 lượt**, **≤3/track**.
+- Minh chứng cục bộ: `local/p2_final_flags_check.json`; số liệu mới cho P5 tại [p2_status_handoff.md](p2_status_handoff.md). Các mục dưới là lịch sử trước lần cập nhật này.
+
 ## Cập nhật sau đợt 1 — 14/12/2026 khoảng 11:58 GMT+7
 
 - Đã đồng bộ **f4916f1**: Toàn xác nhận trực tiếp cả size_plausible t5 và no_support t90 ở job88/frame64, ghi trong báo cáo cá nhân mục5.2. P2 đã cập nhật flags_04.csv thành yes/yes cho cả 2 dòng.

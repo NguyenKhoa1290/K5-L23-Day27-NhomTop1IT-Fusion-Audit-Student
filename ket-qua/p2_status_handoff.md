@@ -1,46 +1,36 @@
 # Đầu vào P2 bàn giao P5 — báo cáo và slide
 
-Cập nhật theo repo sau commit **f4916f1** và xác nhận của Khoa trong phiên, ngày 14/12/2026 khoảng **11:58 GMT+7**. Phụ trách: Nguyễn Đăng Khoa — 2A202603168; Codex hỗ trợ đối chiếu và cập nhật.
+Cập nhật **14/12/2026 12:09:45 GMT+7**, sau bàn giao P3 tại **9c5129a**. Phụ trách: **Nguyễn Đăng Khoa — 2A202603168 (P2)**; Codex hỗ trợ đối chiếu CSV/checkpoint/tài liệu, không xem ảnh mới.
 
-## 1. Cờ và bằng chứng đã có
+## 1. Kết quả xác nhận
 
-| Sequence | Cờ tự động | Đã xác nhận đúng | Chờ xác nhận | Nguồn xác nhận |
-| --- | --- | --- | --- | --- |
-| 01 | 2 | 2 | 0 | P1/P3 bàn giao qua Khoa: calib_step cam03, size_drift t3 |
-| 02 | 0 | 0 | 0 | Không có cờ; 4 lượt AI kiểm mẫu chưa xác nhận lỗi, xem p2_seq02_review.md |
-| 03 | 4 | 3 | 1 | P3: moving_only cam05, implied_speed t4/t6; yaw_flip t2 f6–9 còn chờ |
-| 04 | 2 | 2 | 0 | Toàn trực tiếp xác nhận ở job88/task frame64; báo cáo cá nhân mục5.2 tại f4916f1 |
-| Tổng | 8 | 7 | 1 | 7 đúng/7 đã xác nhận, không ghi thành 8/8 |
+| Sequence | Cờ tự động | Đã xem | Đúng | Sai | Nguồn |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 01 | 2 | 2 | 2 | 0 | P1/P3: calib_step cam03, size_drift t3 |
+| 02 | 0 | 0 | 0 | 0 | Không có cờ; 4 lượt kiểm mẫu chưa xác nhận lỗi, không tính vào precision |
+| 03 | 4 | 4 | 4 | 0 | P3: moving_only cam05, implied_speed t4/t6, yaw_flip t2 |
+| 04 | 2 | 2 | 2 | 0 | P4: size_plausible t5, no_support t90 |
+| **Tổng** | **8** | **8** | **8** | **0** | **Precision 8/8 trên các cờ đã duyệt** |
 
-Đã cập nhật checked=yes/correct=yes cho 7 cờ trong flags_01/03/04.csv. P2 không sửa audit_log.csv hoặc check_report.md của P3; các chỉ số precision chính thức và tổng lượt do P3 chốt từ nhật ký.
+Đã đủ `checked=yes, correct=yes` trong flags01/03/04; flags02 hợp lệ với0 cờ. Cờ cuối yaw_flip t2 f6–9 căn cứ audit_log dòng17: P3 thấy đầu hộp lật180° giữa f5 và f7 trên Job87. Precision từng luật và số đo xe đỗ/xe chạy lấy từ [check_report.md](check_report.md) của P3. 8/8 không phải recall hoặc bằng chứng toàn bộ dữ liệu sạch.
 
-Ví dụ cho slide 2/3/5:
+Ví dụ cờ đúng cho slide: calib_step seq01/cam03/f8–19 (xe đỗ t5 ~29px, xe chạy t9 19–28px cùng lệch trái; cam01 ≤6px); moving_only seq03/cam05 (xe đỗ t3 khớp, xe chạy t8 lệch tại f5); yaw_flip seq03/t2; hộp dài9.50m seq04/t5 và box ma t90. Chưa có cờ được xác nhận sai; không dựng ví dụ cờ sai.
 
-- Cờ đúng calibration: seq01/cam03/f8–19; P1 thấy xe đỗ t5 lệch khoảng 29 px, xe chạy t9 khoảng 19–28 px cùng phía, cam01 vẫn khớp ≤6 px.
-- Cờ đúng đồng bộ: seq03/cam05; P3 tại f5 thấy xe đỗ t3 khớp và xe chạy t8 lệch.
-- Cờ đúng nhãn/box ma: Toàn xác nhận seq04/t5 dài 9.50 m vươn khỏi thân xe và t90 không có vật thể/điểm LiDAR tại frame nguồn4.
-- Chưa có cờ được xác nhận sai trong 7 cờ đã duyệt. Không dựng ví dụ cờ sai; ghi rõ phần còn chờ hoặc chọn ví dụ chưa đủ bằng chứng với nhãn phù hợp.
+## 2. Ngưỡng, ngân sách và mốc khóa
 
-## 2. Ngưỡng, tag và hold-out
+- Ngưỡng P1 giữ nguyên tại **f1457aa**; Git blob **afc9b8fa8db214f3163ba7df8626c3510f06b4bc**; `calib_deg: 0.5`.
+- Audit **18/30 dòng**, seq01–04 = **8/4/4/2**. Quỹ tổng còn **12**, nhưng seq05 vẫn **≤10 lượt**, mỗi track **≤3**. Hai dòng seq04 ghi hai cờ xem cùng ảnh, giữ nguyên bản P3 bàn giao.
+- Seq01/track9 **5/3**, vượt2 lượt. Checkpoint `python -m labkit --checkpoint flags` trả **1** lúc **14/12/2026 12:09:45 GMT+7**, đúng lỗi vượt trần này. Kết quả0 trên snapshot nhật ký4 dòng cũ đã được thay bằng kết quả kiểm mới.
+- **Chưa có commit/tag khóa lock-d27 đã push.** Điều kiện checkpoint đạt trước tag tại CHECKPOINTS.md và G-T3-07 chưa đáp ứng; cần nhóm/coach xác định cách xử lý vi phạm đã xảy ra. Giữ nguyên nhật ký và checker.
+- **Hold-out chưa chạy**, chưa có dữ liệu sequence05 hoặc flags_holdout.csv. Không ghi “0 cờ hold-out”.
 
-- Ngưỡng P1: **f1457aa**, giữ nguyên YAML; Git blob **afc9b8fa8db214f3163ba7df8626c3510f06b4bc**. Không dùng mã này thay mã commit mà tag lock-d27 trỏ tới.
-- **Commit khóa ngưỡng: chưa có** — chưa thấy tag lock-d27 local hoặc remote trong lần kiểm này. Nguyên nhân và báo cáo ngân sách tại [p2_lock_readiness.md](p2_lock_readiness.md).
-- **Hold-out: chưa chạy**, chưa có data/sequence_05 hoặc flags_holdout.csv trong workspace. Không ghi “0 cờ hold-out”, vì chưa có lần chạy nào.
-- Checkpoint flags trên snapshot đang đồng bộ trả 0, nhưng audit mới chỉ có 4 dòng seq02; không phản ánh P3 báo 15 lượt và seq01/t9 5/3. Cần nhật ký thật và xử lý vi phạm trước khi xác nhận sẵn sàng khóa theo kế hoạch.
+Dòng slide4: **“Sequence05 chưa chạy; mốc khóa đang chờ xử lý lỗi vượt lượt seq01/track9.”** Xem [tình trạng khóa](p2_lock_readiness.md) và [slide1](slide1_thresholds_handoff.md).
 
-Đề xuất dòng slide 4 hiện tại: **“Sequence 05 chưa chạy — đang chờ hoàn tất mốc khóa và dữ liệu hold-out.”** Sau khi chạy hợp lệ, P2 bàn giao mã commit khóa, thời điểm/lệnh duy nhất, CSV và kết quả checkpoint để P5 thay dòng này.
+## 3. Bàn giao tiếp
 
-## 3. Báo cáo cá nhân P2
+- P3: đã nhận đủ audit/check_report và xác nhận cuối ở9c5129a; P2 không sửa hai tệp P3 giữ.
+- P4: dùng bảng8/8 cho QC seq01–04; bổ sung seq05 khi có kết quả hợp lệ.
+- P5: dùng số8/8 và precision từng luật từ check_report; ghi rõ vi phạm5/3 và trạng thái chưa khóa/chưa hold-out.
+- P2: **P2-04 hoàn tất**; P2-05/P2-06 còn chặn ở checkpoint ngân sách. [Báo cáo P2](../report/team/2A202603168_NguyenDangKhoa.md) đã cập nhật kỹ thuật; phần tự đánh giá chưa có ý Khoa vẫn chờ. Exit ticket ghi đúng nguồn ý Khoa và phần AI hỗ trợ theo yêu cầu.
 
-- Phần kỹ thuật, minh chứng, trạng thái 7/8 cờ và việc chờ đã cập nhật trong [báo cáo P2](../report/team/2A202603168_NguyenDangKhoa.md).
-- Khoa đã cung cấp ý câu 1 và 3 của Exit ticket, yêu cầu AI hỗ trợ viết câu 2; bản báo cáo ghi rõ cách AI rà soát/diễn đạt, không nhận quan sát của P1/P3/P4 thành thao tác trực tiếp của Khoa.
-- Các phần trải nghiệm/ý kiến cá nhân chưa được Khoa cung cấp vẫn để chờ bổ sung; chưa tick toàn bộ hồ sơ cá nhân hoàn tất.
-
-## 4. Đầu việc cần nhận tiếp
-
-- P3: kết luận yaw_flip, nhật ký thực tế và precision theo luật; giữ trung thực vi phạm lượt; gộp xác nhận mới của Toàn.
-- P4: đọc flags_04 đã cập nhật để chốt phần thực hành, sau đó bổ sung seq05 vào QC/decision khi có kết quả hợp lệ.
-- P5: dùng bảng 7/8 ở trên cho bản nháp, ghi rõ trạng thái khóa/hold-out; slide1 đã có tại [slide1_thresholds_handoff.md](slide1_thresholds_handoff.md).
-- P2: nhận các đầu vào trên để hoàn thành xác nhận, mốc khóa và lần chạy seq05 duy nhất; không chạy trước hoặc ghi đè kết quả hold-out.
-
-Minh chứng cục bộ: local/p2_status_handoff_check.json (nguồn commit P4, thống kê cờ, kết quả checkpoint và kiểm sự hiện diện của tag/dữ liệu).
+Minh chứng cục bộ: `local/p2_final_flags_check.json` ghi lệnh/mã thoát, thống kê CSV, Git blob ngưỡng và tình trạng tag/hold-out.
