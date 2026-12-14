@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Day 27 — Bùi Văn Thắng
 
-**Bản làm việc · 14/12/2026**. Phần tổng hợp dựa trên tài liệu nhóm đến `a001364`. Các quan sát cá nhân, tự đánh giá và Exit ticket chờ P5 tự ghi.
+**Bản làm việc · 14/12/2026**. Phần tổng hợp dựa trên tài liệu nhóm đến `7815516`. Các quan sát cá nhân, tự đánh giá và Exit ticket chờ P5 tự ghi.
 
 ## 1. Thông tin thành viên
 
@@ -16,7 +16,7 @@
 | Mốc | Mã việc | Kết quả có thể đối chiếu | Việc còn chờ |
 | --- | --- | --- | --- |
 | Trước lab và phút 15 | P5-01, P5-02 | Đã cập nhật email P5 tại `7df1a3f`. P1 ghi quan sát T1 ở job 85. | Xác nhận phân công và các mốc thực tế đã báo P2. |
-| Phút 40, 80, 95 | P5-02, P5-03 | Đã tổng hợp 41 track, 6 luật, 8 cờ đúng trên 01–04 và 3 cờ chưa duyệt trên 05. | Chờ hướng dẫn xử lý vượt quỹ ảnh. |
+| Phút 40, 80, 95 | P5-02, P5-03 | Đã tổng hợp 41 track, 6 luật, 8 cờ đúng trên 01–04 và 3 cờ trên 05 chờ xác nhận chính thức. | Chờ hướng dẫn xử lý vượt quỹ ảnh. |
 | Trước phút 135 | P5-03, P5-04, P5-05, P5-08 | Có 15 dòng QC và 5 báo cáo cá nhân. P1 và P4 đã điền đủ 3 câu Exit ticket. P2 có bản trả lời chờ xác nhận. | Chờ kết luận cuối, xác nhận đóng góp, minh chứng cá nhân và Exit ticket. |
 | Trước phút 135 và T6 | P5-06, P5-07, P5-09 | Đã xuất [PDF 5 trang](../../ket-qua/present.pdf) và kiểm bố cục. | Chờ nhóm rà soát, phân công trình bày và xác nhận nộp. |
 
@@ -24,15 +24,13 @@
 
 **Đối chiếu số liệu.** Bốn bảng sức khỏe có 10 + 10 + 10 + 11 = 41 track. Trong đó 40 track có 20 frame và một track có 8 frame, khớp 808 lần cuboid xuất hiện. Các tệp cờ có 2 + 0 + 4 + 2 = 8 dòng. Cờ `yaw_flip` thuộc hàm `size_drift`, nên sáu luật đăng ký có thể xuất bảy tên cờ khác nhau.
 
-**Đối chiếu giữa các tệp.** CSV của P2 đã khớp 8/8 cờ đúng theo P3, kể cả cờ lật hướng trên 03. Sau khi khóa tại `f71bfcb`, P2 chạy 05 đúng một lần. Trang 4 ghi riêng cờ cam01 ở 0,75° và hai cờ tốc độ 95 và 91 m/s. Chưa có bằng chứng duyệt mắt nên cả ba camera tiếp tục Hold.
+**Đối chiếu giữa các tệp.** CSV của P2 đã khớp 8/8 cờ đúng theo P3, kể cả cờ lật hướng trên 03. Sau khi khóa tại `f71bfcb`, P2 chạy 05 đúng một lần. Trang 4 ghi riêng cờ cam01 ở 0,75° và hai cờ tốc độ 95 và 91 m/s. Theo [biên bản của P2](../../ket-qua/seq05_ai_review_handoff.md), AI đã xem bốn ảnh và đánh giá ba cờ đều đúng. P3 chưa ghi bốn lượt vào nhật ký, P4 vẫn giữ cả ba camera ở mức Hold.
 
 **Quỹ kiểm ảnh.** Nhật ký có 18 dòng với 17 tổ hợp ảnh riêng biệt. Hai dòng 18–19 cùng mô tả frame 4, cam01 của sequence 04, theo dõi hai track khác nhau. Báo cáo P4 còn nhắc cam05, cần P3 đối chiếu lại. Track 9 của sequence 01 có 5 lượt, vượt giới hạn 2 lượt. Đây là lý do checkpoint flags trả mã 1 khi kiểm lại với nhật ký mới.
 
 **Kiểm tra chéo.** Tại sequence 03, cam05, hiệu hai trung vị trong frame 0–9 là 12,48 − 1,93 = 10,55 px. Script báo 8,0 px trên frame 0–11 vì lấy trung vị của các chênh lệch theo frame. Hai con số được giữ riêng kèm cách tính ở mục 7 của báo cáo nhóm.
 
-- Phần trực tiếp thực hiện và người phối hợp, do P5 xác nhận: ...
-- Mốc thực tế, nội dung đã báo P2 và phản hồi: ...
-- Phần trình bày, câu hỏi chất vấn và tình trạng nộp LMS: ...
+**Bàn giao.** P5 phụ trách tổng hợp ngưỡng của P1, kết quả chạy của P2, nhật ký của P3 và quyết định QC của P4. Commit `eaea47e` lúc 12:27 GMT+7 đã đưa hai báo cáo và bản trình bày lên nhánh chung. Biên bản kiểm 05 của P2 đến sau mốc này, nên bản cập nhật tách riêng kết quả AI với trạng thái CSV. Chưa có xác nhận về phản hồi của P2, phần trình bày, chất vấn hay nộp LMS của P5.
 
 ## 4. Minh chứng đóng góp
 
@@ -47,43 +45,44 @@
 | Đối chiếu xác nhận đợt 1 | `d1c80c7`, `f4916f1`, `be935df` | Mục 6–9, tách 5 cờ trong CSV, 2 xác nhận của P4 và 1 cờ chưa kết luận | Đợt 1, đã có cập nhật mới bên dưới |
 | Kiểm hồ sơ tại repo | `f310c69`, 12:03 GMT+7 | Checkpoint flags trả 0 với 4 lượt đã ghi. Số liệu P3 bàn giao nhiều hơn nhật ký 11 lượt. | Kết quả cũ của đợt 1 |
 | Đối chiếu sau đợt hai | `9c5129a`, 12:06 GMT+7 | 8/8 theo P3, 7/7 trên CSV. Mục 6 và 11 ghi 18 dòng, 17 tổ hợp ảnh và kết quả flags = 1. | P2 bổ sung kết quả từ dòng 17 tại `f436610` |
-| Cờ P5 trực tiếp duyệt và kết quả | ... | Mục 6, đối chiếu với P3 | Chưa có dòng mang reviewer P5 |
+| Bàn giao bản trình bày và báo cáo | `eaea47e`, đối chiếu tiếp `7815516` | Tính lại tốc độ từ tọa độ tâm, khớp 95 và 91 m/s. Cập nhật trang 4–5. | Chờ P3 đối chiếu 4 lượt và P2 cập nhật CSV |
+| Kiểm thuộc tính cuboid với Codex | Task 66, job 88, frame 60, track 5, bảng DETAILS | Kích thước khớp [dòng 2 của flags_04.csv](../../ket-qua/flags_04.csv) | Chỉ đọc số liệu. Dòng 18 nhật ký thuộc P4. |
 | Báo cáo nhóm và 5 slide | [Mục 8–10](group_report.md), [PDF](../../ket-qua/present.pdf) | Khớp SHA-256 của CSV với biên bản P2 và đối chiếu 15 dòng QC | Chờ nhóm xác nhận bàn giao |
 
 ## 5. Ghi nhận học tập bắt buộc
 
-**Dữ liệu tham khảo cho phần tự ghi.** P1 chọn `moving_speed_ms = 1,0 m/s` vì 25 track có tốc độ tối đa trong nhóm là 0,75 m/s và 16 track còn lại đạt từ 6,77 m/s. Trên 01/cam03 ở frame 8–19, sai lệch trung vị xe đỗ và xe chạy là 18,71 và 20,53 px. Trên 03/cam05 ở frame 0–9, hai số tương ứng là 1,93 và 12,48 px. Phần này dùng số liệu nhóm tại [mục 5 và 7](group_report.md). Nhật ký hiện chưa ghi nhận P5 trực tiếp duyệt ảnh.
+### 5.1. Ngưỡng phân loại xe đỗ và xe chạy
 
-### 5.1. Một ngưỡng tôi đề xuất hoặc tham gia thảo luận
+P1 bàn giao `moving_speed_ms = 1,0 m/s`. Trong bốn bảng `track_health_01…04.csv`, 25 track có tốc độ không quá 0,75 m/s và 16 track đạt ít nhất 6,77 m/s. Ngưỡng 1,0 m/s nằm giữa hai nhóm, tách được cả 41 track trong mẫu thực hành. Nhóm giữ giá trị này tại tag `lock-d27`. P5 tổng hợp căn cứ trên trang 1. Phần ý kiến cá nhân trước khi khóa cần P5 xác nhận.
 
-- Tên tham số, giá trị, đơn vị: ...
-- Phân bố/số lượng track làm căn cứ và tệp đối chiếu: ...
-- Ý kiến trực tiếp của tôi và kết quả nhóm thống nhất trước khóa: ...
+### 5.2. Kiểm tra cờ kích thước tại job 88
 
-### 5.2. Một cờ tôi đã xem trên CVAT
+**Đối chiếu thuộc tính.** Lúc 12:50 GMT+7, theo yêu cầu của P5, Codex đọc bảng `DETAILS` trên tab Chrome đang mở tại task 66, job 88. Tệp `000060/000060.pcd` ứng với frame nguồn 0 của `sequence_04` theo [bảng ánh xạ](../../ket-qua/cvat_setup.md). Giao diện hiển thị 10 đối tượng và bật chiếu 3D. Đối tượng Car có thuộc tính `track_id=5`.
 
-- Sequence / camera / track_id / frame hoặc khoảng frame: ...
-- Luật gắn cờ, giá trị đo và ngưỡng đối chiếu: ...
-- Lý do chọn mở ảnh; dòng audit_log.csv tương ứng: ...
-- Quan sát, xác nhận đúng/sai và lý do: ...
+| Kích thước | CVAT và CSV | Khoảng cho phép | Kết quả |
+| --- | --- | --- | --- |
+| Dài | 9,50 m | 3,00–6,00 m | Vượt 3,50 m, tương đương 58,3% so với cận trên |
+| Rộng | 1,77 m | 1,40–2,30 m | Đạt |
+| Cao | 1,50 m | 1,20–2,20 m | Đạt |
 
-### 5.3. Một lần tôi đổi ý khi thấy số liệu mới
+**Căn cứ kết luận.** Chỉ chiều dài vượt [ngưỡng của lớp Car](../../ket-qua/thresholds.yaml). Cờ `size_plausible` ở [dòng 2](../../ket-qua/flags_04.csv) áp dụng cho frame nguồn 0–19 và đã được nhóm ghi `yes/yes`. [Bảng sức khỏe, dòng 6](../../ket-qua/track_health_04.csv) ghi chiều dài trung bình 9,50 m và `size_cv = 0`. Hộp có kích thước ổn định suốt 20 frame nhưng dài bất hợp lý.
 
-- Giả thuyết ban đầu: ...
-- Số liệu mới và vị trí minh chứng: ...
-- Kết luận sau đó và lý do thay đổi: ...
+**Phạm vi minh chứng.** P4 đã đối chiếu thân xe trên cam01 tại frame nguồn 4, tức frame 64 của task, và ghi nhận hộp vượt thân xe ở [dòng 18 của nhật ký](../../ket-qua/audit_log.csv). Lượt kiểm thuộc tính của Codex giữ nguyên frame 60, không mở ảnh mới, không sửa nhãn. Chưa có dòng nhật ký mang reviewer P5.
 
-### 5.4. Dấu hiệu tôi tin nhất để phân biệt calibration và đồng bộ
+### 5.3. Thay đổi nhận định khi đối chiếu thêm số liệu
 
-- Số đo xe đỗ/xe chạy, camera, track và khoảng frame: ...
-- Lập luận của tôi dựa trên số đo: ...
+Trong bản `eaea47e`, căn cứ cho sequence 05 là ba cờ tự động chưa có đánh giá. Biên bản `7815516` bổ sung vị trí tâm của hai track và kết quả kiểm bốn ảnh do AI thực hiện. Tốc độ tính lại từ tọa độ tâm lần lượt là 94,59 và 90,90 m/s. Hai ID đổi xe trong cùng bước 14→15, củng cố giả thuyết tráo ID. Trang 4 được cập nhật theo bằng chứng mới, còn trang 5 giữ Hold theo phiếu QC. Đây là thay đổi trong báo cáo, cần P5 xác nhận nhận định cá nhân khi tiếp nhận số liệu.
+
+### 5.4. Dấu hiệu phân biệt calibration và đồng bộ
+
+So sánh xe đỗ và xe chạy trên cùng camera giúp tách sai lệch chung khỏi sai lệch phụ thuộc chuyển động. Trên 01/cam03, frame 8–19, trung vị của hai nhóm là 18,71 và 20,53 px. Hai nhóm cùng lệch lớn, phù hợp với lỗi calibration. Trên 03/cam05, frame 0–9, xe đỗ chỉ lệch 1,93 px còn xe chạy lệch 12,48 px. Chênh lệch 10,55 px gợi ý kiểm đồng bộ thời gian. P3 đối chiếu track 3 đứng yên và track 8 chuyển động ở frame 5. Các số đo và cách gộp mẫu nằm ở [mục 7 báo cáo nhóm](group_report.md).
 
 ## 6. Tự đánh giá và phối hợp
 
-- Công việc hoàn thành tốt nhất, căn cứ: ...
+- Kết quả có thể kiểm chứng là bảng tổng hợp 15/15 quyết định khớp QC và bản PDF 5 trang. P5 cần xác nhận phần tự đánh giá.
 - Khó khăn khi tổng hợp là các tệp cập nhật khác thời điểm. Bản nháp ghi riêng số liệu trong CSV và số liệu bàn giao, kèm nguồn để P2, P3 và P4 đối chiếu trước khi nộp.
-- Mức hoàn thành / tỷ lệ đóng góp do nhóm xác nhận (nếu dùng): ...
-- Codex hỗ trợ đọc đề, đối chiếu tài liệu P1–P4, tính lại số liệu, kiểm cấu trúc và soạn báo cáo cùng PDF nháp. Đã đối chiếu hash CSV, số trang, ba cờ mới và kết quả checkpoint ở mục 11 báo cáo nhóm. Đầu vào của lượt này gồm tài liệu, mã nguồn và số liệu tổng hợp. Không đưa ảnh camera hay ảnh CVAT vào AI.
+- Nhóm chưa xác nhận tỷ lệ đóng góp.
+- Codex hỗ trợ đọc đề, đối chiếu tài liệu P1–P4, tính lại số liệu, kiểm cấu trúc và soạn báo cáo cùng PDF. Codex đọc các trường số của track 5 trong CVAT. Đã đối chiếu hash CSV, số trang, ba cờ mới và kết quả checkpoint ở mục 11 báo cáo nhóm. Đầu vào của lượt này gồm tài liệu, mã nguồn và số liệu tổng hợp. Phần tổng hợp của P5 chỉ dùng văn bản và số liệu. Lượt AI xem ảnh do P2 điều phối được ghi riêng tại mục 8 của báo cáo nhóm.
 - P1 ghi tại mục 12 kế hoạch rằng thầy cho phép AI hỗ trợ soạn báo cáo. P5 cần rà lại tổng theo từng job, ánh xạ frame và số đo trong CSV.
 - Cách P5 đã trực tiếp kiểm lại và điều chỉnh nội dung: ...
 
