@@ -1,5 +1,11 @@
 # Đầu vào P2 bàn giao P5 — báo cáo và slide
 
+## Cập nhật xử lý vi phạm quỹ — 2026-12-14T16:07:05+07:00
+
+Khoa truyền đạt thầy giao nhóm tự thống nhất; đã ghi [biên bản giải trình](giai_trinh_vi_pham_quy.md) theo yêu cầu Khoa. Phương án: giữ nguyên5 lượt thật của seq01/track9 (trần3), công bố quỹ không đạt, tự đánh giá bảo thủ0/4 riêng phần quỹ; hoàn thiện hồ sơ kèm giải trình. **Không còn chờ thầy để tiếp tục các việc khác**, nhưng không tự nhận thầy đã duyệt điểm/miễn giới hạn hoặc checker đạt. Gate ngân sách vẫn không đạt; giữ tagf71bfcb và ngưỡngf1457aa.
+
+Submit kiểm lại trả1 với3 lỗi: quỹ5/3 và placeholder trong báo cáo Lượng/Thắng. P3 cần nhận4 lượt kiểm định seq05 rồi cập nhật nhật ký/precision; P2 cập nhật cột xác nhận theo bàn giao; P4/P5 chốt hồ sơ. Các đoạn “chờ coach xử lý” bên dưới là lịch sử trước chỉ đạo mới này.
+
 Cập nhật **14/12/2026 12:09:45 GMT+7**, sau bàn giao P3 tại **9c5129a**. Phụ trách: **Nguyễn Đăng Khoa — 2A202603168 (P2)**; Codex hỗ trợ đối chiếu CSV/checkpoint/tài liệu, không xem ảnh mới.
 
 ## 1. Kết quả xác nhận

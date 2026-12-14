@@ -81,3 +81,7 @@ Kết quả lúc 2026-12-14T12:20:57+07:00: đã push `lock-d27` trỏ `f71bfcb`
 ## Trạng thái CVAT sau sửa theo chỉ đạo Khoa — 2026-12-14T12:51:41+07:00
 
 Khoa giao Codex hỗ trợ Hùng sửa nhãn/cuboid và calib, theo thông báo thầy cho phép AI sửa quaAPI. Đã sao lưu rồi sửa60 cuboid vàxóa8 cuboid ma: task66 hiện40 track/800 cuboid, task67 có10 track/200 cuboid. Calib seq01/cam03 từf8 vàseq05/cam01 từf12 đã phục hồi; tải lại job bằngCtrl+F5 để nhận. Giữ nguyên dữ liệu/flags/ngưỡng/tag dùng đánh giá ban đầu. Lỗi đồng bộ seq03/cam05 vàvi phạm lượt5/3 chưa được giải quyết. Xem [biên bản sửa CVAT](ket-qua/cvat_repair_report.md). Codex là người thao tác, không nhận Hùng đã tự thực hiện.
+
+## Phương án tự xử lý vi phạm quỹ — 2026-12-14T16:07:05+07:00
+
+Khoa truyền đạt thầy giao nhóm tự thống nhất. Theo yêu cầu Khoa, Codex lập [biên bản giải trình](ket-qua/giai_trinh_vi_pham_quy.md): giữ nguyên seq01/track9 có 5 lượt trên trần 3, công bố tiêu chí quỹ không đạt, dùng mức tự đánh giá bảo thủ 0/4 riêng phần quỹ và tiếp tục hoàn thiện hồ sơ kèm sai lệch. Không coi đây là thầy miễn giới hạn, duyệt điểm hoặc checkpoint đạt; không giả lập chữ ký cả 5 thành viên. P3 giữ audit/check_report, P5 trích quyết định vào báo cáo/slide, Khoa lưu mã thoát thực tế. Không còn yêu cầu dừng mọi việc để chờ thầy; hoàn thiện phần còn lại theo kế hoạch mục2.1.

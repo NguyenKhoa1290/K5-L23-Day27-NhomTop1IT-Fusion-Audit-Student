@@ -1,5 +1,11 @@
 # P2 — Xác nhận cờ và tình trạng chuẩn bị lock-d27
 
+## Cập nhật xử lý vi phạm quỹ — 2026-12-14T16:07:05+07:00
+
+Khoa truyền đạt thầy giao nhóm tự thống nhất; đã ghi [biên bản giải trình](giai_trinh_vi_pham_quy.md) theo yêu cầu Khoa. Phương án: giữ nguyên5 lượt thật của seq01/track9 (trần3), công bố quỹ không đạt, tự đánh giá bảo thủ0/4 riêng phần quỹ; hoàn thiện hồ sơ kèm giải trình. **Không còn chờ thầy để tiếp tục các việc khác**, nhưng không tự nhận thầy đã duyệt điểm/miễn giới hạn hoặc checker đạt. Gate ngân sách vẫn không đạt; giữ tagf71bfcb và ngưỡngf1457aa.
+
+Submit kiểm lại trả1 với3 lỗi: quỹ5/3 và placeholder trong báo cáo Lượng/Thắng. P3 cần nhận4 lượt kiểm định seq05 rồi cập nhật nhật ký/precision; P2 cập nhật cột xác nhận theo bàn giao; P4/P5 chốt hồ sơ. Các đoạn “chờ coach xử lý” bên dưới là lịch sử trước chỉ đạo mới này.
+
 ## Kết quả khóa và lần chạy duy nhất — 2026-12-14T12:20:57+07:00
 
 - Tag **lock-d27** đã push, trỏ commit **f71bfcb99cf80ff516ef2f2d9e83e52b9b993375**; đã đối chiếu commit remote trước khi chạy. Chú thích tag ghi rõ lỗi ngân sách còn tồn tại. Ngưỡng giữ nguyên P1 tạif1457aa.
