@@ -76,9 +76,9 @@ Ghi đúng tệp và dòng/khóa/track hoặc mã commit để kiểm lại; kh�
 
 ## 6. Tự đánh giá và phối hợp
 
-- Công việc hoàn thành tốt nhất, căn cứ: ...
-- Khó khăn, cách xử lý và hạn chế còn lại: ...
-- Mức hoàn thành / tỷ lệ đóng góp do nhóm xác nhận (nếu dùng): ...
+- Công việc hoàn thành tốt nhất, căn cứ: chọn ngưỡng từ phân bố 41 track; cả 4 track bất thường trong track_health đều bị gắn cờ, 2 cờ seq01 tôi duyệt đều đúng (calib_step cam03, size_drift track 3), seq02 không cờ và không có giá trị bất thường.
+- Khó khăn, cách xử lý và hạn chế còn lại: (1) ở T1 chỉ kiểm frame 0 nên không thấy lệch cam03 bắt đầu từ frame 8, sau đó xem lại theo cờ; (2) khi duyệt calib_step tôi mở 8 tổ hợp frame/camera ở seq01, track 9 dùng 5 lượt, vượt mức 3 lượt/track; tôi báo trung thực cho P3, không gán sai track để lách quỹ; (3) ngưỡng moving_px 3.0 và size_cv 0.05 mới được kiểm trên 4 sequence, chưa đánh giá recall.
+- Mức hoàn thành / tỷ lệ đóng góp do nhóm xác nhận (nếu dùng): chưa có xác nhận của nhóm; P5 tổng hợp.
 - Công cụ AI đã dùng và cách tự kiểm lại trong phạm vi coach cho phép (hoặc “Không sử dụng”): Claude Code, trong phạm vi thầy cho phép (ghi tại KE_HOACH_NHOM.md mục 12). AI viết script phân tích, soạn nháp ngưỡng và báo cáo từ số liệu CSV; không đưa ảnh camera/CVAT vào AI. Tôi tự xem CVAT, đối chiếu lý do với CSV và chốt ngưỡng. Nhật ký chi tiết đã gửi riêng thầy.
 
 ## 7. Exit ticket — Tự trả lời đủ 3 câu

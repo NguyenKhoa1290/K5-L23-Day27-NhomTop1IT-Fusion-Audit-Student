@@ -79,19 +79,19 @@ Ghi đúng tệp và dòng/khóa/track hoặc mã commit để kiểm lại; kh�
 ## 7. Exit ticket — Tự trả lời đủ 3 câu
 
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Trả lời và giải thích: ...
+   - Trả lời và giải thích: Lỗi **lệch đồng bộ thời gian** giữa camera và LiDAR (`time-sync offset`), mã nguyên nhân **`SNS`** (chấp nhận cả **`PRC`**). Vì sai số calibration là biến đổi tĩnh tác động như nhau lên cả xe đỗ lẫn xe chạy; khi xe đỗ (`v ≈ 0`) vẫn khớp ảnh còn xe chạy lệch `10 px`, chứng tỏ giữa thời điểm chụp ảnh và quét LiDAR có độ trễ `Δt` làm xe chạy kịp dịch thêm quãng đường `Δs = v · Δt` (tương tự `sequence_03 / cam05` ở `frame 0–9`: xe đỗ `1.93 px` vs xe chạy `12.48 px`).
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Trả lời: ...
+   - Trả lời: Để giữ **`sequence_05` là tập hold-out độc lập**, tránh rò rỉ dữ liệu (`data leakage`) và tránh tinh chỉnh ngưỡng quá khớp (`overfitting`) theo kết quả kiểm tra. Nếu sửa `ket-qua/thresholds.yaml` sau khi đã xem kết quả `sequence_05` thì độ chính xác đánh giá không còn khách quan; vì vậy phải khóa ngưỡng bằng tag `lock-d27` trước khi chạy `sequence_05` đúng một lần.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Nguyên nhân thứ nhất: ...
-   - Nguyên nhân thứ hai: ...
-   - Lượt mở ảnh đề xuất và dấu hiệu để phân biệt: ...
+   - Nguyên nhân thứ nhất: **Hoán đổi ID (`ID switch`)** giữa hai xe gần nhau ở hai frame liên tiếp (ví dụ `sequence_03 / track 4` và `track 6` nhảy `84.4–84.5 m/s` từ `frame 11 → 12`).
+   - Nguyên nhân thứ hai: **Lỗi vị trí cuboid 3D (`bad box` / nhảy tâm đột ngột)** hoặc **lỗi timestamp** (`dt` quá nhỏ khiến `Δs / dt` vọt lên cao).
+   - Lượt mở ảnh đề xuất và dấu hiệu để phân biệt: Mở **1 ảnh tại frame xảy ra bước nhảy** trên camera thấy rõ nhất (ví dụ `frame 12` trên `cam03`): nếu `track_id` đang gắn vào **một chiếc xe khác** so với vị trí trước đó (hoặc đổi chỗ với xe bên cạnh) thì là **`ID switch`**; nếu vẫn chỉ có một xe đó nhưng **hộp cuboid bị kéo lệch khỏi thân xe** (hoặc hộp vẫn ôm xe bình thường do sai `dt`) thì là **lỗi đặt box / lỗi timestamp**.
 
 ## 8. Xác nhận trước khi nộp
 
-- [ ] Đã thay mọi dấu `...`, ghi trung thực việc thực hiện và việc chưa kiểm.
-- [ ] Minh chứng đối chiếu được với kết quả nhóm, đủ thông tin sequence/frame/track/camera khi liên quan.
-- [ ] Đã tự trả lời đủ 3 câu Exit ticket.
+- [x] Đã thay mọi dấu `...`, ghi trung thực việc thực hiện và việc chưa kiểm.
+- [x] Minh chứng đối chiếu được với kết quả nhóm, đủ thông tin sequence/frame/track/camera khi liên quan.
+- [x] Đã tự trả lời đủ 3 câu Exit ticket.
 - [ ] Đã gửi phần đóng góp cho P5 và tự nộp URL fork chung trên LMS theo hướng dẫn.
 
 Tham chiếu: [TEAM.md](../../TEAM.md), [báo cáo nhóm](group_report.md), [đề lab](../../ngay-27/lab-27.md), [rubric](../../RUBRIC.md), [quy định nộp](../../SUBMISSION.md).
