@@ -9,6 +9,8 @@
 
 ## 1. Kết quả xuất tệp
 
+**Cập nhật P3 đợt 1 (14/12/2026, sau 11:51 GMT+7):** đã nhập checked=yes/correct=yes cho 2 cờ seq01 và 3 cờ seq03 theo bàn giao qua Khoa; tổng 5/8 cờ đúng, còn 3 chờ. Bảng/danh sách “chờ” bên dưới phản ánh thời điểm xuất cờ ban đầu; trạng thái mới nhất và các điểm chặn khóa xem [p2_lock_readiness.md](p2_lock_readiness.md). Không chạy lại để ghi đè xác nhận này.
+
 | Sequence | Tệp | Cờ tự động | Đã xác nhận theo ngưỡng nhóm |
 | --- | --- | --- | --- |
 | 01 | [flags_01.csv](flags_01.csv) | 2 | 0 |
