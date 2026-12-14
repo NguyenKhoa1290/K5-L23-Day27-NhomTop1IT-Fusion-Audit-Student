@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,"Cảm biến cam01 khớp (xe đỗ 2.41px; xe chạy 2.01px); sửa nhãn size_drift của track_id=3 đoạn frame 10-19 (L tăng từ 4.35m lên 5.44m +25%) đạt size_cv <= 0.05"
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"Frame 0-7 đạt (2.18px); hiệu chuẩn lại ngoại tham số cam03 từ frame 8-19 (xe đỗ 18.71px; xe chạy 20.53px; lệch 1.10 deg > 0.5 deg) đạt trung vị <= 0.5 deg"
+sequence_01,cam05,,khong,1,0,LBL,Rework,"Cảm biến cam05 khớp (xe đỗ 2.44px; xe chạy 2.15px); cập nhật nhãn track_id=3 đoạn frame 10-19 về L~4.35m và kiểm lại size_drift = 0 cờ"
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,"Cảm biến cam01 khớp (xe đỗ 2.19px; xe chạy 1.71px); sửa yaw_flip track_id=2 frame 6-9 (lật 180 deg) và đổi trả ID giữa track_id=4 với track_id=6 từ frame 12-19"
+sequence_03,cam03,,khong,3,0,LBL,Rework,"Cảm biến cam03 khớp (xe đỗ 2.05px; xe chạy 2.23px); sửa yaw_flip track_id=2 frame 6-9 và đổi trả ID giữa track_id=4 với track_id=6 từ frame 12-19"
+sequence_03,cam05,,co,3,0,SNS,Rework,"Đồng bộ lại timestamp cam05-LiDAR (frame 0-9 xe chạy lệch 12.48px so với xe đỗ 1.93px; cờ moving_only frame 0-11) đạt chênh <= ngưỡng và cập nhật sửa ID track_id=4/6"
+sequence_04,cam01,,khong,2,0,LBL,Rework,"Cảm biến cam01 khớp (xe đỗ 2.58px; xe chạy 2.09px); thu gọn track_id=5 frame 0-19 từ L=9.50m về ~4.5m khớp 357-386 điểm LiDAR và xóa box ma track_id=90 frame 4-11"
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,2,0,MDL,Rework,"Cảm biến cam05 khớp (xe đỗ 3.08px; xe chạy 2.31px); xóa box ma tiền gán nhãn track_id=90 frame 4-11 (0 điểm LiDAR trên mặt đường) và thu gọn track_id=5 về L~4.5m"
+sequence_05,cam01,,chua_kiem,0,0,chua_kiem,Hold,"Chờ khóa ngưỡng tag lock-d27 và P2 chạy đúng 1 lần fusion_checks_l2.py trên sequence_05 xuất flags_holdout.csv rồi xác nhận bằng quỹ mở ảnh còn lại"
+sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,"Chờ khóa ngưỡng tag lock-d27 và P2 chạy đúng 1 lần fusion_checks_l2.py trên sequence_05 xuất flags_holdout.csv rồi xác nhận bằng quỹ mở ảnh còn lại"
+sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,"Chờ khóa ngưỡng tag lock-d27 và P2 chạy đúng 1 lần fusion_checks_l2.py trên sequence_05 xuất flags_holdout.csv rồi xác nhận bằng quỹ mở ảnh còn lại"
