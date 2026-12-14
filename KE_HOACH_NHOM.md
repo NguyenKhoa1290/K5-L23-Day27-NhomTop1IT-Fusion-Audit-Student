@@ -110,7 +110,7 @@ Báo cáo: [2A202603161_PhamVanHung.md](report/team/2A202603161_PhamVanHung.md).
 - [ ] **P1-05:** xem tác động của ngưỡng trên seq01–04, nhất là sequence không có cờ/cờ sai; ghi điều chỉnh trước tag vào check_report qua P3.
 - [x] **P1-06:** phối hợp P4 đo xe đỗ/xe chạy và cung cấp track/camera/frame/số px để giải thích giả thuyết.
 - [ ] **P1-07:** đối chiếu ngưỡng trước khóa với P2, bàn giao căn cứ cho slide 1; không dùng seq05 để tinh chỉnh lại.
-- [ ] **P1-08:** hoàn thiện báo cáo cá nhân, minh chứng, AI đã dùng/cách kiểm và 3 Exit ticket; gửi P5.
+- [x] **P1-08:** hoàn thiện báo cáo cá nhân, minh chứng, AI đã dùng/cách kiểm và 3 Exit ticket; gửi P5.
 - [ ] **P1-09:** rà phần ngưỡng trong báo cáo/slide, tham gia trình bày và tự nộp LMS đúng hạn; ghi xác nhận.
 
 ## 5. Kế hoạch P2 — Nguyễn Đăng Khoa — 2A202603168 — Nhóm trưởng
@@ -225,6 +225,7 @@ Mỗi mục tick phải có ít nhất một dòng ở đây. Dùng mã commit n
 | P4-02 | Toàn trực tiếp xác nhận trên CVAT Job 88 | 2026-12-14 11:57 GMT+7 | report/team/2A202603121_TrinhXuanToan.md mục 5.2; ket-qua/p4_seq04_review.md mục 2 | Toàn xác nhận mắt trên Chrome Job 88 Frame 64 (`frame nguồn 4`, `cam01`/`cam05`): `track_id=5` (`L=9.50 m`) vươn khỏi thân xe đỗ thật (`LBL`) và `track_id=90` nằm trên mặt đường trống (`0` điểm LiDAR, `MDL/LBL`); bàn giao 2 dòng cho P3 ghi `audit_log.csv` | P3 — Lượng, P2 — Khoa, P5 — Thắng |
 | P1-04 | Hùng (xem CVAT job 85, đo point cloud); Claude Code soạn tin | 2026-12-14 11:46 GMT+7 | Tin nhắn gửi Lượng (ngoài repo); nội dung tại báo cáo P1 mục 4, 5.2 (commit 8e0d0c8) | Duyệt calib_step seq01 cam03 f8–19: ĐÚNG (xe đỗ t5 ~29 px, xe chạy t9 19–28 px lệch trái từ frame 8, cam01 khớp ≤ 6 px). size_drift seq01 t3 f10–19: ĐÚNG (l 4.35 → 5.44 m, LiDAR 4.35 m), không mở ảnh. seq01 dùng 8 lượt; track 9 dùng 5 lượt, vượt mức 3, đã báo P3 | Lượng (P3) ghi audit_log; Khoa cập nhật flags_01 |
 | P1-06 | Hùng (đo trên CVAT job 85); Claude Code soạn tin | 2026-12-14 11:53 GMT+7 | ket-qua/qc6.csv dòng sequence_01,cam03; ket-qua/decision.md các dòng sequence_01 (commit be935df của Toàn) | Hùng gửi Toàn số đo xe đỗ/xe chạy seq01 cam03 (đỗ t5 ~29 px, chạy t9 19–28 px, từ frame 8; cam01 f10 ≤ 6 px) và kích thước track 3 (4.35 → 5.44 m tại f10); Toàn đã đưa vào qc6/decision, sửa flags_confirmed = 0 và thống nhất verdict theo camera | Toàn (P4) |
+| P1-08 | Hùng; Claude Code soạn nháp mục 1–6 từ việc thực tế | 2026-12-14 11:57 GMT+7 | report/team/2A202603161_PhamVanHung.md (commit d14bc4f, e0ed65a) | Đủ mục 1–7, không còn ô `...`; 3 câu Exit ticket do Hùng tự viết, AI chỉ chép vào; ghi dùng Claude Code và cách tự kiểm ở mục 6. Đã gửi Thắng (P5) | Thắng (P5) |
 
 Nếu nhiệm vụ phải mở lại, giữ dòng cũ, thêm dòng nêu lý do và kết quả kiểm lại. Tạo bộ mẫu kế hoạch không phải minh chứng rằng nhiệm vụ lab đã xong; chỉ các việc có kết quả thực tế và minh chứng tương ứng mới được tick.
 
