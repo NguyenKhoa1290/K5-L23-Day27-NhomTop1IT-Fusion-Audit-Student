@@ -20,7 +20,7 @@
 | 2 | Nguyễn Đăng Khoa | 2A202603168 | khoabeoloidom@gmail.com | P2 | Nhóm trưởng kiêm phụ trách kỹ thuật: chốt phân công, kiểm kết quả, môi trường, script, CSV, checkpoint và Git |
 | 3 | Lê Đức Lượng | 2A202603137 | haryluong1@gmail.com | P3 | Trưởng nhật ký: audit_log.csv, ngân sách và precision |
 | 4 | Trịnh Xuân Toàn | 2A202603121 | trinhtoant2005@gmail.com | P4 | Trưởng QC: nguyên nhân, qc6.csv và decision.md |
-| 5 | Bùi Văn Thắng | 2A202603150 | ... | P5 | Thư ký kiêm hỗ trợ điều phối: theo dõi tiến độ, tổng hợp báo cáo, 5 slide và hỗ trợ trình bày |
+| 5 | Bùi Văn Thắng | 2A202603150 | thangbv04@gmail.com | P5 | Thư ký kiêm hỗ trợ điều phối: theo dõi tiến độ, tổng hợp báo cáo, 5 slide và hỗ trợ trình bày |
 
 ## Công việc và bàn giao
 
@@ -48,10 +48,12 @@ Mọi thành viên cùng phân tích, xác nhận cờ, tự báo cáo đóng g�
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Quan sát điểm LiDAR, cuboid 3D và ảnh camera: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+Người quan sát: P1 — Phạm Văn Hùng, job 85 (frame 0 của task = frame 0 của sequence_01, đã xác nhận qua overlay). Chỉ xem frame 0; không sửa cuboid, không lưu job.
+
+- Xe đỗ track: 2. Kiểm thêm xe đỗ track 1: khớp ở cam01 và cam05, nằm ngoài khung cam03.
+- Xe chạy track: 9. Track 7 (xe chạy nhanh hơn) bị track 9 che ở cam01 nên không dùng làm mốc.
+- Quan sát điểm LiDAR, cuboid 3D và ảnh camera: điểm LiDAR nằm trong cuboid ở các track đã kiểm (1, 2, 7, 9). Hộp chiếu khớp thân xe ở cả cam01, cam03, cam05; riêng track 2 ở cam05 chỉ lộ một mép ở rìa trái ảnh, mép hộp trùng mép xe.
+- Nhân chứng đang bất đồng (nếu có): không thấy bất đồng ở frame 0; cả xe đỗ và xe chạy đều khớp, chưa có dấu hiệu lệch calibration hay đồng bộ tại frame này. Các frame sau chưa kiểm.
 
 ## Cá nhân
 
