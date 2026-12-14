@@ -1,0 +1,43 @@
+# P2 — Xác nhận cờ đợt 1 và tình trạng chuẩn bị lock-d27
+
+## Ngưỡng P1 đã xác nhận giữ nguyên
+
+- Khoa chuyển tiếp xác nhận của Hùng (P1): giữ nguyên `ket-qua/thresholds.yaml` tại commit **f1457aa**, không dùng seq05 để chỉnh ngưỡng sau khóa.
+- Đã đối chiếu Git blob tại commit và tệp làm việc, cùng giá trị **afc9b8fa8db214f3163ba7df8626c3510f06b4bc**. Không thay giá trị hoặc lý do trong YAML.
+- Chưa có tag `lock-d27` tại lúc kiểm tra. Nội dung ngưỡng được chốt không đồng nghĩa tag đã được tạo/push.
+
+## Cập nhật checked/correct theo P3
+
+Nguồn: thông báo đợt 1 P3 do Khoa chuyển tiếp trong phiên 14/12/2026, sau 11:51 GMT+7. Các quan sát dưới đây do **P1/P3 thực hiện**, AI chỉ cập nhật trạng thái theo bàn giao, không tự nhận đã xem các ảnh sequence_01/03.
+
+| Tệp | Cờ | Frame nguồn | checked | correct | Căn cứ bàn giao |
+| --- | --- | --- | --- | --- | --- |
+| flags_01.csv | calib_step, cam03 | 8–19 | yes | yes | P1: xe đỗ t5 khoảng 29 px, xe chạy t9 khoảng 19–28 px cùng lệch trái từ f8; cam01 khớp ≤ 6 px |
+| flags_01.csv | size_drift, track 3 | 10–19 | yes | yes | P1: dài 4.35 → 5.44 m, phần dư không có điểm LiDAR; xác nhận bằng dữ liệu 3D, không phát sinh lượt ảnh |
+| flags_03.csv | moving_only, cam05 | 0–11 | yes | yes | P3: f5, xe đỗ t3 khớp, xe chạy t8 lệch |
+| flags_03.csv | implied_speed, track 4 | 11–12 | yes | yes | P3: tráo ID giữa f11 và f12 trên cam03 |
+| flags_03.csv | implied_speed, track 6 | 11–12 | yes | yes | P3: tráo ID giữa f11 và f12 trên cam03 |
+
+- Tổng: **5/8 cờ đã xác nhận đúng**, 0 cờ được báo sai ở đợt này; **3 cờ còn chờ**: yaw_flip seq03/t2 và 2 cờ seq04. Precision trên phần đã xem là **5/5**, không phải 8/8.
+- Các dòng chưa xác nhận giữ nguyên checked/correct trống; không chạy lại script để làm mất các kết quả đã nhập.
+- Bảng này là bàn giao trạng thái, không thay audit_log.csv/check_report.md do P3 giữ.
+
+## Ngân sách — phân biệt báo cáo mới với bản Git đang đồng bộ
+
+**P3 báo qua Khoa:** 15/30 lượt, gồm seq01 = 8/10, seq02 = 4/10, seq03 = 3/10. Riêng seq01/track 9 = **5/3 lượt**, vượt 2 lượt. Giữ nguyên lịch sử thật; không xóa lượt, không đổi reviewer/track hoặc quy đổi thành lượt miễn phí để tránh lỗi.
+
+Sau `git fetch origin` và fast-forward tới **be935df**, bản audit_log.csv trong repo tại lần kiểm vẫn chỉ có **4 lượt seq02**, còn check_report.md là khung chưa điền. Do đó:
+
+- Checkpoint thresholds và flags **đều trả 0 trên snapshot cục bộ này**.
+- Kết quả flags = 0 ở snapshot 4 dòng **không phản ánh báo cáo mới 15 lượt** và không xác nhận vượt quỹ đã được xử lý.
+- Theo code `labkit.check_audit`, nếu nhật ký thực tế ghi seq01/track9 có 5 dòng, checkpoint flags sẽ báo lỗi `sequence_01 track 9 dùng 5 lượt (tối đa 3)` và trả **1**, không chỉ là cảnh báo không chặn.
+- P3 cần đồng bộ đủ 15 lượt và bảng đúng/sai/precision, kèm ghi nhận vượt lượt. Chỉ P3 chỉnh nhật ký; P2 không tự thêm các frame/camera chưa được bàn giao đầy đủ.
+
+## Trạng thái khóa và bàn giao
+
+- **Chưa tạo/push tag lock-d27** trong phiên cập nhật đợt 1 này; không tick G-T3-06/G-T3-07/P2-06 từ một snapshot nhật ký cũ.
+- Việc còn chờ: P3 đồng bộ nhật ký/bảng kiểm thực tế và nhóm làm rõ cách xử lý vi phạm 5/3 với coach theo quy định. Không sửa checker hoặc điều chỉnh lịch sử để có mã thoát 0.
+- Khi có hồ sơ cập nhật, chạy lại checkpoint flags, ghi đúng kết quả rồi tiếp tục bước khóa trong phạm vi được giao. Không chạy seq05 khi trạng thái khóa chưa được xác nhận.
+- Nội dung slide 1 cho Thắng đã chuẩn bị tại [slide1_thresholds_handoff.md](slide1_thresholds_handoff.md). Slide dùng “seq02 không có cờ/chưa thấy lỗi ở mẫu kiểm”, tránh khẳng định toàn sequence được bảo chứng sạch.
+
+Minh chứng kỹ thuật cục bộ: `local/p2_review_batch1_result.json` (lệnh, mã thoát, Git blob, số cờ và ngân sách snapshot); không chứa mật khẩu hay ảnh.
