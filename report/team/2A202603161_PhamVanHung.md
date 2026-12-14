@@ -84,13 +84,15 @@ Ghi đúng tệp và dòng/khóa/track hoặc mã commit để kiểm lại; kh�
 ## 7. Exit ticket — Tự trả lời đủ 3 câu
 
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Trả lời và giải thích: ...
+   - Trả lời và giải thích: Nhiều khả năng là đồng bộ thời gian giữa camera và LiDAR (mã: lệch đồng bộ thời gian). Xe đỗ khớp chứng tỏ calibration đúng, vì nếu calibration sai thì xe đứng yên cũng lệch. Chỉ xe chạy lệch nghĩa là ảnh và point cloud được chụp ở hai thời điểm hơi khác nhau, nên xe đã đi thêm một đoạn. Trước khi chốt, cần kiểm điểm LiDAR có nằm gọn trong cuboid xe chạy không. Nếu điểm LiDAR lệch khỏi cuboid thì lỗi là cuboid gán sai vị trí, không phải đồng bộ.
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Trả lời: ...
+   - Trả lời: Để sequence 05 là lần kiểm tra độc lập. Nếu xem kết quả seq 05 rồi mới chỉnh ngưỡng, ngưỡng sẽ bị nắn cho vừa chính dữ liệu đó. Khi ấy số cờ bắt được hay bỏ sót không còn nói lên ngưỡng tốt hay không, và cũng không so được công bằng với các sequence khác.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Nguyên nhân thứ nhất: ...
-   - Nguyên nhân thứ hai: ...
-   - Lượt mở ảnh đề xuất và dấu hiệu để phân biệt: ...
+   - Nguyên nhân thứ nhất: Nhảy ID (track switch). Cùng một track ID bị gán cho hai xe khác nhau ở hai frame liền nhau, nên tâm cuboid nhảy xa. 80 m/s là khoảng 288 km/h, không thể là xe con thật.
+   - Nguyên nhân thứ hai: Cuboid đặt sai vị trí ở một frame. Xe vẫn đúng là xe đó, nhưng hộp ở frame đó bị kéo lệch, ví dụ keyframe gõ nhầm hoặc nội suy lỗi.
+   - Lượt mở ảnh đề xuất và dấu hiệu để phân biệt: Mở ba frame quanh chỗ tốc độ nhảy (frame trước, frame bị cờ, frame sau) trên một camera thấy rõ xe, bật chế độ chỉ hiện hộp đang chọn.
+     - Nếu là nhảy ID: sau cú nhảy, hộp bám sang một xe khác (khác màu, khác làn), còn xe cũ vẫn nằm ở chỗ cũ trên ảnh.
+     - Nếu là cuboid đặt sai: trên ảnh xe đi liền mạch qua ba frame. Chỉ riêng frame bị cờ có hộp lệch khỏi thân xe, sang frame sau hộp lại khớp.
 
 ## 8. Xác nhận trước khi nộp
 
