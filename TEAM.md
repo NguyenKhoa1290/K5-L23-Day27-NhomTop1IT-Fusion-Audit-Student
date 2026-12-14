@@ -20,7 +20,7 @@
 | 2 | Nguyễn Đăng Khoa | 2A202603168 | khoabeoloidom@gmail.com | P2 | Nhóm trưởng kiêm phụ trách kỹ thuật: chốt phân công, kiểm kết quả, môi trường, script, CSV, checkpoint và Git |
 | 3 | Lê Đức Lượng | 2A202603137 | haryluong1@gmail.com | P3 | Trưởng nhật ký: audit_log.csv, ngân sách và precision |
 | 4 | Trịnh Xuân Toàn | 2A202603121 | trinhtoant2005@gmail.com | P4 | Trưởng QC: nguyên nhân, qc6.csv và decision.md |
-| 5 | Bùi Văn Thắng | 2A202603150 | ... | P5 | Thư ký kiêm hỗ trợ điều phối: theo dõi tiến độ, tổng hợp báo cáo, 5 slide và hỗ trợ trình bày |
+| 5 | Bùi Văn Thắng | 2A202603150 | thangbv04@gmail.com | P5 | Thư ký kiêm hỗ trợ điều phối: theo dõi tiến độ, tổng hợp báo cáo, 5 slide và hỗ trợ trình bày |
 
 ## Công việc và bàn giao
 
