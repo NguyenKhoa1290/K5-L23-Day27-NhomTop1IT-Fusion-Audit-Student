@@ -48,10 +48,12 @@ Mọi thành viên cùng phân tích, xác nhận cờ, tự báo cáo đóng g�
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Quan sát điểm LiDAR, cuboid 3D và ảnh camera: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+Người quan sát: P1 — Phạm Văn Hùng, job 85 (frame 0 của task = frame 0 của sequence_01, đã xác nhận qua overlay). Chỉ xem frame 0; không sửa cuboid, không lưu job.
+
+- Xe đỗ track: 2. Kiểm thêm xe đỗ track 1: khớp ở cam01 và cam05, nằm ngoài khung cam03.
+- Xe chạy track: 9. Track 7 (xe chạy nhanh hơn) bị track 9 che ở cam01 nên không dùng làm mốc.
+- Quan sát điểm LiDAR, cuboid 3D và ảnh camera: điểm LiDAR nằm trong cuboid ở các track đã kiểm (1, 2, 7, 9). Hộp chiếu khớp thân xe ở cả cam01, cam03, cam05; riêng track 2 ở cam05 chỉ lộ một mép ở rìa trái ảnh, mép hộp trùng mép xe.
+- Nhân chứng đang bất đồng (nếu có): không thấy bất đồng ở frame 0; cả xe đỗ và xe chạy đều khớp, chưa có dấu hiệu lệch calibration hay đồng bộ tại frame này. Các frame sau chưa kiểm.
 
 ## Cá nhân
 
