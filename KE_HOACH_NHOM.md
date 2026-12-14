@@ -108,7 +108,7 @@ Báo cáo: [2A202603161_PhamVanHung.md](report/team/2A202603161_PhamVanHung.md).
 - [x] **P1-03:** chọn 6 ngưỡng bắt buộc, lý do có số; giữ calib_deg 0.5 và ghi tham số phụ. Bàn giao thresholds.yaml trước phút 40.
 - [x] **P1-04:** cùng nhóm chọn cờ cần xem từ số liệu; gửi reason/finding cho P3, không tự sửa nhật ký chung.
 - [ ] **P1-05:** xem tác động của ngưỡng trên seq01–04, nhất là sequence không có cờ/cờ sai; ghi điều chỉnh trước tag vào check_report qua P3.
-- [ ] **P1-06:** phối hợp P4 đo xe đỗ/xe chạy và cung cấp track/camera/frame/số px để giải thích giả thuyết.
+- [x] **P1-06:** phối hợp P4 đo xe đỗ/xe chạy và cung cấp track/camera/frame/số px để giải thích giả thuyết.
 - [ ] **P1-07:** đối chiếu ngưỡng trước khóa với P2, bàn giao căn cứ cho slide 1; không dùng seq05 để tinh chỉnh lại.
 - [ ] **P1-08:** hoàn thiện báo cáo cá nhân, minh chứng, AI đã dùng/cách kiểm và 3 Exit ticket; gửi P5.
 - [ ] **P1-09:** rà phần ngưỡng trong báo cáo/slide, tham gia trình bày và tự nộp LMS đúng hạn; ghi xác nhận.
@@ -223,6 +223,7 @@ Mỗi mục tick phải có ít nhất một dòng ở đây. Dùng mã commit n
 | P4-03 | Toàn cùng Antigravity hỗ trợ | 2026-12-14 11:16 GMT+7 | ket-qua/p4_seq04_review.md mục 3; ket-qua/decision.md | Tính residual trung vị xe đỗ/xe chạy (moving_speed_ms=1.0) toàn bộ seq01–04 × cam01/03/05: tách rõ seq01/cam03 frame 8–19 là calib_step (đỗ 18.71 px, chạy 20.53 px, 1.10° > 0.5°) và seq03/cam05 frame 0–9 là đồng bộ thời gian (đỗ 1.93 px, chạy 12.48 px, chênh 10.55 px; cờ 0–11 báo 8.0 px) | P3 — Lượng (đưa vào check_report.md), P1 — Hùng |
 | P4-04 | Toàn cùng Antigravity hỗ trợ | 2026-12-14 11:28 GMT+7 | ket-qua/p4_seq04_review.md mục 4.1 & 5; ket-qua/flags_01..04.csv; ket-qua/p2_flags_handoff.md | Đối chiếu đủ 41 track/808 cuboid và 8 cờ chính thức từ flags_01..04.csv: gán đúng mã gốc RUBRIC (`SNS` cho seq01/cam03 f8–19, `SNS/PRC` cho seq03/cam05 f0–11, `LBL` cho seq01/t3, seq03/t2/4/6, seq04/t5, `MDL/LBL` cho box ma seq04/t90) kèm camera thấy rõ trong FOV 1920×1020 và điểm LiDAR | P3 — Lượng, P2 — Khoa, P5 — Thắng |
 | P1-04 | Hùng (xem CVAT job 85, đo point cloud); Claude Code soạn tin | 2026-12-14 11:46 GMT+7 | Tin nhắn gửi Lượng (ngoài repo); nội dung tại báo cáo P1 mục 4, 5.2 (commit 8e0d0c8) | Duyệt calib_step seq01 cam03 f8–19: ĐÚNG (xe đỗ t5 ~29 px, xe chạy t9 19–28 px lệch trái từ frame 8, cam01 khớp ≤ 6 px). size_drift seq01 t3 f10–19: ĐÚNG (l 4.35 → 5.44 m, LiDAR 4.35 m), không mở ảnh. seq01 dùng 8 lượt; track 9 dùng 5 lượt, vượt mức 3, đã báo P3 | Lượng (P3) ghi audit_log; Khoa cập nhật flags_01 |
+| P1-06 | Hùng (đo trên CVAT job 85); Claude Code soạn tin | 2026-12-14 11:53 GMT+7 | ket-qua/qc6.csv dòng sequence_01,cam03; ket-qua/decision.md các dòng sequence_01 (commit be935df của Toàn) | Hùng gửi Toàn số đo xe đỗ/xe chạy seq01 cam03 (đỗ t5 ~29 px, chạy t9 19–28 px, từ frame 8; cam01 f10 ≤ 6 px) và kích thước track 3 (4.35 → 5.44 m tại f10); Toàn đã đưa vào qc6/decision, sửa flags_confirmed = 0 và thống nhất verdict theo camera | Toàn (P4) |
 
 Nếu nhiệm vụ phải mở lại, giữ dòng cũ, thêm dòng nêu lý do và kết quả kiểm lại. Tạo bộ mẫu kế hoạch không phải minh chứng rằng nhiệm vụ lab đã xong; chỉ các việc có kết quả thực tế và minh chứng tương ứng mới được tick.
 
