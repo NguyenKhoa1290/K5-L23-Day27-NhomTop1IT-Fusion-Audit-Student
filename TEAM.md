@@ -44,7 +44,7 @@ Mọi thành viên cùng phân tích, xác nhận cờ, tự báo cáo đóng g�
 - Sequence 04: [job 88](http://localhost:8080/tasks/66/jobs/88), frame task 60–79; P4/Toàn phối hợp. P5 hỗ trợ tổng hợp và tiến độ.
 - Sequence 05 chưa nhập/chạy; chỉ tiếp nhận và chạy sau khóa ngưỡng theo đề.
 - Khi ghi flags/audit_log, dùng frame nguồn của từng sequence (0–19); xem [ánh xạ và biên bản nhập](ket-qua/cvat_setup.md). Mọi người phối hợp trước khi sửa cùng job; P3 là người duy nhất ghi audit_log.csv, reviewer là người thực sự duyệt P1–P5.
-- Server báo 2.74.1 nhưng UI có overlay calib tùy chỉnh đang được nạp (Chiếu 3D, Cam 3D, Nạp calib JSON/TXT). Bộ kiểm gốc vẫn báo không đạt điều kiện phiên bản; cần kiểm/nạp calib Day 27 đúng sequence/frame cho overlay, không mặc định nâng cấp chỉ từ số phiên bản. Xem [biên bản kỹ thuật](ket-qua/cvat_setup.md); chưa xác nhận phép chiếu bằng hình ảnh.
+- Server báo 2.74.1 nhưng UI có overlay calib tùy chỉnh (Chiếu 3D, Cam 3D, Nạp calib JSON/TXT). Đã nạp calib Day 27 đúng 80 frame cho task 66 qua script dùng chung và đối chiếu phép chiếu bằng số; mọi người nhấn Ctrl+F5 trên trang job để nhận. Bộ kiểm gốc vẫn báo điều kiện số phiên bản; chưa xác nhận quan sát T1/cờ bằng mắt. Xem [biên bản kỹ thuật](ket-qua/cvat_setup.md).
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 

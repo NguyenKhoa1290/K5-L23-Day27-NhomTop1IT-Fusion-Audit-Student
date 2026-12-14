@@ -18,7 +18,7 @@
 | Mốc | Công việc đề xuất | Sản phẩm / bằng chứng cần có | Trạng thái và kết quả thực tế |
 | --- | --- | --- | --- |
 | T1–T6 | Chủ trì thống nhất phân công, xử lý vướng mắc và cùng nhóm rà soát kết quả cuối; nhận cập nhật tiến độ từ P5 | TEAM.md; ghi nhận phân công, xử lý vướng mắc và rà soát | ... |
-| T1, trước phút 15 | Kiểm môi trường, hỗ trợ dựng task CVAT và phân phối sequence theo bố trí dùng chung Khoa yêu cầu | Kết quả check_setup.py; task 66 và job 85–88; ket-qua/cvat_setup.md | AI đã hỗ trợ nhập 80 frame/240 ảnh/41 track; dữ liệu đạt kiểm tra. UI có calib/chiếu 3D tùy chỉnh; cần nối đúng định dạng calib theo frame của Day 27. Bộ kiểm gốc báo phiên bản 2.74.1 và checkpoint team còn placeholder |
+| T1, trước phút 15 | Kiểm môi trường, hỗ trợ dựng task CVAT và phân phối sequence theo bố trí dùng chung Khoa yêu cầu | Kết quả check_setup.py; task 66 và job 85–88; ket-qua/cvat_setup.md | AI đã hỗ trợ nhập 80 frame/240 ảnh/41 track và nạp calib theo 80 frame dùng chung; phép chiếu được đối chiếu bằng số. Chưa quan sát T1/cờ; bộ kiểm gốc báo phiên bản 2.74.1 và checkpoint team còn placeholder |
 | T2, trước phút 40 | Xuất bảng sức khỏe sequence 01–04, bàn giao P1 phân tích | ket-qua/track_health_01.csv đến track_health_04.csv | ... |
 | T3, trước phút 80 | Chạy bộ kiểm tra với ngưỡng của P1; cập nhật checked/correct theo xác nhận của nhóm do P3 tập hợp | ket-qua/flags_01.csv đến flags_04.csv | ... |
 | Phút 80 | Chạy checkpoint flags; commit, tạo và push tag lock-d27 trước hold-out | Mã commit/tag, thời điểm và kết quả checkpoint | ... |
@@ -30,7 +30,7 @@ Bàn giao đề xuất: Nhận ngưỡng từ P1, kết quả duyệt từ P3; b
 ## 3. Nội dung trực tiếp thực hiện
 
 - Phân công đã thống nhất, vướng mắc đã xử lý và kết quả rà soát với nhóm: ...
-- Hệ điều hành, phiên bản Python/CVAT và kết quả kiểm môi trường: Windows, Python 3.11.9, CVAT 2.74.1; check_setup với dữ liệu báo sẵn sàng, kiểm phiên bản gốc chưa đạt ≥ 2.84. Đã kiểm được UI đang tải overlay tùy chỉnh có nạp calib JSON/TXT và chiếu 3D; chưa kết luận cần nâng cấp, cần kiểm tương thích calib Day 27 theo frame. Minh chứng tại ket-qua/cvat_setup.md; chưa xác nhận quan sát CVAT bằng mắt.
+- Hệ điều hành, phiên bản Python/CVAT và kết quả kiểm môi trường: Windows, Python 3.11.9, CVAT 2.74.1; check_setup với dữ liệu báo sẵn sàng, kiểm phiên bản gốc chưa đạt ≥ 2.84. AI đã tích hợp calib Day 27 theo 80 frame vào overlay tùy chỉnh và đối chiếu 19.392 điểm chiếu, sai số lớn nhất khoảng 1.82e-12 px. Minh chứng tại ket-qua/cvat_setup.md mục 6; chưa xác nhận quan sát CVAT bằng mắt.
 - Lệnh thực tế đã chạy, đầu vào, đầu ra và thời điểm: ...
 - Mã commit lock-d27, thời điểm push tag, ngưỡng dùng cho hold-out và số lần chạy: ...
 - Lỗi thực tế khi chạy script/checkpoint và cách xử lý: ...
@@ -44,6 +44,7 @@ Ghi đúng tệp và dòng/khóa/track hoặc mã commit để kiểm lại; kh�
 | Công việc đã làm | Tệp / vị trí dòng hoặc khóa | Số đo hoặc thay đổi cụ thể | Commit / người đối chiếu |
 | --- | --- | --- | --- |
 | Khoa giao AI tạo task mới, nhập dữ liệu và cuboid, chia job dùng chung | ket-qua/cvat_setup.md; task 66, job 85–88; local/cvat_168_verification.json | 80 frame, 240 ảnh, 41 track, 808 cuboid theo frame; job 86 tương ứng sequence_02. Chưa phải xác nhận cờ hoặc phép chiếu | Chưa commit; Khoa nhận bàn giao, chưa ghi xác nhận kiểm bằng mắt |
+| Khoa giao AI nạp calib Day 27 vào overlay dùng chung | ket-qua/cvat_setup.md mục 6; local/day27_calibration_manifest.json; mã overlay WSL có bản sao lưu | 80 bộ theo frame/240 camera calibration, tự nạp cho task 66; đối chiếu 19.392 điểm chiếu và kiểm giữ calib task khác. Phần triển khai do AI thực hiện theo yêu cầu, chưa nhận thay quan sát cá nhân | CALIB-02; triển khai 14/12/2026 10:48:07 GMT+7, chờ Khoa tải lại trang và quan sát thực tế |
 | ... | ... | ... | ... |
 | ... | ... | ... | ... |
 
