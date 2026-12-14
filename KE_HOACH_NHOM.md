@@ -1,0 +1,243 @@
+# Kế hoạch thực hiện nhóm · Day 27 — Kiểm định Camera–LiDAR
+
+> Đây là checklist dùng chung cho thành viên và AI hỗ trợ. Mọi AI phải đọc [AGENTS.md](AGENTS.md), tệp này và phần việc liên quan trước khi thao tác. Chỉ tick công việc có minh chứng, không tick kết quả lab từ việc tạo mẫu báo cáo.
+
+## 1. Thông tin và căn cứ
+
+- Nhóm trưởng: **Nguyễn Đăng Khoa — 2A202603168 (P2)**.
+- Tên nhóm / lớp / nhánh A, B hoặc C / ngày lab: điền và thống nhất tại [TEAM.md](TEAM.md).
+- Mốc thời gian dưới đây tính từ lúc bắt đầu buổi lab; ngày giờ nhật ký dùng GMT+7.
+- Tình trạng lúc lập kế hoạch: đã có bộ mẫu báo cáo; `ket-qua/` mới có `.gitkeep`, chưa có kết quả kỹ thuật để xác nhận hoàn thành chặng lab.
+- Căn cứ: [sổ lab](ngay-27/lab-27.md), [checkpoint](CHECKPOINTS.md), [rubric](RUBRIC.md), [quy định làm bài](RULES.md), [quy định nộp](SUBMISSION.md).
+- Nếu coach/người dùng thay đổi yêu cầu, ghi thay đổi vào mục 12 và cập nhật các tệp liên quan. Không tự diễn giải kế hoạch thành thay đổi đề.
+
+| Bí danh | Thành viên | MSSV | Trách nhiệm chính | Đầu ra chính |
+| --- | --- | --- | --- | --- |
+| P1 | Phạm Văn Hùng | 2A202603161 | Ngưỡng và căn cứ dữ liệu | thresholds.yaml; phân tích phân bố |
+| P2 | Nguyễn Đăng Khoa | 2A202603168 | Nhóm trưởng, kỹ thuật, Git và checkpoint | track_health, flags, hold-out; rà soát cuối |
+| P3 | Lê Đức Lượng | 2A202603137 | Nhật ký, lượt mở ảnh và precision | audit_log.csv; check_report.md |
+| P4 | Trịnh Xuân Toàn | 2A202603121 | Nguyên nhân, QC và quyết định | qc6.csv; decision.md |
+| P5 | Bùi Văn Thắng | 2A202603150 | Thư ký, theo dõi tiến độ và tổng hợp | group_report.md; present.pdf |
+
+## 2. Quy tắc nhận việc và tick hoàn thành
+
+1. `[ ]` nghĩa là chưa được xác nhận hoàn thành; trạng thái “Đang làm”, “Bị chặn”, “Chờ bàn giao”, “Không áp dụng” ghi trong bảng nhận việc. `[x]` nghĩa là đã đạt điều kiện của nhiệm vụ và có minh chứng tại mục 10.
+2. Mỗi việc có mã ổn định như `G-T2-01`, `P1-03`. Không đổi mã/xóa nhiệm vụ đã có lịch sử. Khi bổ sung, dùng mã mới và ghi lý do ở mục 12.
+3. Trước khi làm, ghi người nhận, AI/công cụ nếu có, mã việc, tệp sẽ sửa và trạng thái tại mục 9. Đọc lại bảng này trước khi sửa tệp chung; nếu đã có người nhận thì phối hợp bàn giao trước, không ghi đè.
+4. Người thực hiện hoặc AI hỗ trợ chỉ tick phần mình đã làm/kiểm được. Trước khi tick, lưu sản phẩm, kiểm điều kiện, thêm minh chứng và cập nhật trạng thái nhận việc. Nếu AI không quan sát/kiểm được thao tác con người, để ô trống cho người thực hiện xác nhận.
+5. Mẫu báo cáo có sẵn, lệnh mới được đề xuất, mã chưa chạy hoặc CSV chỉ có tiêu đề chưa đủ để tick kết quả thực hành. Lệnh kiểm thành công phải có mã thoát/kết quả thật; kiểm cấu trúc không thay thế đánh giá nội dung.
+6. Nhiệm vụ tổng và nhiệm vụ cá nhân có liên quan nhưng không tự tick theo nhau. P2 đối chiếu với người phụ trách trước khi tick mốc tổng; ai tick cũng phải ghi minh chứng. Một sản phẩm có thể được dẫn lại cho nhiều mã việc nếu đáp ứng từng điều kiện.
+7. Khi sửa sản phẩm làm mất hiệu lực kết quả cũ, bỏ tick nhiệm vụ bị ảnh hưởng và ghi lý do kiểm lại. Không xóa minh chứng cũ hoặc sửa ô của người khác chỉ để làm đẹp tiến độ.
+8. Nhánh B/C và phần cộng điểm chỉ thực hiện theo nhánh nhóm đã chọn. Mục không áp dụng để `[ ]`, ghi “Không áp dụng” và căn cứ lựa chọn; không xem đó là thiếu sót bắt buộc.
+9. Nhóm chưa thống nhất nhánh, thiếu dữ liệu hoặc thiếu kết quả thì ghi đúng việc đang chờ. Tiếp tục các phần độc lập trong phạm vi được giao; không tự tạo dữ liệu thay thế kết quả thật.
+10. Kế hoạch này không yêu cầu AI tự chạy toàn bộ lab. Chỉ thực hiện nhiệm vụ đã được thành viên giao và đủ điều kiện đầu vào. Không tự commit/push/nộp LMS chỉ vì có ô checklist tương ứng.
+
+## 3. Kế hoạch tổng của nhóm
+
+### 3.0. Thiết lập công cụ theo dõi (không phải kết quả lab)
+
+- [x] **DOC-01 — AI hỗ trợ Khoa:** tạo kế hoạch tổng/cá nhân có mã việc và ô tick, AGENTS.md hướng dẫn AI, liên kết từ TEAM.md và hướng dẫn báo cáo; kiểm liên kết, mã việc và định dạng. Đây chỉ là hoàn thành bước tạo tài liệu theo yêu cầu, không xác nhận thành viên đã thực hành.
+
+### 3.1. Chuẩn bị hồ sơ và thống nhất cách làm
+
+- [ ] **G-PRE-01 — Cả nhóm, P2 chủ trì:** thống nhất vai trò, tên nhóm, lớp, nhánh và bố trí máy; điền đủ thông tin thực tế trong TEAM.md. Đạt khi các thành viên xác nhận phân công, không chỉ có tên trong mẫu.
+- [ ] **G-PRE-02 — P2/P5:** đối chiếu tên fork và chế độ public với SUBMISSION.md; bảo đảm cả 5 thành viên có quyền cộng tác và clone đúng fork. Ghi URL thực tế, không đổi tên repo bằng suy đoán.
+- [ ] **G-PRE-03 — P2, từng thành viên phối hợp:** kiểm phụ thuộc, CVAT local và dữ liệu do coach phát; ghi phiên bản/kết quả check_setup.py. Không commit dữ liệu hoặc mật khẩu.
+- [ ] **G-PRE-04 — Cả nhóm:** ghi công cụ AI sẽ dùng, phạm vi coach cho phép và cách kiểm lại tại mục 11; không mặc định việc có dùng AI đồng nghĩa coach đã xác nhận mọi phạm vi.
+
+### 3.2. T1 — Ba nhân chứng, phút 0–15
+
+- [ ] **G-T1-01 — P2 và người giữ máy:** dựng task 3D, nạp cuboid/calibration theo sổ lab; zip task nằm ngoài repo. Bố trí đề xuất: seq01/P1, seq02/P2, seq03/P3, seq04/P4; mỗi sequence chỉ ở một máy CVAT.
+- [ ] **G-T1-02 — Cả nhóm:** quan sát seq01/frame 0, chọn track xe đỗ/xe chạy, ghi LiDAR/cuboid/ảnh đang đồng ý hay bất đồng tại TEAM.md. Lượt làm quen T1 này không tính quỹ theo sổ lab; không mở rộng ngoại lệ cho các lượt xác nhận sau.
+- [ ] **G-T1-03 — P2:** chạy checkpoint `team`, ghi kết quả thật; nếu lỗi thì xử lý và ghi lần kiểm lại trước khi tick.
+
+### 3.3. T2 — Phân bố và ngưỡng, phút 15–40
+
+- [ ] **G-T2-01 — P2 → P1:** xuất đủ `ket-qua/track_health_01.csv` đến `track_health_04.csv`, có dữ liệu đọc được; bàn giao để P1 xem cả 4 sequence.
+- [ ] **G-T2-02 — P1:** hoàn thiện `ket-qua/thresholds.yaml`: 6 ngưỡng bắt buộc (`calib_min_frames`, `moving_px`, `size_cv`, `yaw_jump_deg`, `v_max_car_ms`, `no_support_frames`) có `# lý do:` kèm số liệu; giữ `calib_deg: 0.5`, giải thích tham số phụ nếu đổi.
+- [ ] **G-T2-03 — P2/P1:** kiểm các giá trị/đơn vị và chạy checkpoint `thresholds`; ghi kết quả, bàn giao phiên bản ngưỡng dùng cho T3.
+
+### 3.4. T3 — Cờ, xác nhận và khóa ngưỡng, phút 40–80
+
+- [ ] **G-T3-01 — P2:** chạy 6 luật trên sequence 01–04 với ngưỡng nhóm; xuất đủ `flags_01.csv` đến `flags_04.csv`. Có bảng phân biệt cờ tự động và cờ được con người xác nhận.
+- [ ] **G-T3-02 — Cả nhóm, P3 quản quỹ:** duyệt ít nhất 3 cờ/luật hoặc tất cả nếu ít hơn, theo ưu tiên từ số liệu; không dùng số cờ làm số lượt ảnh một cách máy móc. Mỗi lượt ảnh mới sau T1 ghi đúng theo đề.
+- [ ] **G-T3-03 — P3 → P2:** `audit_log.csv` đủ seq/frame/track_id/cam/reviewer/reason/finding; P2 cập nhật `checked=yes`, `correct=yes` hoặc `no` vào cờ tương ứng từ kết quả duyệt thật.
+- [ ] **G-T3-04 — P3/P1/P4:** `check_report.md` có số cờ/đã xem/đúng/sai, precision dạng đúng/đã xem; nhắc sequence không có cờ và điều chỉnh trước khóa nếu có. Chưa xem thì ghi chưa đánh giá, không tính 0/0.
+- [ ] **G-T3-05 — P1/P4, P3 tổng hợp:** so xe đỗ/xe chạy trên từng camera liên quan, ghi track/frame và lệch trung vị px để tách calibration/đồng bộ; kết luận chưa đủ bằng chứng ghi rõ hạn chế.
+- [ ] **G-T3-06 — P3/P2:** rà ngân sách ≤ 30 toàn nhóm, ≤ 10/sequence, ≤ 3/track; cân nhắc phần còn lại cho seq05. Ghi số đếm thực tế từ nhật ký.
+- [ ] **G-T3-07 — P2, mốc phút 80:** checkpoint `flags` đạt; commit đủ T1–T3, tạo và push `lock-d27` cùng nhánh. Ghi commit/tag và thời điểm; chưa tick nếu mới có tag local hoặc chưa đối chiếu ngưỡng.
+
+### 3.5. T4 — Hold-out, phút 80–95
+
+**Điều kiện trước khi chạy:** G-T3-07 có minh chứng; coach đã phát seq05; P2 đã nhận độc quyền nhiệm vụ `P2-07` tại mục 9 và xác nhận chưa có lần chạy nào. AI hỗ trợ người khác không tự chạy seq05.
+
+- [ ] **G-T4-01 — P2:** ghi trước thời điểm, commit ngưỡng và tình trạng chưa chạy; chạy sequence 05 đúng một lần, không chỉnh ngưỡng; giữ `ket-qua/flags_holdout.csv` và ghi lệnh/kết quả sau chạy. Nếu lỗi, để chưa hoàn thành và báo tình trạng, không tự chạy lại/ghi đè nhằm tick ô.
+- [ ] **G-T4-02 — P2/P3:** chạy checkpoint `holdout`; chỉ xác nhận cờ bằng quỹ còn lại, cập nhật nhật ký qua P3; phân biệt cờ chưa kiểm và cờ đã xác nhận. Đạt khi ghi rõ kết quả lệnh và phạm vi đã/chưa kiểm.
+
+### 3.6. T5 — QC, quyết định và hồ sơ, phút 95–135
+
+- [ ] **G-T5-01 — P4:** hoàn thiện `qc6.csv` cho 5 sequence × 3 camera; giá trị và mã nguyên nhân đối chiếu được cờ/nhật ký; chưa kiểm ghi `sync_signature=chua_kiem`, Hold và điều kiện, không suy ra sạch.
+- [ ] **G-T5-02 — P4:** `decision.md` nêu phạm vi camera/track/frame nhỏ nhất phù hợp, số đo và điều kiện cho mọi Hold/Rework; nhất quán với QC 6.
+- [ ] **G-T5-03 — P1–P5:** hoàn thiện đủ 5 báo cáo cá nhân có tên/MSSV, việc thực tế, minh chứng, ghi sử dụng AI và 3 câu Exit ticket do từng người tự trả lời.
+- [ ] **G-T5-04 — P5 → P2/cả nhóm:** hoàn thiện `group_report.md` từ sản phẩm thật; xác nhận đóng góp với từng người, không tự gán tỷ lệ; rà số liệu khớp YAML/CSV và ghi hạn chế.
+- [ ] **G-T5-05 — P5:** xuất `ket-qua/present.pdf` gồm 5 slide theo đề; số liệu trỏ được về tệp; không dán ảnh dữ liệu/ảnh chụp CVAT. Mở PDF kiểm nội dung, không tick từ bản nháp chưa xuất.
+- [ ] **G-T5-06 — P2/P5, trước phút 135:** checkpoint `submit` trả 0; kiểm nội dung với nhóm, tệp nộp không còn placeholder và không chứa dữ liệu cấm; ghi commit cuối và push khi đã được giao thao tác nộp. Checkpoint chỉ soát cấu trúc, không tự bảo đảm đạt nội dung.
+
+### 3.7. T6 — Trình bày và nộp, phút 135–180
+
+- [ ] **G-T6-01 — Cả nhóm, P2 chủ trì/P5 hỗ trợ:** thống nhất người trình bày từng phần, tập thời lượng 6 phút + 3 phút chất vấn; từng người giải thích được đóng góp và số liệu của mình.
+- [ ] **G-T6-02 — P2/P5:** kiểm URL fork public mở được, phiên bản nộp đầy đủ và deadline GMT+7 theo ca/coach; ghi mốc cụ thể cho cả nhóm.
+- [ ] **G-T6-03 — Từng thành viên:** đủ 5 người tự nộp URL fork chung trên LMS; từng người xác nhận trong mục 10, không tick thay chỉ vì nhóm trưởng đã nộp.
+
+## 4. Kế hoạch P1 — Phạm Văn Hùng — 2A202603161
+
+Báo cáo: [2A202603161_PhamVanHung.md](report/team/2A202603161_PhamVanHung.md). Nhận đầu vào từ P2, bàn giao ngưỡng cho P2 và căn cứ phân tích cho P3/P4.
+
+- [ ] **P1-01:** xác nhận vai trò, thông tin cá nhân và máy giữ seq01; tham gia T1, cung cấp track/quan sát cho TEAM.md.
+- [ ] **P1-02:** đọc đủ 4 bảng sức khỏe, ghi phân bố tốc độ, size_cv, yaw jump, residual; đếm track và ghi vị trí số liệu.
+- [ ] **P1-03:** chọn 6 ngưỡng bắt buộc, lý do có số; giữ calib_deg 0.5 và ghi tham số phụ. Bàn giao thresholds.yaml trước phút 40.
+- [ ] **P1-04:** cùng nhóm chọn cờ cần xem từ số liệu; gửi reason/finding cho P3, không tự sửa nhật ký chung.
+- [ ] **P1-05:** xem tác động của ngưỡng trên seq01–04, nhất là sequence không có cờ/cờ sai; ghi điều chỉnh trước tag vào check_report qua P3.
+- [ ] **P1-06:** phối hợp P4 đo xe đỗ/xe chạy và cung cấp track/camera/frame/số px để giải thích giả thuyết.
+- [ ] **P1-07:** đối chiếu ngưỡng trước khóa với P2, bàn giao căn cứ cho slide 1; không dùng seq05 để tinh chỉnh lại.
+- [ ] **P1-08:** hoàn thiện báo cáo cá nhân, minh chứng, AI đã dùng/cách kiểm và 3 Exit ticket; gửi P5.
+- [ ] **P1-09:** rà phần ngưỡng trong báo cáo/slide, tham gia trình bày và tự nộp LMS đúng hạn; ghi xác nhận.
+
+## 5. Kế hoạch P2 — Nguyễn Đăng Khoa — 2A202603168 — Nhóm trưởng
+
+Báo cáo: [2A202603168_NguyenDangKhoa.md](report/team/2A202603168_NguyenDangKhoa.md). P2 điều hành phân công và kỹ thuật; P5 hỗ trợ theo dõi tiến độ/tài liệu, không dồn hết việc tổng hợp cho P2.
+
+- [ ] **P2-01:** thống nhất thông tin nhóm, nhánh, quyền cộng tác, máy giữ sequence và đầu mối tệp; giao nhiệm vụ rõ cho từng người/AI.
+- [ ] **P2-02:** kiểm Python/phụ thuộc/CVAT/dữ liệu coach; hỗ trợ task 3D; chạy checkpoint team và ghi kết quả.
+- [ ] **P2-03:** xuất đủ track_health_01–04.csv, bàn giao P1; phối hợp kiểm thresholds trước phút 40.
+- [ ] **P2-04:** chạy kiểm tra trên seq01–04 với ngưỡng nhóm, lưu flags_01–04.csv; cập nhật checked/correct từ xác nhận P3 tập hợp.
+- [ ] **P2-05:** nhận bảng precision/quỹ lượt từ P3 và ý kiến P1/P4, rà ngưỡng/cờ/nhật ký; xử lý lỗi checkpoint flags.
+- [ ] **P2-06:** tại mốc khóa, commit đủ sản phẩm T1–T3, tạo/push tag lock-d27 và nhánh; ghi mã commit, thời điểm và đối chiếu tag.
+- [ ] **P2-07:** nhận độc quyền chạy seq05, kiểm điều kiện G-T4; ghi trước/sau lần chạy, chỉ chạy một lần, giữ ngưỡng khóa và flags_holdout.csv; chạy checkpoint holdout. Không tick nếu chưa đủ minh chứng hoặc lệnh lỗi.
+- [ ] **P2-08:** xử lý vướng mắc từ P5/các thành viên, cùng P4 rà QC/quyết định; không biến nghi ngờ thành lỗi đã xác nhận.
+- [ ] **P2-09:** cùng nhóm rà bản tổng hợp P5, đóng góp/Exit ticket, PDF và dữ liệu cấm; chạy checkpoint submit, ghi kết quả thật và mã commit cuối.
+- [ ] **P2-10:** hoàn thiện báo cáo cá nhân và thông tin sử dụng AI; tự trả lời 3 Exit ticket, giao P5 tổng hợp.
+- [ ] **P2-11:** chốt người trình bày, kiểm fork/deadline; thực hiện commit/push cuối trong phạm vi được giao, tự nộp LMS và theo dõi xác nhận của đủ 5 người.
+
+## 6. Kế hoạch P3 — Lê Đức Lượng — 2A202603137
+
+Báo cáo: [2A202603137_LeDucLuong.md](report/team/2A202603137_LeDucLuong.md). P3 là đầu mối duy nhất ghi audit_log.csv; các AI khác gửi dữ kiện, không ghi song song.
+
+- [ ] **P3-01:** xác nhận vai trò/máy seq03; thống nhất cách gửi dữ kiện lượt xem và cách nhận biết seq/frame/cam đã mở.
+- [ ] **P3-02:** khởi tạo audit_log.csv đúng cột từ mẫu khi chưa có; không sao chép đè nhật ký đã ghi.
+- [ ] **P3-03:** cùng nhóm lập danh sách ưu tiên duyệt từ flags, đảm bảo mỗi luật ≥ 3 cờ hoặc toàn bộ nếu ít hơn và dự trù lượt hold-out.
+- [ ] **P3-04:** ghi từng lượt xác nhận thật, đủ track_id/reviewer/reason/finding; gửi kết quả đúng/sai và dòng đối chiếu cho P2 cập nhật flags.
+- [ ] **P3-05:** đối chiếu lượt toàn nhóm, từng sequence, từng track; loại cách đếm trùng theo đề, báo sớm khi sắp hết quỹ; không xóa lượt thật để giảm tổng.
+- [ ] **P3-06:** tổng hợp check_report.md: cờ/đã xem/đúng/sai, precision đúng/đã xem; ghi sequence không có cờ, nhận thay đổi ngưỡng và bảng px từ P1/P4.
+- [ ] **P3-07:** bàn giao nhật ký/bảng precision trước khóa; bổ sung lượt xác nhận seq05 nếu có bằng quỹ còn lại và cập nhật tổng cuối.
+- [ ] **P3-08:** rà sự nhất quán giữa audit_log, flags và số liệu báo cáo/slide; bàn giao số tổng cho P4/P5.
+- [ ] **P3-09:** hoàn thiện báo cáo cá nhân, AI/cách kiểm và 3 Exit ticket; tham gia trình bày, tự nộp LMS và xác nhận.
+
+## 7. Kế hoạch P4 — Trịnh Xuân Toàn — 2A202603121
+
+Báo cáo: [2A202603121_TrinhXuanToan.md](report/team/2A202603121_TrinhXuanToan.md). Nhận CSV từ P2, ngưỡng từ P1, kết quả duyệt/precision từ P3; bàn giao kết luận cho P5 và P2.
+
+- [ ] **P4-01:** xác nhận vai trò/máy seq04; đọc mẫu qc6.csv, decision.md và quy tắc gán mã nguyên nhân.
+- [ ] **P4-02:** tham gia chọn và xác nhận cờ, gửi quan sát thực tế/số đo cho P3, phân biệt giả thuyết với kết luận.
+- [ ] **P4-03:** lập căn cứ xe đỗ/xe chạy theo camera, track và khoảng frame; xác định calibration/đồng bộ hoặc ghi chưa đủ bằng chứng.
+- [ ] **P4-04:** rà các họ lỗi cuboid/ID/ghost, xác định phạm vi và số đo; gán LBL/MDL/SNS/PRC đúng căn cứ trong rubric.
+- [ ] **P4-05:** hoàn thiện qc6.csv đủ 15 camera × sequence, gồm seq05; mục chưa kiểm ghi chua_kiem/Hold/condition theo đề, không bịa kết quả.
+- [ ] **P4-06:** hoàn thiện decision.md với đơn vị nhỏ nhất phù hợp, số đo và điều kiện mở lại cho mọi Hold/Rework.
+- [ ] **P4-07:** đối chiếu QC với flags/nhật ký/precision, bàn giao số liệu và kết luận cho P5/P2 trước phút 135; rà phần quyết định trong báo cáo/slide.
+- [ ] **P4-08:** hoàn thiện báo cáo cá nhân, AI/cách kiểm và 3 Exit ticket; chuẩn bị trả lời chất vấn, tự nộp LMS và xác nhận.
+
+## 8. Kế hoạch P5 — Bùi Văn Thắng — 2A202603150
+
+Báo cáo: [2A202603150_BuiVanThang.md](report/team/2A202603150_BuiVanThang.md). P5 hỗ trợ nhóm trưởng, nhận kết quả P1–P4 và tổng hợp; từng thành viên chịu trách nhiệm xác nhận đóng góp của mình.
+
+- [ ] **P5-01:** ghi phân công P2 cùng nhóm thống nhất, điền thông tin còn thiếu và nhắc mọi người/AI dùng checklist này.
+- [ ] **P5-02:** theo dõi mốc 15/40/80/95/135 phút, cập nhật việc bị chặn và báo P2; kiểm các đầu mối bàn giao đã nhận sản phẩm.
+- [ ] **P5-03:** thu ngưỡng/lý do từ P1, cờ/tag/hold-out từ P2, precision/quỹ lượt từ P3 và QC/quyết định từ P4; đối chiếu trước khi đưa vào báo cáo.
+- [ ] **P5-04:** thu đủ 5 báo cáo cá nhân; nhắc từng người tự trả lời 3 Exit ticket, bổ sung minh chứng và xác nhận đóng góp, không tự viết thay trải nghiệm.
+- [ ] **P5-05:** hoàn thiện group_report.md, số liệu tổng khớp tệp kỹ thuật; ghi phạm vi chưa kiểm, hạn chế và phần AI đã dùng/cách kiểm lại.
+- [ ] **P5-06:** dựng 5 slide theo đề, mỗi kết luận có số và nguồn; xuất present.pdf, mở kiểm số trang/nội dung và gửi P2/các thành viên rà.
+- [ ] **P5-07:** cùng P2 rà checklist nộp, ghi kết quả checkpoint thật, mốc giờ nộp, phiên bản cuối; hỗ trợ phân công và tập trình bày.
+- [ ] **P5-08:** hoàn thiện báo cáo cá nhân, AI/cách kiểm và 3 Exit ticket; gửi P2 rà soát phần tổng hợp.
+- [ ] **P5-09:** nhắc từng người tự nộp link LMS, thu xác nhận; tự nộp phần của mình và ghi minh chứng, không tick thay người chưa xác nhận.
+
+## 9. Bảng nhận việc và bàn giao giữa thành viên/AI
+
+Thêm dòng khi nhận việc. Trạng thái: Đang làm / Bị chặn / Chờ bàn giao / Hoàn thành / Không áp dụng. Ghi thời gian GMT+7 cụ thể; ai làm tiếp đọc các dòng hiện hành trước. Không cần tạo tệp “lock” riêng.
+
+| Mã việc | Thành viên chịu trách nhiệm | Người/AI thực hiện | Tệp sẽ sửa | Trạng thái | Bắt đầu / cập nhật GMT+7 | Bàn giao / vướng mắc |
+| --- | --- | --- | --- | --- | --- | --- |
+| DOC-01 | P2 — Nguyễn Đăng Khoa | Codex theo yêu cầu Khoa | AGENTS.md; KE_HOACH_NHOM.md; TEAM.md; report/team/README.md | Hoàn thành tạo tài liệu | 2026-12-14, cập nhật sau lượt kiểm 10:10 GMT+7 | Bàn giao Khoa sử dụng; chưa thực hiện nhiệm vụ lab |
+
+Khi kết thúc, cập nhật trạng thái dòng đã nhận và ghi người nhận bàn giao. Nếu hai người đã lỡ sửa cùng tệp, dừng ghi đè, so sánh thay đổi và phối hợp hợp nhất; không tự xóa phần của nhau.
+
+## 10. Nhật ký minh chứng hoàn thành
+
+Mỗi mục tick phải có ít nhất một dòng ở đây. Dùng mã commit nếu đã có; chưa commit có thể dùng đường dẫn + khóa/dòng + số liệu hoặc kết quả kiểm thật. Một dòng có thể dẫn nhiều mã việc cùng được đáp ứng. Không ghi “đã test” nếu không có lệnh/kết quả tương ứng.
+
+| Mã việc | Người/AI thực hiện | Thời điểm GMT+7 | Sản phẩm / vị trí minh chứng | Kiểm tra và kết quả thực tế | Người nhận bàn giao |
+| --- | --- | --- | --- | --- | --- |
+| DOC-01 | Codex hỗ trợ Khoa | 2026-12-14; lượt kiểm lúc 10:10 GMT+7 | AGENTS.md; mục 3–8, 9–14 của KE_HOACH_NHOM.md; liên kết tại TEAM.md và report/team/README.md | Đã kiểm mã việc duy nhất, tham chiếu mã việc, 42 liên kết nội bộ, cấu trúc bảng, UTF-8; git diff --check không báo lỗi | Khoa (chưa có xác nhận đã đọc) |
+
+Nếu nhiệm vụ phải mở lại, giữ dòng cũ, thêm dòng nêu lý do và kết quả kiểm lại. Tạo bộ mẫu kế hoạch không phải minh chứng rằng nhiệm vụ lab đã xong; hiện các ô thực hành đều để trống.
+
+## 11. Nhật ký sử dụng AI
+
+AI chỉ hỗ trợ mã/số liệu/soạn thảo theo RULES.md và phạm vi coach cho phép. Thành viên tự kiểm nhận định, chịu trách nhiệm báo cáo. Không đưa ảnh vào AI, không ghi API key hoặc hội thoại chứa dữ liệu nhạy cảm.
+
+| Thành viên | Công cụ AI / mã việc | Phạm vi đầu vào và hỗ trợ | Căn cứ phạm vi coach cho phép | Con người đã kiểm lại bằng cách nào | Tệp báo cáo liên quan |
+| --- | --- | --- | --- | --- | --- |
+| Cả nhóm, Khoa điều phối | Codex / chuẩn bị mẫu hồ sơ và kế hoạch | Tài liệu đề, mã nguồn bộ kiểm, họ tên/MSSV; tạo mẫu, chưa chạy lab | Chưa ghi nhận trong hồ sơ, nhóm bổ sung thực tế | Chưa có xác nhận rà soát của thành viên; AI đã kiểm tên/MSSV bộ mẫu, mã việc, liên kết và định dạng tài liệu | TEAM.md; report/team/; AGENTS.md; KE_HOACH_NHOM.md |
+
+Khi dùng AI cho nhiệm vụ thực hành, thêm dòng riêng và cập nhật báo cáo cá nhân/nhóm. Không coi bước soạn mẫu là bằng chứng đã dùng AI để kiểm định dữ liệu cảm biến.
+
+## 12. Thay đổi kế hoạch và việc bị chặn
+
+Ghi thay đổi phân công/nhánh/tiêu chí do người dùng hoặc coach cung cấp; nêu nhiệm vụ bị ảnh hưởng. Phần “Bị chặn” không được tick cho đến khi có kết quả thực tế đáp ứng điều kiện.
+
+| Thời điểm GMT+7 | Mã việc / phạm vi | Thay đổi hoặc lý do bị chặn | Nguồn chỉ đạo / người phụ trách | Bước tiếp theo |
+| --- | --- | --- | --- | --- |
+
+## 13. Nhánh B/C và phần cộng điểm (có điều kiện)
+
+P2 cùng nhóm ghi nhánh đã chọn trong TEAM.md rồi nhận việc ở mục 9. Nếu chọn A hoặc không làm cộng điểm, ghi “Không áp dụng” cho mã tương ứng; các ô sau không bắt buộc phải tick để hoàn thành nhánh A.
+
+- [ ] **EXT-B-01 — Theo nhánh B, P2 cùng P1/P4:** bổ sung 2 luật theo rule_template(), ghi mã/kiểm tra thực tế trên seq01–04 và bảng lệch trung vị xe đỗ/xe chạy theo camera. Giao cụ thể trước khi sửa script; hoàn thiện trước khóa nếu thuộc bộ kiểm được chấm.
+- [ ] **EXT-C-01 — Theo nhánh C, P2 cùng P1/P4:** thực hiện CUSUM, hồi quy độ lệch theo tốc độ và recall có mẫu số, ghi cách tính/phạm vi/giới hạn; không dùng seq05 để chọn lại ngưỡng.
+- [ ] **EXT-PLUS-01 — Nếu chọn cộng điểm, P2 phân công:** ghi ≥ 3 thẻ tính năng có lỗi/chỗ đau kèm số tại `ket-qua/cvat_features.md`; chọn 1 tính năng, đặt mã trong `ket-qua/tinh-nang/`.
+- [ ] **EXT-PLUS-02 — Người nhận EXT-PLUS-01:** tính năng chạy lại được bằng ≤ 5 dòng lệnh trên seq01–04, có số đo trước/sau có mẫu số và giới hạn; demo ≤ 2 phút theo hướng dẫn nâng cao. Không đổi flags_holdout.csv; ảnh mở để xác nhận vẫn tính quỹ.
+
+## 14. Lệnh tham chiếu và lời giao việc cho AI
+
+Các lệnh dưới là hướng dẫn, không phải lịch sử đã chạy. Chạy từ gốc repo khi đầu vào và chặng tương ứng sẵn sàng. Chỉ sao chép template khi chưa có tệp làm việc; không ghi đè kết quả của người khác.
+
+```powershell
+python check_setup.py --data data --cvat-url http://localhost:8080
+python -m labkit --checkpoint team
+foreach ($s in "01","02","03","04") { python -m labkit --health "sequence_$s" }
+python -m labkit --checkpoint thresholds
+foreach ($s in "01","02","03","04") {
+    python scripts/fusion_checks_l2.py --seq "data/sequence_$s" --thresholds ket-qua/thresholds.yaml --out "ket-qua/flags_$s.csv"
+}
+python -m labkit --checkpoint flags
+```
+
+Khóa ngưỡng: xem lệnh commit/tag/push chính xác trong [sổ lab](ngay-27/lab-27.md); không tự tạo tag khi sản phẩm T1–T3 chưa đầy đủ. Nếu tag đã tồn tại, đối chiếu thay vì tạo lại hoặc di chuyển tag.
+
+**Chỉ P2 hoặc AI được P2 giao P2-07 thực hiện sau khi đủ điều kiện T4 và xác nhận chưa chạy:**
+
+```powershell
+python scripts/fusion_checks_l2.py --seq data/sequence_05 --thresholds ket-qua/thresholds.yaml --out ket-qua/flags_holdout.csv
+python -m labkit --checkpoint holdout
+```
+
+Sau khi hoàn thiện hồ sơ T5:
+
+```powershell
+python -m labkit --checkpoint submit
+git diff --check
+git status --short
+```
+
+Lời giao việc mẫu để dán vào công cụ AI không tự đọc AGENTS.md (thay bí danh/mã việc theo người dùng thực tế):
+
+> Đọc AGENTS.md và KE_HOACH_NHOM.md trước khi làm. Bạn đang hỗ trợ P1 — Phạm Văn Hùng, nhiệm vụ P1-02. Kiểm đầu vào và bảng nhận việc, làm đúng phạm vi, không sửa tệp người khác đang giữ. Khi đạt điều kiện, ghi minh chứng, cập nhật bàn giao rồi tick đúng mã; chưa đủ thì để trống và ghi việc bị chặn. Không tự chạy các chặng khác, nhất là sequence 05. Kết thúc bằng tóm tắt việc đã làm và kiểm tra thực tế.

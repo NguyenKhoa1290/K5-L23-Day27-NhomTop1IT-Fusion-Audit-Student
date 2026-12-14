@@ -2,23 +2,43 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): ...
+- Lớp / Level: ...
+- Nhánh thực hiện (chọn A / B / C): ...
+- Ngày thực hành: ...
+- Nhóm trưởng: Nguyễn Đăng Khoa — 2A202603168 (P2).
+- Repo hiện tại: https://github.com/NguyenKhoa1290/K5-L23-Day27-NhomTop1IT-Fusion-Audit-Student
+- Tên repo khi nộp: đối chiếu [SUBMISSION.md](SUBMISSION.md).
 
 ## Thành viên
 
-Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+Đây là phân công đề xuất cho 5 thành viên, chưa phải xác nhận đã hoàn thành công việc. Nhóm thống nhất vai trò trước khi làm và thay các dấu `...` bằng thông tin thực tế. Dùng bí danh P1–P5 trong cột `reviewer` của `ket-qua/audit_log.csv`.
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+| 1 | Phạm Văn Hùng | 2A202603161 | ... | P1 | Trưởng guideline: phân tích track, chốt ngưỡng và lý do |
+| 2 | Nguyễn Đăng Khoa | 2A202603168 | ... | P2 | Nhóm trưởng kiêm phụ trách kỹ thuật: chốt phân công, kiểm kết quả, môi trường, script, CSV, checkpoint và Git |
+| 3 | Lê Đức Lượng | 2A202603137 | ... | P3 | Trưởng nhật ký: audit_log.csv, ngân sách và precision |
+| 4 | Trịnh Xuân Toàn | 2A202603121 | ... | P4 | Trưởng QC: nguyên nhân, qc6.csv và decision.md |
+| 5 | Bùi Văn Thắng | 2A202603150 | ... | P5 | Thư ký kiêm hỗ trợ điều phối: theo dõi tiến độ, tổng hợp báo cáo, 5 slide và hỗ trợ trình bày |
 
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+## Công việc và bàn giao
+
+Tiến độ chính thức theo [KE_HOACH_NHOM.md](KE_HOACH_NHOM.md): mọi thành viên/AI nhận việc theo mã, ghi minh chứng và tick tại đó. AI phải đọc [AGENTS.md](AGENTS.md) trước khi làm; bảng dưới mô tả phân công, không thay thế checklist chung.
+
+1. **P1 — Phạm Văn Hùng:** phân tích `track_health_01.csv` đến `track_health_04.csv`; điền `ket-qua/thresholds.yaml` với số liệu và lý do; giữ `calib_deg: 0.5`; bàn giao ngưỡng cho P2 trước phút 40 và cùng nhóm rà soát trước khi khóa ở phút 80.
+2. **P2 — Nguyễn Đăng Khoa (nhóm trưởng):** thống nhất và chốt phân công cùng nhóm, xử lý vướng mắc, rà soát kết quả và báo cáo cuối; phụ trách kiểm môi trường, xuất bảng sức khỏe và cờ sequence 01–04; cập nhật `checked/correct` từ kết quả duyệt do P3 tập hợp; chạy checkpoint, commit/tag/push theo đề; chạy sequence 05 đúng một lần sau `lock-d27`; bàn giao CSV và mã commit cho P4/P5. P5 hỗ trợ theo dõi tiến độ và soạn báo cáo để chia tải.
+3. **P3 — Lê Đức Lượng:** là người duy nhất ghi `ket-qua/audit_log.csv`, đủ sequence/frame/track/camera/reviewer/reason/finding; giữ quỹ ≤ 30 lượt toàn nhóm, ≤ 10/sequence, ≤ 3/track; tổng hợp `ket-qua/check_report.md`, precision dạng đúng/đã xem và số đo xe đỗ/xe chạy từ P1/P2/P4.
+4. **P4 — Trịnh Xuân Toàn:** đối chiếu cờ với bằng chứng; xác định họ lỗi, mã LBL/MDL/SNS/PRC và phạm vi camera/track/frame; lập `ket-qua/qc6.csv` theo camera × sequence và `ket-qua/decision.md`; mọi Hold/Rework có điều kiện kiểm lại; bàn giao kết luận có số cho P5 trước phút 135.
+5. **P5 — Bùi Văn Thắng (thư ký, hỗ trợ điều phối):** theo dõi mốc 15/40/80/95/135 phút và báo tiến độ/vướng mắc cho nhóm trưởng; thu báo cáo cá nhân; tổng hợp `report/team/group_report.md`; xuất 5 slide thành `ket-qua/present.pdf`; gửi P2 rà soát, hỗ trợ tổ chức trình bày 6 phút và chất vấn 3 phút theo phân công đã thống nhất.
+
+Mọi thành viên cùng phân tích, xác nhận cờ, tự báo cáo đóng góp và trả lời 3 câu Exit ticket. Vai trò chính không thay thế trách nhiệm học và báo cáo của từng người. Phần nâng cao chỉ phân công thêm nếu nhóm chọn làm và phần chính đúng tiến độ.
+
+## Bố trí máy CVAT đề xuất
+
+- Sequence 01: máy P1; sequence 02: máy P2; sequence 03: máy P3; sequence 04: máy P4.
+- Sequence 05: máy P2, chỉ tiếp nhận và chạy sau khóa ngưỡng theo đề.
+- P5 phối hợp tại các máy. Nếu đổi máy, ghi lại người giữ và thống nhất với P3 trước khi mở ảnh.
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
 
@@ -26,6 +46,7 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 - Xe đỗ track: ...
 - Xe chạy track: ...
+- Quan sát điểm LiDAR, cuboid 3D và ảnh camera: ...
 - Nhân chứng đang bất đồng (nếu có): ...
 
 ## Cá nhân
@@ -36,4 +57,11 @@ Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng
 report/team/MSSV_HoTen.md
 ```
 
-Ví dụ: `report/team/2A20260001_NguyenVanAn.md`.
+Đã tạo sẵn các mẫu:
+
+- [Phạm Văn Hùng — 2A202603161](report/team/2A202603161_PhamVanHung.md).
+- [Nguyễn Đăng Khoa — 2A202603168](report/team/2A202603168_NguyenDangKhoa.md).
+- [Lê Đức Lượng — 2A202603137](report/team/2A202603137_LeDucLuong.md).
+- [Trịnh Xuân Toàn — 2A202603121](report/team/2A202603121_TrinhXuanToan.md).
+- [Bùi Văn Thắng — 2A202603150](report/team/2A202603150_BuiVanThang.md).
+- [Báo cáo nhóm](report/team/group_report.md), [hướng dẫn điền](report/team/README.md).
